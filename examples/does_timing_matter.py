@@ -37,7 +37,7 @@ def main() -> None:
     skilled = compare_with_random_days(returns, one_day_late)
     print(indent(str(skilled), "   ") + "\n")
 
-    print("2. A strategy that changes its mind just as often, for no reason at all")
+    print("2. A strategy that changes its mind now and then, for no reason at all")
     unskilled = compare_with_random_days(returns, moods(rng))
     print(indent(str(unskilled), "   ") + "\n")
 

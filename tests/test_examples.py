@@ -34,7 +34,7 @@ STORIES = {
     ],
     "does_timing_matter.py": [
         "1. A strategy that notices each new mood one day late",
-        "2. A strategy that changes its mind just as often",
+        "2. A strategy that changes its mind now and then, for no reason at all",
         "Both made money.",
     ],
     "coin_against_the_house.py": [
