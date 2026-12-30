@@ -1,17 +1,20 @@
-"""Does the README still tell the truth?
+"""Do the pages still tell the truth?
 
-Its code samples are run, the output below a block is compared with what the block prints today,
-the picture is drawn again, and the links of every page have to lead to a file.
+Every code sample is run, twice in the same folder, and the output below a block is compared with
+what the block prints today. The pictures are drawn again. A link inside the repository has to lead
+to a file, and to a heading in it if it names one.
 """
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
 import tomllib
+from dataclasses import dataclass
 from itertools import pairwise
 from pathlib import Path
 from typing import Any
@@ -20,27 +23,51 @@ import pytest
 
 from signal_engine.causality import assert_causal, find_leaks
 
-ROOT = Path(__file__).parents[1]
-README = (ROOT / "README.md").read_text(encoding="utf-8")
-PAGES = [*sorted(ROOT.glob("*.md")), *sorted((ROOT / "docs").rglob("*.md"))]
+ROOT = Path(__file__).resolve().parents[1]
+PAGES = {
+    str(path.relative_to(ROOT)): path.read_text(encoding="utf-8")
+    for path in [*sorted(ROOT.glob("*.md")), *sorted((ROOT / "docs").rglob("*.md"))]
+}
+README = PAGES["README.md"]
 PICTURES = ("hero-light.svg", "hero-dark.svg", "social.svg")
 BLOCK = re.compile(r"^```(\w+)\n(.*?)^```$", re.DOTALL | re.MULTILINE)
 LINK = re.compile(r"""\]\(([^)\s]+)\)|(?:src|srcset)="([^"]+)\"""")
 PRINTED = re.compile(r"^\s*print\(.*\)  # (.+)$", re.MULTILINE)
 
 
-def blocks(language: str) -> list[str]:
-    """Return the text of every fenced block of the README that is marked with this language."""
-    return [text for marked, text in BLOCK.findall(README) if marked == language]
+def headings(text: str) -> list[str]:
+    """Return the headings of a page. In a code sample the same sign begins a comment."""
+    return re.findall(r"^#+ (.+)$", BLOCK.sub("", text), re.MULTILINE)
 
 
-def quoted_outputs(language: str) -> dict[str, str]:
-    """Return the output that stands below a block of this language, for each block that has one."""
-    return {
-        block: output
-        for (marked, block), (below, output) in pairwise(BLOCK.findall(README))
-        if (marked, below) == (language, "text")
-    }
+@dataclass(frozen=True)
+class Block:
+    """A fenced block of a page, with the output that stands below it if there is one."""
+
+    page: str
+    heading: str
+    language: str
+    text: str
+    output: str | None
+
+    def __str__(self) -> str:
+        """Name the place of the block."""
+        return f"{self.page}, {self.heading}"
+
+
+def blocks_of(page: str) -> list[Block]:
+    """Return the fenced blocks of a page. One that is marked "text" is an output."""
+    text = PAGES[page]
+    found = [(match[1], match[2], match.start()) for match in BLOCK.finditer(text)]
+    return [
+        Block(page, headings(text[:start])[-1], language, code, below if marked == "text" else None)
+        for (language, code, start), (marked, below, _) in pairwise([*found, ("", "", 0)])
+    ]
+
+
+BLOCKS = [block for page in PAGES for block in blocks_of(page)]
+SAMPLES = [block for block in BLOCKS if block.language == "python"]
+FIRST_SAMPLE = next(sample for sample in SAMPLES if sample.page == "README.md")
 
 
 def run(script: Path, *arguments: str) -> str:
@@ -57,9 +84,9 @@ def run(script: Path, *arguments: str) -> str:
     return finished.stdout
 
 
-@pytest.mark.parametrize("sample", blocks("python"), ids=lambda sample: sample.splitlines()[-1])
-def test_a_code_sample_runs_as_it_stands_and_prints_what_its_comments_say(
-    sample: str,
+@pytest.mark.parametrize("sample", SAMPLES, ids=str)
+def test_a_code_sample_runs_as_it_stands_and_prints_what_the_page_says(
+    sample: Block,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
@@ -68,15 +95,15 @@ def test_a_code_sample_runs_as_it_stands_and_prints_what_its_comments_say(
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
     for _ in range(2):
-        exec(compile(sample, "README.md", "exec"), {"__name__": "readme"})  # noqa: S102 - our own text
+        exec(compile(sample.text, sample.page, "exec"), {"__name__": "sample"})  # noqa: S102 - ours
         printed = capsys.readouterr().out
-        assert [said for said in PRINTED.findall(sample) if said not in printed] == []
-        assert quoted_outputs("python").get(sample, printed) == printed
+        assert [said for said in PRINTED.findall(sample.text) if said not in printed] == []
+        assert sample.output in (None, printed)
 
 
 def names_of_the_first_sample(line: str | None = None) -> dict[str, Any]:
     """Run the first sample, with this line in place of the one in its function if there is one."""
-    sample = blocks("python")[0]
+    sample = FIRST_SAMPLE.text
     if line is not None:
         sample, changed = re.subn(r"return .+", line, sample)
         assert changed == 1
@@ -86,7 +113,8 @@ def names_of_the_first_sample(line: str | None = None) -> dict[str, Any]:
 
 
 def test_the_first_sample_shows_a_leak() -> None:
-    assert "The function looks ahead" in quoted_outputs("python")[blocks("python")[0]]
+    assert FIRST_SAMPLE.output is not None
+    assert "The function looks ahead" in FIRST_SAMPLE.output
     names = names_of_the_first_sample()
     assert "`assert_causal(my_positions, prices, lag=1)`" in README
     with pytest.raises(AssertionError, match="The function looks ahead"):
@@ -102,9 +130,9 @@ def test_the_line_that_repairs_the_first_sample_is_on_the_page() -> None:
 
 
 def test_the_quoted_output_is_what_the_example_prints_today() -> None:
-    ((commands, quoted),) = quoted_outputs("sh").items()
-    assert commands.endswith("\npython examples/planted_leak.py\n")
-    assert run(ROOT / "examples" / "planted_leak.py") == quoted
+    (shown,) = [block for block in BLOCKS if block.language == "sh" and block.output is not None]
+    assert shown.text.endswith("\npython examples/planted_leak.py\n")
+    assert run(ROOT / "examples" / "planted_leak.py") == shown.output
 
 
 def test_the_pictures_are_what_the_script_draws_today(tmp_path: Path) -> None:
@@ -132,17 +160,59 @@ def test_the_versions_of_python_are_the_ones_of_the_package() -> None:
     assert project["requires-python"] == f">={versions[0]}"
 
 
-@pytest.mark.parametrize("page", PAGES, ids=lambda page: str(page.relative_to(ROOT)))
-def test_what_is_pasted_into_a_shell_has_no_comments(page: Path) -> None:
+def test_the_readme_does_not_promise_too_many_planted_faults() -> None:
+    faults = json.loads((ROOT / "docs" / "planted_faults.json").read_text(encoding="utf-8"))
+    assert "More than a hundred faults" in README
+    assert len(faults) > 100
+    assert all(fault["noticed_by"] for fault in faults)
+
+
+def test_the_readme_stays_short() -> None:
+    """A stranger gives it two minutes. The rest has a page of its own in docs."""
+    assert len(README.splitlines()) <= 200
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_no_line_of_code_is_cut_off(page: str) -> None:
+    """In a window of 1280 pixels GitHub shows about this many characters of a code block."""
+    lines = [line for block in blocks_of(page) for line in block.text.splitlines()]
+    assert [line for line in lines if len(line) > 88] == []
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_what_is_pasted_into_a_shell_has_no_comments(page: str) -> None:
     """The shell of a Mac takes the "#" of a pasted comment for a command."""
-    for marked, text in BLOCK.findall(page.read_text(encoding="utf-8")):
-        assert marked != "sh" or "#" not in text
+    pasted = [block.text for block in blocks_of(page) if block.language == "sh"]
+    assert [text for text in pasted if "#" in text] == []
 
 
-@pytest.mark.parametrize("page", PAGES, ids=lambda page: str(page.relative_to(ROOT)))
-def test_every_link_leads_to_a_file(page: Path) -> None:
-    targets = [first or second for first, second in LINK.findall(page.read_text(encoding="utf-8"))]
-    inside = [target for target in targets if not target.startswith(("https://", "#"))]
-    assert inside or page.name != "README.md"
-    missing = [target for target in inside if not (page.parent / target.partition("#")[0]).exists()]
-    assert not missing
+def links_of(page: str) -> list[tuple[str, str]]:
+    """Return the file and the heading of each link that stays inside the repository."""
+    targets = [first or second for first, second in LINK.findall(PAGES[page])]
+    inside = [target.partition("#") for target in targets if not target.startswith("https://")]
+    return [
+        (os.path.normpath(Path(page).parent / file) if file else page, heading)
+        for file, _, heading in inside
+    ]
+
+
+def anchors_of(page: str) -> set[str]:
+    """Return the names that GitHub gives to the headings of a page."""
+    texts = [re.sub(r"\]\([^)]*\)", "", heading) for heading in headings(PAGES[page])]
+    return {re.sub(r"[^\w -]", "", text.lower()).replace(" ", "-") for text in texts}
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_every_link_leads_to_a_file_and_to_a_heading_in_it(page: str) -> None:
+    links = links_of(page)
+    assert [file for file, _ in links if not (ROOT / file).exists()] == []
+    assert [link for link in links if link[1] and link[1] not in anchors_of(link[0])] == []
+
+
+def test_every_page_can_be_found_from_the_readme() -> None:
+    found, to_read = set[str](), ["README.md"]
+    while to_read:
+        page = to_read.pop()
+        found.add(page)
+        to_read += [file for file, _ in links_of(page) if file in PAGES and file not in found]
+    assert found == set(PAGES)
