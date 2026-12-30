@@ -382,5 +382,6 @@ def test_an_unknown_strategy_cannot_be_released(switch: EmergencyStop) -> None:
 
 @pytest.mark.parametrize("name", ["all", "released", "Trend", "my.trend", "a/b", ""])
 def test_names_that_would_be_ambiguous_are_refused(directory: Path, name: str) -> None:
-    with pytest.raises(ValueError, match="cannot be the name of a strategy"):
+    rule = "use only a-z, 0-9, _ and -, but neither 'all' nor 'released'"
+    with pytest.raises(ValueError, match=f"^{name!r} cannot be the name of a strategy: {rule}"):
         EmergencyStop(directory, [name])

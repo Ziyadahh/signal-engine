@@ -77,6 +77,9 @@ class EmergencyStop:
     ) -> None:
         """Watch a directory. ``notify`` gets a message about each stop and each release.
 
+        The name of a strategy may have only a-z, 0-9, _ and -, because the files of its stops
+        are named after it. ``all`` and ``released`` are taken.
+
         An empty path is refused. It would mean the current directory, where most likely no stop
         lies. ``Path(".")`` is refused as well, because Python cannot tell the two apart.
         """
@@ -87,7 +90,11 @@ class EmergencyStop:
             )
         for name in strategies:
             if not _NAME.fullmatch(name) or name in (_EVERYTHING, _ARCHIVE):
-                raise ValueError(f"{name!r} cannot be the name of a strategy")
+                raise ValueError(
+                    f"{name!r} cannot be the name of a strategy: use only a-z, 0-9, _ and -, but "
+                    f"neither {_EVERYTHING!r} nor {_ARCHIVE!r}, because the files of its stops are "
+                    "named after it"
+                )
         self._directory = Path(directory)
         self._strategies = frozenset(strategies)
         self._notify = notify
