@@ -352,7 +352,7 @@ yield
 [[fault]]
 module = "orders/ledger.py"
 what = "a ledger with two names has two second locks"
-old = 'self._path = self._given.resolve()'
+old = 'self._path = _where_it_leads(self._given)'
 new = 'self._path = self._given'
 
 [[fault]]
@@ -377,6 +377,12 @@ module = "orders/ledger.py"
 what = "after a move the ledger is called lost, although the link leads to it"
 old = 'self._require_same_place()  # after a move the old file is missing, but it is not lost'
 new = 'pass'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a link that cannot be followed is said to lead to another file"
+old = 'return Path(os.path.realpath(given, strict=True))'
+new = 'return Path(os.path.realpath(given))'
 
 [[fault]]
 module = "orders/ledger.py"

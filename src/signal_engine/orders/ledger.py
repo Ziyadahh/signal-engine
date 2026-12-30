@@ -155,7 +155,7 @@ class ClaimLedger:
         leads to another file later, every step ends with a LedgerError.
         """
         self._given = Path(path).absolute()
-        self._path = self._given.resolve()
+        self._path = _where_it_leads(self._given)
         self._wait_seconds = wait_seconds
         self._sending: tuple[int, int] | None = None  # the process and the thread that send
         self._unanswered = False  # an order of this block may be on its way
@@ -172,7 +172,7 @@ class ClaimLedger:
         with the other name can stay behind, and nobody needs it. On a drive without hard links,
         exFAT for example, this ends with an error.
         """
-        given, path = path, Path(path).resolve()
+        given, path = path, _where_it_leads(Path(path))
         if path.exists():  # an old ledger that has lost its second lock must not get a new one
             raise FileExistsError(f"{path} is there already. A ledger is created once")
         with NamedTemporaryFile(dir=path.parent, prefix=f"{path.name}.") as draft:
@@ -316,7 +316,7 @@ class ClaimLedger:
 
     def _require_same_place(self) -> None:
         """Stop when the path leads to another file than at the start."""
-        now = self._given.resolve()
+        now = _where_it_leads(self._given)
         if now != self._path:
             raise LedgerError(
                 f"{self._given} leads to {now}, but when this program started it led to "
@@ -377,6 +377,22 @@ class _OpenLedger:
 
 def _this_thread() -> tuple[int, int]:
     return os.getpid(), threading.get_ident()
+
+
+def _where_it_leads(given: Path) -> Path:
+    """Follow every symbolic link in a path, also when there is no file at its end.
+
+    ``Path.resolve`` is no help here. A link that leads to itself is a RuntimeError for it up to
+    Python 3.12 and nothing special later, and it hides that a directory cannot be read.
+    """
+    try:
+        return Path(os.path.realpath(given, strict=True))
+    except FileNotFoundError:
+        return Path(os.path.realpath(given))
+    except OSError as error:
+        raise LedgerError(
+            f"{given} cannot be looked at, so it is unknown which file is the ledger: {error}"
+        ) from error
 
 
 def _second_lock(path: Path) -> Path:

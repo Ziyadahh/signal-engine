@@ -814,6 +814,32 @@ def test_a_move_while_a_program_waits_for_the_lock_is_not_a_lost_file_either(
         running.open_claim()
 
 
+def test_a_link_that_leads_to_itself_is_a_ledger_error(ledger: ClaimLedger, link: Path) -> None:
+    """``Path.resolve`` raises a RuntimeError here up to Python 3.12, and nothing later."""
+    running = ClaimLedger(link)
+    lead(link, Path(link.name))
+    new: list[Callable[[], object]] = [lambda: ClaimLedger(link), lambda: ClaimLedger.create(link)]
+    for step in every_step(running) + new:
+        with pytest.raises(LedgerError, match=f"cannot be looked at, .*{os.strerror(errno.ELOOP)}"):
+            step()
+    assert ledger.claims() == {}
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="root may look into every directory")
+def test_a_link_that_cannot_be_looked_at_does_not_lead_elsewhere(path: Path, link: Path) -> None:
+    """The directory of the link cannot be read for a moment, and nothing has moved."""
+    running = ClaimLedger.create(link)
+    link.parent.chmod(0)
+    try:
+        for step in every_step(running):
+            with pytest.raises(LedgerError, match=r"ledger cannot be looked at, .*Permission den"):
+                step()
+    finally:
+        link.parent.chmod(0o700)
+    running.claim("monday buy ABC", ORDER)
+    assert ClaimLedger(path).open_claim() is not None
+
+
 def test_without_the_second_lock_nothing_can_be_claimed(
     ledger: ClaimLedger, second_lock: Path
 ) -> None:

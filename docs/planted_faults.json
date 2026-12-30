@@ -271,6 +271,11 @@
   },
   {
     "module": "orders/ledger.py",
+    "fault": "a link that cannot be followed is said to lead to another file",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_link_that_leads_to_itself_is_a_ledger_error"
+  },
+  {
+    "module": "orders/ledger.py",
     "fault": "a program goes on without the second lock when it cannot have it",
     "noticed_by": "tests/orders/test_ledger.py::test_without_the_second_lock_nothing_can_be_claimed"
   },

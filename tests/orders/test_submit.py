@@ -201,6 +201,30 @@ def test_a_ledger_that_is_busy_after_the_send_does_not_hide_that_the_order_left(
             send_once(ClaimLedger(path, wait_seconds=0.05), ORDER, send)
 
 
+@pytest.fixture
+def link(tmp_path: Path) -> Path:
+    """Return a symbolic link to a new ledger."""
+    link = tmp_path / "link"
+    link.symlink_to(tmp_path / "ledger")
+    ClaimLedger.create(link)
+    return link
+
+
+def test_a_link_that_leads_to_itself_does_not_hide_that_the_order_left(
+    link: Path, broker: MadeUpBroker
+) -> None:
+    """Up to Python 3.12 this was a RuntimeError, and that one means that nothing was sent."""
+
+    def send(order: Order) -> Receipt:
+        link.unlink()
+        link.symlink_to(link.name)
+        return broker.send(order)
+
+    with pytest.raises(AskTheBrokerError, match=r"calls it 81, .*cannot be looked at") as caught:
+        send_once(ClaimLedger(link), ORDER, send)
+    assert caught.value.receipt == Receipt(order=ORDER, broker_id="81")
+
+
 def test_a_clear_no_is_noted_and_the_next_order_may_leave(
     ledger: ClaimLedger, broker: MadeUpBroker
 ) -> None:
