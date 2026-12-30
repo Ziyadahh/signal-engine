@@ -140,8 +140,27 @@ def the_same_rule(table: pd.DataFrame) -> pd.Series:
 assert_causal(the_same_rule, moved, lag=1)  # passes
 ```
 
-**An error is not a leak.** A function that needs some rows before it can start may raise an error
-on short data. Tell the check how many rows it needs at least with `min_rows=`.
+## When the function fails on short data
+
+The check also runs the function on the first row alone, on the first two, and so on. A function
+that needs more than that ends with an error, and an error is no leak. Say with `min_rows=` how many
+rows it needs at least. A leak inside these first rows then stays unseen.
+
+```python
+import numpy as np
+
+from signal_engine.causality import find_leaks
+
+prices = 100 + np.random.default_rng(0).normal(0, 1, 250).cumsum()
+
+
+def smooth(prices: np.ndarray) -> np.ndarray:
+    return np.convolve(prices, np.ones(7) / 7, mode="same")  # for 1 price it gives 7
+
+
+report = find_leaks(smooth, prices, min_rows=7)  # without min_rows: an error
+assert report.looks_ahead == 3  # "same" means centred: half of the window is the future
+```
 
 ## Read more
 

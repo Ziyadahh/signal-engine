@@ -235,6 +235,8 @@ except CalendarConflictError as error:
     print(error)  # the provider does not list 2031-04-14 as a trading day
 ```
 
+For today, ask `calendar.is_session(new_york_date(datetime.now(UTC)))`.
+
 Tested: [the rules give the days that the exchange published](../tests/market/test_holidays.py).
 
 ## Did the timing earn the money?

@@ -65,9 +65,9 @@ hundred rows of your data. In a test one line is enough:
 - **What a clean result does not cover.** What was fitted outside the function: a scaler, a model
   or the best window that has seen all rows. A leak that waits for another kind of day than the
   three planted ones. A position that was checked with `lag=0`.
-- **When it accuses an honest function.** When the last trading day of the month is read from the
-  rows: take such dates from a calendar. When an order leaves at today's open, which stands in the
-  same row as the close: move the open into the row before.
+- **When it accuses an honest function.** Whether a day is the last trading day of its month depends
+  on the row after it: take such dates from a calendar. And today's open stands in the same row as
+  the close: for an order at the open, move it into the row before.
 
 [docs/detector.md](docs/detector.md) says all of this in full, explains the lines of the report,
 and has the example that is in the picture above.
