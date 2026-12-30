@@ -52,6 +52,10 @@ again. A broker may not offer that, so here a second request is not sent at all.
 - One ledger, one account, one machine. A second machine has its own ledger and knows nothing
   about this one, and a network drive may ignore the locks. A new ledger needs a drive with hard
   links, which exFAT for example does not have.
+- Before a link to the ledger leads somewhere else, every program has to be stopped, and both
+  files have to move there. A program that still runs keeps to the file that it found first, and
+  stops when it sees the change, but in the middle of an order only after the order has left. A
+  program that starts in between finds no claim, and nothing here can keep it from sending again.
 - The ledger knows which orders left, not which were filled.
 
 ## What would change our mind
@@ -65,5 +69,5 @@ refuse a second order with the same id, others do not, so today the claim stays 
 [`orders/ledger.py`](../../src/signal_engine/orders/ledger.py),
 [`orders/submit.py`](../../src/signal_engine/orders/submit.py),
 [`tests/orders/test_processes.py`](../../tests/orders/test_processes.py) (real processes, killed
-before and after the order left), and
+before and after the order left, or with a link that changes while they run), and
 [`examples/crash_between_claim_and_send.py`](../../examples/crash_between_claim_and_send.py).

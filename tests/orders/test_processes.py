@@ -1,12 +1,18 @@
-"""Real processes: some are killed in the middle of an order, two race for the same order."""
+"""Real processes: some are killed in the middle of an order, and two race for the same order.
+
+Others run on while somebody makes the link to their ledger lead to another file.
+"""
 
 from __future__ import annotations
 
 import multiprocessing
+import re
+import shutil
 import signal
 import time
 from collections import Counter
 from collections.abc import Callable
+from contextlib import suppress
 from multiprocessing.connection import Connection
 from multiprocessing.context import SpawnProcess
 from pathlib import Path
@@ -29,6 +35,7 @@ from tests.orders.made_up_broker import (
     race,
     send_and_hang,
     send_until_killed,
+    take_turns,
 )
 
 SPAWN = multiprocessing.get_context("spawn")
@@ -142,3 +149,120 @@ def test_two_processes_never_send_the_same_order(tmp_path: Path) -> None:
     assert Counter(MadeUpBroker(book).received()) == Counter(keys)
     assert Counter(sent) == Counter(keys)
     assert {claim.outcome for claim in ClaimLedger(path).claims().values()} == {Outcome.SENT}
+
+
+def lead(link: Path, to: Path) -> None:
+    """Make the link lead somewhere else."""
+    link.unlink()
+    link.symlink_to(to)
+
+
+def run_to_its_end(ledger: Path, book: Path, *keys: str) -> list[str]:
+    """Start a program as on any other day, and return what it says about its orders."""
+    alone = SPAWN.Barrier(1)
+    program, listen = start(take_turns, ledger, book, keys, alone)
+    said = []
+    with suppress(EOFError):
+        while True:
+            said.append(listen.recv())
+    program.join(timeout=60)
+    assert program.exitcode == 0
+    return said
+
+
+def answer_the_open_claim(ledger: ClaimLedger, broker: MadeUpBroker) -> None:
+    """Ask the broker, as every AskTheBrokerError says, and note the answer."""
+    claim = ledger.open_claim()
+    if claim is not None:
+        outcome = Outcome.SENT if claim.key in broker.received() else Outcome.NOT_SENT
+        ledger.answer(claim.key, outcome, "looked into the order book of the broker")
+
+
+def do_what_the_text_says(text: str, way: str, link: Path, broker: MadeUpBroker) -> None:
+    """Go through the text of the error, and take every path from it, and every step in its order.
+
+    Every program has come to its end by now. The text asks for that first.
+    """
+    found = re.search(
+        r"leads to (\S+), but when this program started it led to (\S+)\. Stop every program and "
+        r"start none yet: an order that is noted only in the old file would be sent again\. If the "
+        r"new file has orders of its own, note them in the old one as well\. Then "
+        r"(let the link lead back), or "
+        r"(move the old file and its \.sending file to where the link leads now), "
+        r"and start every program again",
+        text,
+    )
+    assert found is not None, text
+    now, before, back, forward = found.groups()
+
+    old = ClaimLedger(before)
+    answer_the_open_claim(old, broker)
+    if Path(now).exists():
+        for key, claim in ClaimLedger(now).claims().items():
+            if key not in old.claims():
+                old.claim(key, claim.order)
+                old.answer(key, Outcome(str(claim.outcome)), claim.evidence)
+    if way == back:
+        lead(link, Path(before))
+    else:
+        assert way == forward
+        for end in ("", ".sending"):
+            Path(f"{before}{end}").replace(f"{now}{end}")
+
+
+@pytest.mark.parametrize(
+    "way",
+    [
+        "let the link lead back",
+        "move the old file and its .sending file to where the link leads now",
+    ],
+)
+@pytest.mark.parametrize(
+    ("moment", "new_file"),
+    [
+        ("between two orders", "is a new ledger"),
+        ("between two orders", "is used by another program"),
+        ("in the middle of an order", "is an old copy"),
+        ("in the middle of an order", "is missing"),
+    ],
+)
+def test_who_does_what_the_text_about_the_link_says_sends_nothing_twice(
+    tmp_path: Path, way: str, moment: str, new_file: str
+) -> None:
+    """The order of Monday is noted only in the old file, whether it is finished or still open.
+
+    An earlier text said "look for an open claim in the old one, and then start every program
+    again". Who did that sent the order of Monday twice.
+    """
+    link, old, new, book = (tmp_path / name for name in ("link", "old", "new", "book"))
+    link.symlink_to(old)
+    ClaimLedger.create(link)
+    if new_file == "is an old copy":
+        for end in ("", ".sending"):
+            shutil.copy(f"{old}{end}", f"{new}{end}")
+    elif new_file != "is missing":
+        ClaimLedger.create(new)
+
+    turn = SPAWN.Barrier(2)
+    program, listen = start(take_turns, link, book, ["monday", "tuesday"], turn)
+    turn.wait(timeout=60)
+    assert listen.recv() == "monday is on its way"
+    if moment == "in the middle of an order":
+        lead(link, new)
+        turn.wait(timeout=60)
+        assert re.match("AskTheBrokerError: The broker calls it 81, but the ledger", listen.recv())
+    else:
+        turn.wait(timeout=60)
+        assert listen.recv() == "monday is sent and noted"
+        lead(link, new)
+    if new_file == "is used by another program":
+        assert run_to_its_end(link, book, "wednesday")[-1] == "wednesday is sent and noted"
+    turn.wait(timeout=60)
+    text = listen.recv()
+    assert text.startswith("LedgerError: ")
+    program.join(timeout=60)
+
+    broker = MadeUpBroker(book)
+    do_what_the_text_says(text, way, link, broker)
+    run_to_its_end(link, book, "monday", "tuesday", "wednesday")
+    assert sorted(broker.received()) == ["monday", "tuesday", "wednesday"]

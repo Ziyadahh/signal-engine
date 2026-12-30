@@ -105,6 +105,8 @@ file the name begins with `test_` and has underscores.
 | a block can be opened inside of another one, which could catch its error | [there is no block inside of a block](../tests/orders/test_ledger.py) |
 | a ledger with two names has two second locks | [a ledger with two names has one second lock](../tests/orders/test_ledger.py) |
 | a program goes on with the old file when the link leads to another one | [a program stops when the link leads to another file](../tests/orders/test_ledger.py) |
+| the advice about a changed link sends every finished order again | [who does what the text about the link says sends nothing twice](../tests/orders/test_processes.py) |
+| after a move the ledger is called lost, although the link leads to it | [after a move the link is named and not a lost file](../tests/orders/test_ledger.py) |
 | a program goes on without the second lock when it cannot have it | [without the second lock nothing can be claimed](../tests/orders/test_ledger.py) |
 | a second lock that was deleted is made again without a word | [a second lock that was deleted during a send is missed](../tests/orders/test_ledger.py) |
 | a child process that lives on keeps the lock after the send | [after the answer a child process does not keep the lock](../tests/orders/test_ledger.py) |

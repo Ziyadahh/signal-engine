@@ -8,6 +8,7 @@ import itertools
 import json
 import logging
 import os
+import re
 import resource
 import signal
 import sys
@@ -736,42 +737,81 @@ def test_a_new_ledger_begins_where_the_link_leads(
     assert list(link.parent.iterdir()) == [link]
 
 
+def lead(link: Path, to: Path) -> None:
+    """Make the link lead somewhere else."""
+    link.unlink()
+    link.symlink_to(to)
+
+
+def move(path: Path, to: Path) -> None:
+    """Move the ledger and the empty file next to it."""
+    for end in ("", ".sending"):
+        Path(f"{path}{end}").rename(f"{to}{end}")
+
+
+def every_step(ledger: ClaimLedger) -> list[Callable[[], object]]:
+    return [
+        lambda: ledger.claim("monday buy ABC", ORDER),
+        lambda: ledger.answer("monday buy ABC", Outcome.NOT_SENT, "not there"),
+        ledger.open_claim,
+        ledger.claims,
+    ]
+
+
 def test_a_program_stops_when_the_link_leads_to_another_file(
     ledger: ClaimLedger, path: Path, link: Path
 ) -> None:
     """With the old file it could send an order that is noted in the new one already."""
-    running = ClaimLedger(link)
-    moved = path.with_name("ledger on another disk")
-    ClaimLedger.create(moved)
-    link.unlink()
-    link.symlink_to(moved)
-    for step in (
-        lambda: running.claim("monday buy ABC", ORDER),
-        lambda: running.answer("monday buy ABC", Outcome.NOT_SENT, "not there"),
-        running.open_claim,
-        running.claims,
-    ):
-        with pytest.raises(LedgerError, match="leads to another file than when this program"):
+    running, elsewhere = ClaimLedger(link), path.with_name("ledger on another disk")
+    ClaimLedger.create(elsewhere)
+    lead(link, elsewhere)
+    for step in every_step(running):
+        with pytest.raises(LedgerError, match=re.escape(f"{link} leads to {elsewhere}, but when")):
             step()
-    assert ledger.claims() == ClaimLedger(moved).claims() == {}
-    ClaimLedger(link).claim("monday buy ABC", ORDER)
-    assert ClaimLedger(moved).open_claim() is not None
+    assert ledger.claims() == ClaimLedger(elsewhere).claims() == {}
 
 
 def test_a_link_that_changes_during_a_send_is_noticed_by_the_answer(
     ledger: ClaimLedger, path: Path, link: Path
 ) -> None:
     """The order has left, and the file with its claim is no longer the one that all others read."""
-    running = ClaimLedger(link)
-    moved = path.with_name("ledger on another disk")
-    ClaimLedger.create(moved)
+    running, elsewhere = ClaimLedger(link), path.with_name("ledger on another disk")
+    ClaimLedger.create(elsewhere)
     with running.sending():
         claim = running.claim("monday buy ABC", ORDER)
-        link.unlink()
-        link.symlink_to(moved)
-        with pytest.raises(LedgerError, match="open claim in the old one"):
+        lead(link, elsewhere)
+        with pytest.raises(LedgerError, match="noted only in the old file would be sent again"):
             running.answer(claim.key, Outcome.SENT, "the broker calls it 1")
     assert ledger.open_claim() == claim
+
+
+def test_after_a_move_the_link_is_named_and_not_a_lost_file(
+    ledger: ClaimLedger, path: Path, link: Path
+) -> None:
+    """The old file is missing then, too. But "look for the lost file" is the wrong advice."""
+    ledger.claim("monday buy ABC", ORDER)
+    running, moved = ClaimLedger(link), path.with_name("moved")
+    move(path, moved)
+    lead(link, moved)
+    for step in every_step(running):
+        with pytest.raises(LedgerError, match=re.escape(f"{link} leads to {moved}, but when")):
+            step()
+
+
+def test_a_move_while_a_program_waits_for_the_lock_is_not_a_lost_file_either(
+    path: Path, link: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    running, moved, real_lock = ClaimLedger.create(link), path.with_name("moved"), _durable.lock
+
+    def move_first(descriptor: int, *, wait_seconds: float) -> None:
+        monkeypatch.undo()
+        move(path, moved)
+        lead(link, moved)
+        real_lock(descriptor, wait_seconds=wait_seconds)
+
+    monkeypatch.setattr(_durable, "lock", move_first)
+    with pytest.raises(LedgerError, match=re.escape(f"{link} leads to {moved}, but when")):
+        running.open_claim()
 
 
 def test_without_the_second_lock_nothing_can_be_claimed(

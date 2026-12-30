@@ -16,9 +16,13 @@ knows nothing about this one. The ledger says which orders left, not which were 
 the answer to one order is open no other order can be claimed, so it is made for a handful of
 orders a day and not for thousands. When whole lines at the end get lost it cannot notice: never
 clean the file up, and never put back an old copy. The locks keep out only programs that use this
-module. A symbolic link to the ledger is followed, and when it leads somewhere else later, the
-programs that are running stop. Under any other second name, as a hard link or as a single file
-that is mounted into a container, the ledger would have a second lock of its own.
+module.
+
+A symbolic link to the ledger is followed. Stop every program before you make it lead somewhere
+else, and move the ledger there with its second file. A program that still runs stops when it sees
+the change, but in the middle of an order only after the order has left. And a program that starts
+in between finds no claim. Under any other second name, as a hard link or as a single file that is
+mounted into a container, the ledger would have a second lock of its own.
 
 When a program dies or gives up during a send its lock is free, unless a child process made by
 ``fork`` during that send lives on: then all have to wait for that child, its own program as well.
@@ -297,11 +301,7 @@ class ClaimLedger:
         ``until_answered`` the lock is not given back while a claim has no answer, whether the
         block ended with an error or not. It is free when nobody has the file open any more.
         """
-        if self._given.resolve() != self._path:
-            raise LedgerError(
-                f"{self._given} leads to another file than when this program started. Look for an "
-                f"open claim in the old one, {self._path}, and then start every program again"
-            )
+        self._require_same_place()
         process, descriptor = os.getpid(), os.open(path, flags)
         try:
             _durable.lock(descriptor, wait_seconds=self._wait_seconds)
@@ -314,7 +314,21 @@ class ClaimLedger:
         finally:
             os.close(descriptor)
 
+    def _require_same_place(self) -> None:
+        """Stop when the path leads to another file than at the start."""
+        now = self._given.resolve()
+        if now != self._path:
+            raise LedgerError(
+                f"{self._given} leads to {now}, but when this program started it led to "
+                f"{self._path}. Stop every program and start none yet: an order that is noted "
+                "only in the old file would be sent again. If the new file has orders of its own, "
+                "note them in the old one as well. Then let the link lead back, or move the old "
+                "file and its .sending file to where the link leads now, and start every program "
+                "again"
+            )
+
     def _unusable(self, error: OSError) -> LedgerError:
+        self._require_same_place()  # after a move the old file is missing, but it is not lost
         if not isinstance(error, FileNotFoundError):
             return LedgerError(f"{self._path} cannot be used: {error}")
         if self._path.exists():

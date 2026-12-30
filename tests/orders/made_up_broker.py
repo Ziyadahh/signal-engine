@@ -16,7 +16,9 @@ from typing import Literal
 
 from signal_engine.orders import (
     AlreadyClaimedError,
+    AskTheBrokerError,
     ClaimLedger,
+    LedgerError,
     Order,
     Receipt,
     Side,
@@ -116,3 +118,25 @@ def race(ledger: Path, book: Path, keys: list[str], start: Barrier, tell: Connec
             continue
         sent.append(key)
     tell.send(sent)
+
+
+def take_turns(ledger: Path, book: Path, keys: list[str], turn: Barrier, tell: Connection) -> None:
+    """Try one order after the other, like a program that runs all day, and report each step.
+
+    It waits for its turn before each order, and once more while the order is on its way.
+    """
+    broker, opened = MadeUpBroker(book), ClaimLedger(ledger)
+
+    def send(order: Order) -> Receipt:
+        receipt = broker.send(order)
+        tell.send(f"{order.key} is on its way")
+        turn.wait(timeout=60)
+        return receipt
+
+    for key in keys:
+        turn.wait(timeout=60)
+        try:
+            send_once(opened, order(key), send)
+            tell.send(f"{key} is sent and noted")
+        except (AlreadyClaimedError, AskTheBrokerError, LedgerError) as error:
+            tell.send(f"{type(error).__name__}: {error}")
