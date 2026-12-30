@@ -31,8 +31,8 @@ pip install -e ".[dev,fast]"
 | `make faults` | Breaks the package on purpose, once for every fault in the table, and names the test that noticed. It takes minutes |
 | `make format` | Repairs the style |
 
-GitHub runs the same commands on Linux and macOS, with Python 3.11 to 3.15, without numba, and
-with the oldest versions that are allowed.
+GitHub runs the tests on Linux and macOS, with Python 3.11 to 3.15, without numba, and with the
+oldest versions that are allowed. The planted faults run there on Linux.
 
 If you use [pre-commit](https://pre-commit.com), run `pre-commit install` once. From then on the
 quick checks run before every commit, together with a search for passwords and keys in what you
@@ -47,6 +47,17 @@ If the mistake breaks something that a module promises, it belongs in
 [faults.toml](tests/planted_faults/faults.toml): a text that is in the source exactly once, what
 could stand there by mistake, and what would go wrong then. `make faults` writes
 [docs/planted_faults.md](docs/planted_faults.md) again. Every module has at least one.
+
+## The pages are tested as well
+
+- Every Python sample on a page is run, twice in the same folder. A sample that writes a file makes
+  its own temporary folder.
+- A block that is marked `text` is the output of the block above it, and has to be exactly that.
+- Code has at most 88 characters in a line. GitHub cuts off more in a small window.
+- The front page has at most 200 lines. Everything else gets a page in `docs`, and another page has
+  to link to it.
+- The version and its day stand in the changelog, in `CITATION.cff`, in the install line of the
+  front page and in the package. They change together, in one commit, and that commit gets the tag.
 
 ## What fits in here
 
