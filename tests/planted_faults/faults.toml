@@ -1,0 +1,849 @@
+# Small faults, to be planted one at a time into a copy of the package. The tests have to notice
+# each of them.
+#
+# module   the file inside src/signal_engine
+# what     what the package does wrong with this fault
+# old      a piece of the source that is in the file exactly once
+# new      what takes its place
+# tests    which tests run against it, if not the ones with the name of the module
+
+# --- _durable.py ---------------------------------------------------------------------------------
+
+[[fault]]
+module = "_durable.py"
+tests = "tests/orders/test_durable.py"
+what = "a long line is written only in part"
+old = '''
+    while data:
+        data = data[os.write(descriptor, data) :]'''
+new = '''
+    os.write(descriptor, data)'''
+
+[[fault]]
+module = "_durable.py"
+tests = "tests/orders/test_durable.py"
+what = "the drive is never asked to store what it has in its buffer"
+old = 'strong_flush = getattr(fcntl, "F_FULLFSYNC", None)'
+new = 'strong_flush = None'
+
+[[fault]]
+module = "_durable.py"
+tests = "tests/orders/test_durable.py"
+what = "where the strong flush is not known, there is none at all"
+old = 'os.fsync(descriptor)'
+new = 'pass'
+
+[[fault]]
+module = "_durable.py"
+tests = "tests/orders/test_durable.py"
+what = "an error of the drive is taken for a success"
+old = '''
+_NOT_SUPPORTED:
+                raise'''
+new = '''
+_NOT_SUPPORTED:
+                return'''
+
+[[fault]]
+module = "_durable.py"
+tests = "tests/orders/test_durable.py"
+what = "two processes can hold the lock at the same time"
+old = 'fcntl.LOCK_EX | fcntl.LOCK_NB'
+new = 'fcntl.LOCK_SH | fcntl.LOCK_NB'
+
+[[fault]]
+module = "_durable.py"
+tests = "tests/orders/test_durable.py"
+what = "a lock that is about to be given back is not waited for"
+old = 'deadline = time.monotonic() + wait_seconds'
+new = 'deadline = time.monotonic()'
+
+# --- causality -----------------------------------------------------------------------------------
+
+[[fault]]
+module = "causality/compare.py"
+what = "a number where there was none before is no difference"
+old = 'return ~close'
+new = 'return ~close & before.notna().to_numpy() & after.notna().to_numpy()'
+
+[[fault]]
+module = "causality/compare.py"
+what = "a row that disappears is passed over"
+old = 'before, after = before.align(after)'
+new = 'before, after = before.align(after, join="inner")'
+
+[[fault]]
+module = "causality/compare.py"
+what = "the newest row is left out of the comparison"
+old = 'searchsorted(label, side="right")'
+new = 'searchsorted(label, side="left")'
+
+[[fault]]
+module = "causality/compare.py"
+what = "the last difference is reported and not the first"
+old = 'int(places[0])'
+new = 'int(places[-1])'
+
+[[fault]]
+module = "causality/replay.py"
+what = "a position may use the close of its own day"
+old = 'start = max(row + 1 - self.lag, 0)'
+new = 'start = row + 1'
+
+[[fault]]
+module = "causality/replay.py"
+what = "an error of the function is kept quiet"
+old = 'found.failures.append(Failure(change, start, table.index[start], text))'
+new = 'del text'
+
+[[fault]]
+module = "causality/replay.py"
+what = "a function that never looks at its data passes"
+old = 'if not (found.leaks or found.failures or found.reacted):'
+new = 'if False:'
+
+[[fault]]
+module = "causality/replay.py"
+what = "a function that gives random numbers is checked all the same"
+old = 'if replay.difference(full, replay.run(table)) is not None:'
+new = 'if False:'
+
+[[fault]]
+module = "causality/replay.py"
+tests = "tests/causality/test_changes.py"
+what = "the rare days come before a long average has its first value"
+old = 'row = len(table) - _RARE_DAY_FROM_THE_END'
+new = 'row = len(table) // 2'
+
+[[fault]]
+module = "causality/replay.py"
+tests = "tests/causality/test_changes.py"
+what = "a function that refuses a gap passes without a word about it"
+old = 'not_tested.append(f"{day}: {_in_words(error)}")'
+new = 'pass'
+
+[[fault]]
+module = "causality/changes.py"
+tests = "tests/causality/test_replay.py"
+what = "later rows are raised and lowered, but never swapped for other ones"
+old = 'elsewhere = np.random.default_rng(0).permutation(len(table))'
+new = 'elsewhere = np.arange(len(table))'
+
+[[fault]]
+module = "causality/changes.py"
+what = "no price is ever missing in the test"
+old = 'RareDay.GAP: (math.nan, math.nan, 3)'
+new = 'RareDay.GAP: (1.0, 0.0, 3)'
+
+[[fault]]
+module = "causality/changes.py"
+what = "the crash is over on the next day"
+old = 'RareDay.CRASH: (0.4, -3.0, None)'
+new = 'RareDay.CRASH: (0.4, -3.0, 1)'
+
+[[fault]]
+module = "causality/report.py"
+what = "a function that failed on the way counts as clean"
+old = 'return not self.leaks and not self.failures'
+new = 'return not self.leaks'
+
+[[fault]]
+module = "causality/report.py"
+what = "a report counts as true although it lists a leak"
+old = 'raise TypeError("a report is neither true nor false: ask report.ok")'
+new = 'return True'
+
+[[fault]]
+module = "causality/report.py"
+what = "the report does not say that rows were left out"
+old = 'if self.rows_checked < self.rows_possible:'
+new = 'if False:'
+
+[[fault]]
+module = "causality/report.py"
+what = "a clean report is silent about what it does not cover"
+old = 'lines += self._what_is_left_open()'
+new = 'pass'
+
+[[fault]]
+module = "causality/report.py"
+what = "the report names the shortest distance and not the longest"
+old = 'return max((leak.looks_ahead'
+new = 'return min((leak.looks_ahead'
+
+[[fault]]
+module = "causality/planted.py"
+tests = "tests/causality/test_replay.py"
+what = "the planted shift goes back in time, so it is no leak"
+old = 'return function(data).shift(-1)'
+new = 'return function(data).shift(1)'
+
+[[fault]]
+module = "causality/planted.py"
+tests = "tests/causality/test_replay.py"
+what = "the planted window looks back only, so it is no leak"
+old = 'center=True'
+new = 'center=False'
+
+# --- orders --------------------------------------------------------------------------------------
+
+[[fault]]
+module = "orders/account.py"
+what = "a broker that names no account is trusted"
+old = 'raise WrongAccountError("the broker did not say for which account it answers")'
+new = 'return'
+
+[[fault]]
+module = "orders/account.py"
+what = "any account will do"
+old = 'if reported.strip() != expected:'
+new = 'if False:'
+
+[[fault]]
+module = "orders/account.py"
+what = "the help text of a function prints all keys of the environment"
+old = 'environment: Mapping[str, str] | None = None'
+new = 'environment: Mapping[str, str] | None = os.environ'
+
+[[fault]]
+module = "orders/account.py"
+what = "a setting that is missing becomes an empty account id"
+old = 'if not value:'
+new = 'if False:'
+
+[[fault]]
+module = "orders/broker_answers.py"
+what = "the equity does not have to fit the cash and the holdings"
+old = 'if abs(apart) > allowed.sums:'
+new = 'if False:'
+
+[[fault]]
+module = "orders/broker_answers.py"
+what = "an account may lose half of its value overnight"
+old = 'if abs(move) > allowed.one_day * answer.last_close:'
+new = 'if False:'
+
+[[fault]]
+module = "orders/broker_answers.py"
+what = "holdings may vanish without a sale"
+old = 'if noted_balance is not None:'
+new = 'if False:'
+
+[[fault]]
+module = "orders/broker_answers.py"
+what = "a small sale explains any change"
+old = 'expected = noted_balance - cost_of_sold + proceeds'
+new = 'expected = answer.balance if proceeds else noted_balance'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a new order can be claimed while the last one has no answer"
+old = 'if ledger.open_claim is not None:'
+new = 'if False:'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "an order that was not sent can be claimed once more"
+old = 'if key in ledger.claims:'
+new = 'if key in ledger.claims and ledger.claims[key].outcome is Outcome.SENT:'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a ledger that is missing is replaced by an empty one"
+old = 'self._path.stat()  # no lock without a ledger'
+new = '''
+if not self._path.exists():
+                    ClaimLedger.create(self._path)'''
+
+[[fault]]
+module = "orders/ledger.py"
+what = "the name of a new ledger can get lost in a power cut"
+old = '_durable.flush_directory(path.parent)'
+new = 'pass'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a new ledger gets its name before it is written"
+old = '''
+            _store(draft.fileno(), json.dumps({"line": 1, "kind": "ledger", "version": _VERSION}))
+            _second_lock(path).touch(mode=0o600)
+            path.hardlink_to(draft.name)'''
+new = '''
+            path.hardlink_to(draft.name)
+            _store(draft.fileno(), json.dumps({"line": 1, "kind": "ledger", "version": _VERSION}))
+            _second_lock(path).touch(mode=0o600)'''
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a new ledger has its name for a moment, and no second lock yet"
+old = '''
+            _second_lock(path).touch(mode=0o600)
+            path.hardlink_to(draft.name)'''
+new = '''
+            path.hardlink_to(draft.name)
+            _second_lock(path).touch(mode=0o600)'''
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a new ledger takes the place of one that another program has just made"
+old = 'path.hardlink_to(draft.name)'
+new = 'Path(draft.name).replace(path)'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a second lock that was deleted comes back when somebody calls create"
+old = 'if path.exists():'
+new = 'if False:'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a claim that lacks only its line break is thrown away"
+old = 'return content + b"\n"'
+new = 'return content.removesuffix(rest)'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a whole claim is thrown away when something stands behind it"
+old = 'if end == len(text) else content'
+new = 'if end == len(text) else content.removesuffix(rest)'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "whatever stands at the end without a line break is thrown away"
+old = 'if number == 1 or not rest.startswith(beginning[: len(rest)]):'
+new = 'if number == 1:'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "half a line, left by a crash, blocks the ledger for ever"
+old = 'return content.removesuffix(rest)'
+new = 'return content'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "half a line stays in the file when the disk is full"
+old = 'os.ftruncate(self.descriptor, self.size)'
+new = 'pass'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "one program can answer for another one that is still sending"
+old = 'nullcontext() if self._sending == _this_thread() else self.sending()'
+new = 'nullcontext()'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "another thread of the same program is taken for the one that is sending"
+old = 'return os.getpid(), threading.get_ident()'
+new = 'return os.getpid(), 0'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a block can be opened inside of another one, which could catch its error"
+old = '''
+raise RuntimeError(
+                "each order needs a block of its own: leave this one of sending() first, and call "
+                "send_once without a block, because it makes one"
+            )'''
+new = '''
+yield
+            return'''
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a ledger with two names has two second locks"
+old = 'self._path = self._given.resolve()'
+new = 'self._path = self._given'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a program goes on with the old file when the link leads to another one"
+old = 'if self._given.resolve() != self._path:'
+new = 'if False:'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a program goes on without the second lock when it cannot have it"
+old = '''
+                raise self._unusable(error) from error
+            try:'''
+new = '''
+                pass
+            try:'''
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a second lock that was deleted is made again without a word"
+old = 'self._locked(_second_lock(self._path), os.O_RDWR,'
+new = 'self._locked(_second_lock(self._path), os.O_CREAT | os.O_RDWR,'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a child process that lives on keeps the lock after the send"
+old = '_durable.unlock(descriptor, taken_by=process)'
+new = 'pass'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a child process gives the lock back while its parent is still sending"
+old = '_durable.unlock(descriptor, taken_by=process)'
+new = '_durable.unlock(descriptor, taken_by=os.getpid())'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a send that gave up frees the lock, and its child is still sending"
+old = 'if not (until_answered and self._unanswered):'
+new = 'if True:'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "an error that was caught in the block looks like its good end, and frees the lock"
+old = '''
+                yield descriptor
+            finally:
+                if not'''
+new = '''
+                yield descriptor
+                self._unanswered = False
+            finally:
+                if not'''
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a child process keeps the lock although the answer is noted"
+old = '''
+            self._unanswered = False
+            return claim'''
+new = '''
+            return claim'''
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a line is written that cannot be read again"
+old = 'claim = _read_line(json.loads(line), self.lines + 1, self.claims)'
+new = '''
+try:
+            claim = _read_line(json.loads(line), self.lines + 1, self.claims)
+        except TypeError:
+            claim = Claim("", {}, "", 0, "")'''
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a line that was deleted is not missed"
+old = '_expect(record, "line", number)'
+new = '_expect(record, "line", record["line"])'
+
+[[fault]]
+module = "orders/ledger.py"
+tests = "tests/orders/test_submit.py"
+what = "a claim is written but not stored before the order leaves"
+old = '''
+line + "\n")
+    _durable.flush(descriptor)'''
+new = '''
+line + "\n")'''
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a ledger can be swapped for an older copy while it is in use"
+old = 'if not os.path.samestat(os.fstat(descriptor), path.stat()):'
+new = 'if False:'
+
+[[fault]]
+module = "orders/order.py"
+what = "a quantity of zero, or one that is no number, is accepted"
+old = 'if not (self.quantity.is_finite() and self.quantity > 0):'
+new = 'if False:'
+
+[[fault]]
+module = "orders/order.py"
+what = "a value of another type is accepted"
+old = 'if not isinstance(value, kind):'
+new = 'if False:'
+
+[[fault]]
+module = "orders/order.py"
+what = "an empty id counts as a proof that the order arrived"
+old = 'if not self.broker_id.strip():'
+new = 'if False:'
+
+[[fault]]
+module = "orders/submit.py"
+what = "a lost connection is taken for a refusal"
+old = 'except OrderRefusedError as refusal:'
+new = 'except Exception as refusal:'
+
+[[fault]]
+module = "orders/submit.py"
+what = "a receipt for another order is accepted"
+old = 'if received != order:'
+new = 'if False:'
+
+[[fault]]
+module = "orders/submit.py"
+what = "the emergency stop is not asked before the order leaves"
+old = 'if may_send is not None:'
+new = 'if False:'
+
+[[fault]]
+module = "orders/submit.py"
+what = "a check that answers False before the order leaves is taken for a yes"
+old = 'if answer is not None:'
+new = 'if False:'
+
+[[fault]]
+module = "orders/submit.py"
+what = "when the answer cannot be noted, it looks as if nothing had been sent"
+old = 'except LedgerError as error:'
+new = 'except ZeroDivisionError as error:'
+
+[[fault]]
+module = "orders/submit.py"
+tests = "tests/orders/test_processes.py"
+what = "the lock is free while the order is on its way"
+old = 'with ledger.sending():'
+new = 'if True:'
+
+[[fault]]
+module = "orders/submit.py"
+what = "a second order goes out before the claim is made"
+old = 'claim = ledger.claim('
+new = '''
+send(order)
+        claim = ledger.claim('''
+
+# --- safety --------------------------------------------------------------------------------------
+
+[[fault]]
+module = "safety/emergency_stop.py"
+what = "a directory that cannot be read means that trading goes on"
+old = 'return (f"the directory of the stops cannot be read ({error})",)'
+new = 'return ()'
+
+[[fault]]
+module = "safety/emergency_stop.py"
+what = "an empty path is taken for the current directory, where no stop lies"
+old = 'if not directory or directory == Path():'
+new = 'if not directory:'
+
+[[fault]]
+module = "safety/emergency_stop.py"
+what = "a stop for everything stops no strategy"
+old = 'files = self._files_for(_EVERYTHING, _NOT_LISTED, strategy)'
+new = 'files = self._files_for(_NOT_LISTED, strategy)'
+
+[[fault]]
+module = "safety/emergency_stop.py"
+what = "a stop with a typing mistake in its name stops nothing"
+old = 'return _EVERYTHING'
+new = 'return first'
+
+[[fault]]
+module = "safety/emergency_stop.py"
+what = "the release of one strategy lifts every stop"
+old = 'files = self._files_for(scope)'
+new = 'files = self._files_for(_EVERYTHING, *self._strategies)'
+
+[[fault]]
+module = "safety/emergency_stop.py"
+what = "a release lifts the stop of a strategy that only another program lists"
+old = 'if first != _EVERYTHING and _WRITTEN_BY_A_PROGRAM.fullmatch(file):'
+new = 'if False:'
+
+[[fault]]
+module = "safety/emergency_stop.py"
+what = "a stop that could not be written is forgotten"
+old = 'self._not_written.append((scope, f"{text} (no file could be made: {error})"))'
+new = 'pass'
+
+[[fault]]
+module = "safety/emergency_stop.py"
+what = "a stop whose text is missing is reported as no stop in other programs"
+old = 'if not _is_there(file):'
+new = 'if True:'
+
+[[fault]]
+module = "safety/emergency_stop.py"
+what = "a strategy that is not listed may trade"
+old = '''
+        if strategy not in self._strategies:
+            return'''
+new = '''
+        if False:
+            return'''
+
+[[fault]]
+module = "safety/redaction.py"
+what = "the message is cleaned and the traceback is not"
+old = 'return self._redactor.clean(text)'
+new = 'return text.replace(record.getMessage(), self._redactor.clean(record.getMessage()))'
+
+[[fault]]
+module = "safety/redaction.py"
+what = "a log call with a mistake lets logging print the arguments"
+old = 'except Exception as error:  # noqa: BLE001 - the text of an argument can raise anything'
+new = 'except ZeroDivisionError as error:'
+
+[[fault]]
+module = "safety/redaction.py"
+what = "a value in quotes ends at a quote of the other kind"
+old = '(?: (?!(?<!\\)(?P=quote)) [^\n] )+'
+new = '[^"\n\x27]+'
+
+[[fault]]
+module = "safety/redaction.py"
+what = "a value without quotes ends at a comma"
+old = '| [^\s&]+ )'
+new = '| [^\s&,]+ )'
+
+[[fault]]
+module = "safety/redaction.py"
+what = "a value in two or three quotes is taken for an empty one"
+old = '| (?P=quote)+ [^\s,;.:)\]}>] [^\n]* )'
+new = ')'
+
+[[fault]]
+module = "safety/redaction.py"
+what = "a password with a slash and an @ keeps its end"
+old = '(?: @ \S{0,200} )?'
+new = ''
+
+[[fault]]
+module = "safety/redaction.py"
+what = "a secret inside of a web address is not recognised"
+old = 'forms |= {quote(secret), quote(secret, safe=""), quote_plus(secret)}'
+new = 'pass'
+
+[[fault]]
+module = "safety/redaction.py"
+what = "the end of a long secret stays when a shorter one begins like it"
+old = 'sorted(forms, key=len, reverse=True)'
+new = 'sorted(forms, key=len)'
+
+[[fault]]
+module = "safety/redaction.py"
+what = "a password with a name in capital letters stays"
+old = 're.IGNORECASE | re.VERBOSE'
+new = 're.VERBOSE'
+
+# --- market --------------------------------------------------------------------------------------
+
+[[fault]]
+module = "market/holidays.py"
+what = "New Year's Day on a Saturday closes the exchange on the Friday before"
+old = 'if date(year, 1, 1).weekday() != _SATURDAY:'
+new = 'if True:'
+
+[[fault]]
+module = "market/holidays.py"
+what = "a holiday on a Sunday is not kept on Monday"
+old = 'return day + _ONE_DAY'
+new = 'return day'
+
+[[fault]]
+module = "market/holidays.py"
+what = "Easter is a week late in a few years"
+old = 'correction = (golden + 11 * moon + 22 * sunday) // 451'
+new = 'correction = 0'
+
+[[fault]]
+module = "market/holidays.py"
+what = "Juneteenth is kept one year too early"
+old = 'if year >= 2022:'
+new = 'if year >= 2021:'
+
+[[fault]]
+module = "market/holidays.py"
+what = "Christmas Eve is a full trading day"
+old = 'date(year, 12, 24): "Christmas Eve",'
+new = ''
+
+[[fault]]
+module = "market/calendar.py"
+what = "a day that is missing in the list of the provider is a holiday"
+old = 'raise CalendarConflictError(self._describe_conflict(day, reason))'
+new = 'return reason or "not in the list"'
+
+[[fault]]
+module = "market/calendar.py"
+what = "the date is the one of the machine and not the one in New York"
+old = 'return moment.astimezone(NEW_YORK).date()'
+new = 'return moment.date()'
+
+[[fault]]
+module = "market/calendar.py"
+what = "a wrong list is kept and never asked for again"
+old = 'del self._listed[day.year]'
+new = 'pass'
+
+[[fault]]
+module = "market/calendar.py"
+what = "a closing that the provider adds later is never heard of"
+old = 'if today != self._listed_on:'
+new = 'if self._listed_on is None:'
+
+[[fault]]
+module = "market/calendar.py"
+what = "a short day ends at the usual time"
+old = 'closes = _CLOSES_EARLY if day in early_closes(day.year) else _CLOSES'
+new = 'closes = _CLOSES'
+
+# --- research ------------------------------------------------------------------------------------
+
+[[fault]]
+module = "research/random_entry.py"
+what = "trades that fit in one way only get a result"
+old = 'if placements < 2:'
+new = 'if False:'
+
+[[fault]]
+module = "research/random_entry.py"
+what = "the chance can be zero"
+old = 'chance=max((1 + as_good) / (1 + draws), 1 / placements)'
+new = 'chance=as_good / draws'
+
+[[fault]]
+module = "research/random_entry.py"
+what = "with few placements the chance can be smaller than possible"
+old = 'max((1 + as_good) / (1 + draws), 1 / placements)'
+new = '(1 + as_good) / (1 + draws)'
+
+[[fault]]
+module = "research/random_entry.py"
+what = "the rivals trade on days on which the strategy could not trade yet"
+old = '''
+days, position = days[known[0] :], position[known[0] :]
+    if known.size < position.size:'''
+new = '''
+days, position = np.nan_to_num(days), np.nan_to_num(position)
+    if False:'''
+
+[[fault]]
+module = "research/random_entry.py"
+what = "returns and positions of different days are compared by their place"
+old = 'and not returns.index.equals(held.index)'
+new = 'and False'
+
+[[fault]]
+module = "research/random_entry.py"
+what = "a short position is taken for no position"
+old = 'if not np.isin(position, (0, 1)).all():'
+new = 'if False:'
+
+[[fault]]
+module = "research/random_entry.py"
+what = "two random trades can touch and become one"
+old = 'return places + before, shuffled'
+new = 'return places - np.arange(trades) + before, shuffled'
+
+[[fault]]
+module = "research/random_entry.py"
+what = "the random trades always come in the same order"
+old = 'shuffled = rng.permutation(lengths)'
+new = 'shuffled = lengths'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "the best price of a day counts before the worst"
+old = 'if value + days[day, 0] <= line + _TOUCH:'
+new = 'if value + days[day, 0] <= line + _TOUCH and value + days[day, 1] < 1.0 + goals[0]:'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "there is no daily line"
+old = 'line = max(value - daily_loss, 1.0 - total_loss)'
+new = 'line = 1.0 - total_loss'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "the total line rises with the account"
+old = 'line = max(value - daily_loss, 1.0 - total_loss)'
+new = 'line = value - min(daily_loss, total_loss)'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "the profit of the first step helps in the second"
+old = 'step, value = step + 1, 1.0'
+new = 'step += 1'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "attempts without an end are counted as lost"
+old = 'if not decided.all():'
+new = 'if False:'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "the two steps may take a day longer than allowed"
+old = 'count < max_days'
+new = 'count <= max_days'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "more attempts do not make the result more certain"
+old = 'return float(np.std(self.paid)) / math.sqrt(self.paid.size)'
+new = 'return float(np.std(self.paid))'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "the uncertainty leaves out that the history is short"
+old = 'return math.hypot(self.simulation_error, self.history_error)'
+new = 'return self.simulation_error'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "the luck of a few attempts is counted as an error of the history"
+old = 'between - by_luck'
+new = 'between'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "two days are enough to see how wrong a history may be"
+old = 'if histories and len(days) < _BLOCKS_NEEDED * block:'
+new = 'if False:'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "the days at both ends of the history come up less often"
+old = 'rng.integers(0, days, size='
+new = 'rng.integers(0, days - block + 1, size='
+
+[[fault]]
+module = "research/evaluation.py"
+what = "the profit since the last payout is lost at the end"
+old = '(funded % payout_every == 0 or decided[attempt])'
+new = 'funded % payout_every == 0'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "a contract that ends before its first payout is accepted"
+old = 'if self.payout_every > self.funded_days:'
+new = 'if False:'
+
+[[fault]]
+module = "research/evaluation.py"
+what = "the fee is forgotten"
+old = 'return float(np.mean(self.paid)) - self.rules.fee'
+new = 'return float(np.mean(self.paid))'
+
+[[fault]]
+module = "research/coin_race.py"
+what = "the way up and the way down are mixed up"
+old = 'return down / (up + down)'
+new = 'return up / (up + down)'
+
+[[fault]]
+module = "research/coin_race.py"
+what = "a loaded coin is treated like a fair one"
+old = '''
+    if heads == 0.5:
+        return down'''
+new = '''
+    if True:
+        return down'''
+
+[[fault]]
+module = "research/coin_race.py"
+what = "a funded account is paid only once"
+old = 'rounds = chance(1) / (1 - chance(1))'
+new = 'rounds = chance(1)'

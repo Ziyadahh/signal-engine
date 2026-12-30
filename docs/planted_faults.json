@@ -1,0 +1,632 @@
+[
+  {
+    "module": "_durable.py",
+    "fault": "a long line is written only in part",
+    "noticed_by": "tests/orders/test_durable.py::test_a_drive_that_takes_little_at_a_time_gets_the_whole_text"
+  },
+  {
+    "module": "_durable.py",
+    "fault": "the drive is never asked to store what it has in its buffer",
+    "noticed_by": "tests/orders/test_durable.py::test_the_strong_flush_is_used_where_it_exists"
+  },
+  {
+    "module": "_durable.py",
+    "fault": "where the strong flush is not known, there is none at all",
+    "noticed_by": "tests/orders/test_durable.py::test_the_usual_flush_is_used_where_the_strong_one_is_not_known"
+  },
+  {
+    "module": "_durable.py",
+    "fault": "an error of the drive is taken for a success",
+    "noticed_by": "tests/orders/test_durable.py::test_an_error_of_the_drive_is_not_a_missing_command"
+  },
+  {
+    "module": "_durable.py",
+    "fault": "two processes can hold the lock at the same time",
+    "noticed_by": "tests/orders/test_durable.py::test_a_lock_is_free_again_when_its_file_is_closed"
+  },
+  {
+    "module": "_durable.py",
+    "fault": "a lock that is about to be given back is not waited for",
+    "noticed_by": "tests/orders/test_durable.py::test_a_lock_that_is_given_back_in_time_is_taken"
+  },
+  {
+    "module": "causality/compare.py",
+    "fault": "a number where there was none before is no difference",
+    "noticed_by": "tests/causality/test_compare.py::test_an_empty_value_equals_only_an_empty_value"
+  },
+  {
+    "module": "causality/compare.py",
+    "fault": "a row that disappears is passed over",
+    "noticed_by": "tests/causality/test_compare.py::test_text_and_missing_columns_are_compared_as_well"
+  },
+  {
+    "module": "causality/compare.py",
+    "fault": "the newest row is left out of the comparison",
+    "noticed_by": "tests/causality/test_compare.py::test_several_columns_are_all_watched"
+  },
+  {
+    "module": "causality/compare.py",
+    "fault": "the last difference is reported and not the first",
+    "noticed_by": "tests/causality/test_compare.py::test_the_earliest_row_is_named_first"
+  },
+  {
+    "module": "causality/replay.py",
+    "fault": "a position may use the close of its own day",
+    "noticed_by": "tests/causality/test_replay.py::test_a_position_that_uses_its_own_close_is_caught_as_a_position"
+  },
+  {
+    "module": "causality/replay.py",
+    "fault": "an error of the function is kept quiet",
+    "noticed_by": "tests/causality/test_replay.py::test_an_error_on_short_data_is_reported_with_the_way_out"
+  },
+  {
+    "module": "causality/replay.py",
+    "fault": "a function that never looks at its data passes",
+    "noticed_by": "tests/causality/test_replay.py::test_a_function_that_ignores_its_argument_is_refused"
+  },
+  {
+    "module": "causality/replay.py",
+    "fault": "a function that gives random numbers is checked all the same",
+    "noticed_by": "tests/causality/test_replay.py::test_a_function_with_random_results_is_refused"
+  },
+  {
+    "module": "causality/replay.py",
+    "fault": "the rare days come before a long average has its first value",
+    "noticed_by": "tests/causality/test_changes.py::test_the_rare_days_come_after_long_averages_have_settled"
+  },
+  {
+    "module": "causality/replay.py",
+    "fault": "a function that refuses a gap passes without a word about it",
+    "noticed_by": "tests/causality/test_changes.py::test_a_function_that_refuses_rare_days_passes_and_the_report_says_it"
+  },
+  {
+    "module": "causality/changes.py",
+    "fault": "later rows are raised and lowered, but never swapped for other ones",
+    "noticed_by": "tests/causality/test_replay.py::test_a_leak_of_the_shape_of_a_bar_is_only_seen_when_rows_are_swapped"
+  },
+  {
+    "module": "causality/changes.py",
+    "fault": "no price is ever missing in the test",
+    "noticed_by": "tests/causality/test_changes.py::test_a_hidden_leak_is_found_on_a_rare_day_and_only_there"
+  },
+  {
+    "module": "causality/changes.py",
+    "fault": "the crash is over on the next day",
+    "noticed_by": "tests/causality/test_changes.py::test_each_rare_day_is_what_its_name_says"
+  },
+  {
+    "module": "causality/report.py",
+    "fault": "a function that failed on the way counts as clean",
+    "noticed_by": "tests/causality/test_report.py::test_an_error_alone_is_no_pass"
+  },
+  {
+    "module": "causality/report.py",
+    "fault": "a report counts as true although it lists a leak",
+    "noticed_by": "tests/causality/test_report.py::test_a_report_is_neither_true_nor_false"
+  },
+  {
+    "module": "causality/report.py",
+    "fault": "the report does not say that rows were left out",
+    "noticed_by": "tests/causality/test_report.py::test_rows_that_were_left_out_are_mentioned"
+  },
+  {
+    "module": "causality/report.py",
+    "fault": "a clean report is silent about what it does not cover",
+    "noticed_by": "tests/causality/test_report.py::test_a_clean_report_says_what_was_checked_and_what_was_not"
+  },
+  {
+    "module": "causality/report.py",
+    "fault": "the report names the shortest distance and not the longest",
+    "noticed_by": "tests/causality/test_report.py::test_the_longest_distance_is_the_one_that_counts"
+  },
+  {
+    "module": "causality/planted.py",
+    "fault": "the planted shift goes back in time, so it is no leak",
+    "noticed_by": "tests/causality/test_replay.py::test_every_planted_leak_is_caught_in_every_indicator"
+  },
+  {
+    "module": "causality/planted.py",
+    "fault": "the planted window looks back only, so it is no leak",
+    "noticed_by": "tests/causality/test_replay.py::test_every_planted_leak_is_caught_in_every_indicator"
+  },
+  {
+    "module": "orders/account.py",
+    "fault": "a broker that names no account is trusted",
+    "noticed_by": "tests/orders/test_account.py::test_an_answer_without_an_account_is_refused"
+  },
+  {
+    "module": "orders/account.py",
+    "fault": "any account will do",
+    "noticed_by": "tests/orders/test_account.py::test_another_account_is_refused_without_naming_it"
+  },
+  {
+    "module": "orders/account.py",
+    "fault": "the help text of a function prints all keys of the environment",
+    "noticed_by": "tests/orders/test_account.py::test_the_help_text_does_not_show_the_environment"
+  },
+  {
+    "module": "orders/account.py",
+    "fault": "a setting that is missing becomes an empty account id",
+    "noticed_by": "tests/orders/test_account.py::test_an_account_that_is_not_set_is_an_error"
+  },
+  {
+    "module": "orders/broker_answers.py",
+    "fault": "the equity does not have to fit the cash and the holdings",
+    "noticed_by": "tests/orders/test_broker_answers.py::test_a_list_that_shows_too_little_is_refused"
+  },
+  {
+    "module": "orders/broker_answers.py",
+    "fault": "an account may lose half of its value overnight",
+    "noticed_by": "tests/orders/test_broker_answers.py::test_a_move_that_is_too_big_for_one_day_is_refused"
+  },
+  {
+    "module": "orders/broker_answers.py",
+    "fault": "holdings may vanish without a sale",
+    "noticed_by": "tests/orders/test_broker_answers.py::test_hidden_shares_are_noticed_although_all_numbers_agree"
+  },
+  {
+    "module": "orders/broker_answers.py",
+    "fault": "a small sale explains any change",
+    "noticed_by": "tests/orders/test_broker_answers.py::test_a_sale_does_not_hide_that_other_shares_are_missing"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a new order can be claimed while the last one has no answer",
+    "noticed_by": "tests/orders/test_ledger.py::test_while_a_claim_is_open_nothing_else_can_be_claimed"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "an order that was not sent can be claimed once more",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_key_can_be_claimed_once_whatever_became_of_it"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a ledger that is missing is replaced by an empty one",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_missing_ledger_is_not_a_fresh_start"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "the name of a new ledger can get lost in a power cut",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_new_ledger_is_still_there_after_a_power_cut"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a new ledger gets its name before it is written",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_ledger_that_could_not_be_started_leaves_nothing_behind"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a new ledger has its name for a moment, and no second lock yet",
+    "noticed_by": "tests/orders/test_ledger.py::test_ctrl_c_at_any_line_leaves_no_ledger_or_a_whole_one"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a new ledger takes the place of one that another program has just made",
+    "noticed_by": "tests/orders/test_ledger.py::test_when_another_program_creates_the_ledger_first_its_claims_stay"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a second lock that was deleted comes back when somebody calls create",
+    "noticed_by": "tests/orders/test_ledger.py::test_create_does_not_bring_back_a_second_lock_that_was_deleted"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a claim that lacks only its line break is thrown away",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_damaged_ledger_is_refused_and_left_alone"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a whole claim is thrown away when something stands behind it",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_damaged_ledger_is_refused_and_left_alone"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "whatever stands at the end without a line break is thrown away",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_damaged_ledger_is_refused_and_left_alone"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "half a line, left by a crash, blocks the ledger for ever",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_crash_after_any_byte_never_frees_an_order_that_may_have_left"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "half a line stays in the file when the disk is full",
+    "noticed_by": "tests/orders/test_ledger.py::test_when_the_disk_is_full_the_file_stays_as_it_was"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "one program can answer for another one that is still sending",
+    "noticed_by": "tests/orders/test_ledger.py::test_while_one_program_is_sending_the_others_wait"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "another thread of the same program is taken for the one that is sending",
+    "noticed_by": "tests/orders/test_ledger.py::test_another_thread_with_the_same_ledger_waits_as_well"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a block can be opened inside of another one, which could catch its error",
+    "noticed_by": "tests/orders/test_ledger.py::test_there_is_no_block_inside_of_a_block"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a ledger with two names has two second locks",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_ledger_with_two_names_has_one_second_lock"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a program goes on with the old file when the link leads to another one",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_program_stops_when_the_link_leads_to_another_file"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a program goes on without the second lock when it cannot have it",
+    "noticed_by": "tests/orders/test_ledger.py::test_without_the_second_lock_nothing_can_be_claimed"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a second lock that was deleted is made again without a word",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_second_lock_that_was_deleted_during_a_send_is_missed"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a child process that lives on keeps the lock after the send",
+    "noticed_by": "tests/orders/test_ledger.py::test_after_the_answer_a_child_process_does_not_keep_the_lock"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a child process gives the lock back while its parent is still sending",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_child_process_that_is_done_does_not_free_the_lock"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a send that gave up frees the lock, and its child is still sending",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_child_that_a_failed_send_left_behind_may_still_be_sending"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "an error that was caught in the block looks like its good end, and frees the lock",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_child_that_a_failed_send_left_behind_may_still_be_sending"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a child process keeps the lock although the answer is noted",
+    "noticed_by": "tests/orders/test_ledger.py::test_after_the_answer_a_child_process_does_not_keep_the_lock"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a line is written that cannot be read again",
+    "noticed_by": "tests/orders/test_ledger.py::test_what_could_not_be_read_again_is_never_written"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a line that was deleted is not missed",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_damaged_ledger_is_refused_and_left_alone"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a claim is written but not stored before the order leaves",
+    "noticed_by": "tests/orders/test_submit.py::test_the_claim_is_stored_before_the_order_leaves"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a ledger can be swapped for an older copy while it is in use",
+    "noticed_by": "tests/orders/test_ledger.py::test_a_second_lock_that_was_replaced_meanwhile_does_not_count"
+  },
+  {
+    "module": "orders/order.py",
+    "fault": "a quantity of zero, or one that is no number, is accepted",
+    "noticed_by": "tests/orders/test_order.py::test_a_quantity_must_be_a_number_above_zero"
+  },
+  {
+    "module": "orders/order.py",
+    "fault": "a value of another type is accepted",
+    "noticed_by": "tests/orders/test_order.py::test_a_value_of_another_type_is_named"
+  },
+  {
+    "module": "orders/order.py",
+    "fault": "an empty id counts as a proof that the order arrived",
+    "noticed_by": "tests/orders/test_order.py::test_a_receipt_needs_an_id"
+  },
+  {
+    "module": "orders/submit.py",
+    "fault": "a lost connection is taken for a refusal",
+    "noticed_by": "tests/orders/test_submit.py::test_an_unclear_end_leaves_the_claim_open"
+  },
+  {
+    "module": "orders/submit.py",
+    "fault": "a receipt for another order is accepted",
+    "noticed_by": "tests/orders/test_submit.py::test_a_receipt_for_another_order_leaves_the_claim_open"
+  },
+  {
+    "module": "orders/submit.py",
+    "fault": "the emergency stop is not asked before the order leaves",
+    "noticed_by": "tests/orders/test_submit.py::test_an_order_that_is_held_back_leaves_no_open_question"
+  },
+  {
+    "module": "orders/submit.py",
+    "fault": "a check that answers False before the order leaves is taken for a yes",
+    "noticed_by": "tests/orders/test_submit.py::test_the_last_question_may_not_be_answered_with_yes_or_no"
+  },
+  {
+    "module": "orders/submit.py",
+    "fault": "when the answer cannot be noted, it looks as if nothing had been sent",
+    "noticed_by": "tests/orders/test_submit.py::test_an_answer_that_cannot_be_noted_says_what_the_broker_calls_the_order"
+  },
+  {
+    "module": "orders/submit.py",
+    "fault": "the lock is free while the order is on its way",
+    "noticed_by": "tests/orders/test_processes.py::test_nothing_is_noted_about_an_order_while_its_program_is_alive"
+  },
+  {
+    "module": "orders/submit.py",
+    "fault": "a second order goes out before the claim is made",
+    "noticed_by": "tests/orders/test_submit.py::test_the_claim_is_stored_before_the_order_leaves"
+  },
+  {
+    "module": "safety/emergency_stop.py",
+    "fault": "a directory that cannot be read means that trading goes on",
+    "noticed_by": "tests/safety/test_emergency_stop.py::test_a_missing_directory_means_stopped"
+  },
+  {
+    "module": "safety/emergency_stop.py",
+    "fault": "an empty path is taken for the current directory, where no stop lies",
+    "noticed_by": "tests/safety/test_emergency_stop.py::test_an_empty_setting_is_not_taken_for_a_directory"
+  },
+  {
+    "module": "safety/emergency_stop.py",
+    "fault": "a stop for everything stops no strategy",
+    "noticed_by": "tests/safety/test_emergency_stop.py::test_a_stop_for_everything_stops_every_strategy"
+  },
+  {
+    "module": "safety/emergency_stop.py",
+    "fault": "a stop with a typing mistake in its name stops nothing",
+    "noticed_by": "tests/safety/test_emergency_stop.py::test_a_file_made_by_hand_stops_everything_even_with_a_typing_mistake"
+  },
+  {
+    "module": "safety/emergency_stop.py",
+    "fault": "the release of one strategy lifts every stop",
+    "noticed_by": "tests/safety/test_emergency_stop.py::test_a_smaller_stop_and_its_release_never_lift_the_bigger_one"
+  },
+  {
+    "module": "safety/emergency_stop.py",
+    "fault": "a release lifts the stop of a strategy that only another program lists",
+    "noticed_by": "tests/safety/test_emergency_stop.py::test_a_program_never_lifts_a_stop_of_a_strategy_that_only_another_one_lists"
+  },
+  {
+    "module": "safety/emergency_stop.py",
+    "fault": "a stop that could not be written is forgotten",
+    "noticed_by": "tests/safety/test_emergency_stop.py::test_a_stop_that_cannot_be_written_holds_in_this_program_and_is_reported"
+  },
+  {
+    "module": "safety/emergency_stop.py",
+    "fault": "a stop whose text is missing is reported as no stop in other programs",
+    "noticed_by": "tests/safety/test_emergency_stop.py::test_a_stop_without_its_text_holds_everywhere_and_the_message_says_so"
+  },
+  {
+    "module": "safety/emergency_stop.py",
+    "fault": "a strategy that is not listed may trade",
+    "noticed_by": "tests/safety/test_emergency_stop.py::test_an_unknown_strategy_is_always_stopped"
+  },
+  {
+    "module": "safety/redaction.py",
+    "fault": "the message is cleaned and the traceback is not",
+    "noticed_by": "tests/safety/test_redaction.py::test_a_secret_in_an_error_is_missing_from_the_traceback"
+  },
+  {
+    "module": "safety/redaction.py",
+    "fault": "a log call with a mistake lets logging print the arguments",
+    "noticed_by": "tests/safety/test_redaction.py::test_a_log_call_with_a_mistake_is_logged_without_the_secret"
+  },
+  {
+    "module": "safety/redaction.py",
+    "fault": "a value in quotes ends at a quote of the other kind",
+    "noticed_by": "tests/safety/test_redaction.py::test_the_end_of_a_secret_is_hidden_too"
+  },
+  {
+    "module": "safety/redaction.py",
+    "fault": "a value without quotes ends at a comma",
+    "noticed_by": "tests/safety/test_redaction.py::test_the_end_of_a_secret_is_hidden_too"
+  },
+  {
+    "module": "safety/redaction.py",
+    "fault": "a value in two or three quotes is taken for an empty one",
+    "noticed_by": "tests/safety/test_redaction.py::test_the_end_of_a_secret_is_hidden_too"
+  },
+  {
+    "module": "safety/redaction.py",
+    "fault": "a password with a slash and an @ keeps its end",
+    "noticed_by": "tests/safety/test_redaction.py::test_the_end_of_a_secret_is_hidden_too"
+  },
+  {
+    "module": "safety/redaction.py",
+    "fault": "a secret inside of a web address is not recognised",
+    "noticed_by": "tests/safety/test_redaction.py::test_a_registered_secret_never_comes_through"
+  },
+  {
+    "module": "safety/redaction.py",
+    "fault": "the end of a long secret stays when a shorter one begins like it",
+    "noticed_by": "tests/safety/test_redaction.py::test_a_longer_secret_is_hidden_as_a_whole"
+  },
+  {
+    "module": "safety/redaction.py",
+    "fault": "a password with a name in capital letters stays",
+    "noticed_by": "tests/safety/test_redaction.py::test_what_looks_like_a_secret_is_hidden"
+  },
+  {
+    "module": "market/holidays.py",
+    "fault": "New Year's Day on a Saturday closes the exchange on the Friday before",
+    "noticed_by": "tests/market/test_holidays.py::test_the_closings_match_the_published_list"
+  },
+  {
+    "module": "market/holidays.py",
+    "fault": "a holiday on a Sunday is not kept on Monday",
+    "noticed_by": "tests/market/test_holidays.py::test_the_closings_match_the_published_list"
+  },
+  {
+    "module": "market/holidays.py",
+    "fault": "Easter is a week late in a few years",
+    "noticed_by": "tests/market/test_holidays.py::test_good_friday_is_two_days_before_easter"
+  },
+  {
+    "module": "market/holidays.py",
+    "fault": "Juneteenth is kept one year too early",
+    "noticed_by": "tests/market/test_holidays.py::test_the_closings_match_the_published_list"
+  },
+  {
+    "module": "market/holidays.py",
+    "fault": "Christmas Eve is a full trading day",
+    "noticed_by": "tests/market/test_holidays.py::test_the_short_days_match_the_published_list"
+  },
+  {
+    "module": "market/calendar.py",
+    "fault": "a day that is missing in the list of the provider is a holiday",
+    "noticed_by": "tests/market/test_calendar.py::test_the_list_is_asked_for_again_when_a_new_day_begins_in_new_york"
+  },
+  {
+    "module": "market/calendar.py",
+    "fault": "the date is the one of the machine and not the one in New York",
+    "noticed_by": "tests/market/test_calendar.py::test_the_list_is_asked_for_again_when_a_new_day_begins_in_new_york"
+  },
+  {
+    "module": "market/calendar.py",
+    "fault": "a wrong list is kept and never asked for again",
+    "noticed_by": "tests/market/test_calendar.py::test_after_a_conflict_the_provider_is_asked_again"
+  },
+  {
+    "module": "market/calendar.py",
+    "fault": "a closing that the provider adds later is never heard of",
+    "noticed_by": "tests/market/test_calendar.py::test_the_list_is_asked_for_again_when_a_new_day_begins_in_new_york"
+  },
+  {
+    "module": "market/calendar.py",
+    "fault": "a short day ends at the usual time",
+    "noticed_by": "tests/market/test_calendar.py::test_the_hours_know_short_days_and_summer_time"
+  },
+  {
+    "module": "research/random_entry.py",
+    "fault": "trades that fit in one way only get a result",
+    "noticed_by": "tests/research/test_random_entry.py::test_trades_that_fit_in_one_way_only_cannot_be_tested"
+  },
+  {
+    "module": "research/random_entry.py",
+    "fault": "the chance can be zero",
+    "noticed_by": "tests/research/test_random_entry.py::test_the_chance_is_never_zero"
+  },
+  {
+    "module": "research/random_entry.py",
+    "fault": "with few placements the chance can be smaller than possible",
+    "noticed_by": "tests/research/test_random_entry.py::test_the_chance_is_never_below_what_the_placements_allow"
+  },
+  {
+    "module": "research/random_entry.py",
+    "fault": "the rivals trade on days on which the strategy could not trade yet",
+    "noticed_by": "tests/research/test_random_entry.py::test_days_before_the_first_possible_trade_are_no_days_for_the_rivals_either"
+  },
+  {
+    "module": "research/random_entry.py",
+    "fault": "returns and positions of different days are compared by their place",
+    "noticed_by": "tests/research/test_random_entry.py::test_two_columns_about_different_days_are_not_compared"
+  },
+  {
+    "module": "research/random_entry.py",
+    "fault": "a short position is taken for no position",
+    "noticed_by": "tests/research/test_random_entry.py::test_unusable_input_is_refused"
+  },
+  {
+    "module": "research/random_entry.py",
+    "fault": "two random trades can touch and become one",
+    "noticed_by": "tests/research/test_random_entry.py::test_a_random_placement_keeps_the_trades_as_they_are"
+  },
+  {
+    "module": "research/random_entry.py",
+    "fault": "the random trades always come in the same order",
+    "noticed_by": "tests/research/test_random_entry.py::test_every_possible_placement_is_equally_likely"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "the best price of a day counts before the worst",
+    "noticed_by": "tests/research/test_evaluation.py::test_the_worst_price_of_a_day_counts_before_the_best"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "there is no daily line",
+    "noticed_by": "tests/research/test_evaluation.py::test_the_simulator_knows_the_answer_for_a_coin"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "the total line rises with the account",
+    "noticed_by": "tests/research/test_evaluation.py::test_the_simulator_knows_the_answer_for_a_coin"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "the profit of the first step helps in the second",
+    "noticed_by": "tests/research/test_evaluation.py::test_the_simulator_knows_the_answer_for_a_coin"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "attempts without an end are counted as lost",
+    "noticed_by": "tests/research/test_evaluation.py::test_an_attempt_without_an_end_gives_no_result"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "the two steps may take a day longer than allowed",
+    "noticed_by": "tests/research/test_evaluation.py::test_the_last_day_counts_and_the_day_after_it_does_not"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "more attempts do not make the result more certain",
+    "noticed_by": "tests/research/test_evaluation.py::test_the_summary_of_four_attempts_can_be_done_in_the_head"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "the uncertainty leaves out that the history is short",
+    "noticed_by": "tests/research/test_evaluation.py::test_the_summary_of_four_attempts_can_be_done_in_the_head"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "the luck of a few attempts is counted as an error of the history",
+    "noticed_by": "tests/research/test_evaluation.py::test_the_error_from_a_short_history_is_the_one_that_the_formula_gives"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "two days are enough to see how wrong a history may be",
+    "noticed_by": "tests/research/test_evaluation.py::test_too_few_blocks_cannot_show_how_wrong_the_history_may_be"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "the days at both ends of the history come up less often",
+    "noticed_by": "tests/research/test_evaluation.py::test_a_block_is_an_unbroken_piece_and_may_begin_on_every_day"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "the profit since the last payout is lost at the end",
+    "noticed_by": "tests/research/test_evaluation.py::test_the_profit_since_the_last_payout_is_paid_at_the_end"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "a contract that ends before its first payout is accepted",
+    "noticed_by": "tests/research/test_evaluation.py::test_a_contract_that_makes_no_sense_is_refused"
+  },
+  {
+    "module": "research/evaluation.py",
+    "fault": "the fee is forgotten",
+    "noticed_by": "tests/research/test_evaluation.py::test_the_simulator_knows_the_answer_for_a_coin"
+  },
+  {
+    "module": "research/coin_race.py",
+    "fault": "the way up and the way down are mixed up",
+    "noticed_by": "tests/research/test_coin_race.py::test_the_formulas_agree_with_the_race_worked_out_by_hand"
+  },
+  {
+    "module": "research/coin_race.py",
+    "fault": "a loaded coin is treated like a fair one",
+    "noticed_by": "tests/research/test_coin_race.py::test_the_formulas_agree_with_the_race_worked_out_by_hand"
+  },
+  {
+    "module": "research/coin_race.py",
+    "fault": "a funded account is paid only once",
+    "noticed_by": "tests/research/test_coin_race.py::test_a_fair_coin_can_be_done_in_the_head"
+  }
+]
