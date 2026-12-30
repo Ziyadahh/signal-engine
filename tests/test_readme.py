@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import tomllib
 from itertools import pairwise
 from pathlib import Path
@@ -63,11 +64,14 @@ def test_a_code_sample_runs_as_it_stands_and_prints_what_its_comments_say(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
+    """Also for a reader who runs it a second time in the same folder."""
     monkeypatch.chdir(tmp_path)
-    exec(compile(sample, "README.md", "exec"), {"__name__": "readme"})  # noqa: S102 - our own text
-    printed = capsys.readouterr().out
-    assert [said for said in PRINTED.findall(sample) if said not in printed] == []
-    assert quoted_outputs("python").get(sample, printed) == printed
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+    for _ in range(2):
+        exec(compile(sample, "README.md", "exec"), {"__name__": "readme"})  # noqa: S102 - our own text
+        printed = capsys.readouterr().out
+        assert [said for said in PRINTED.findall(sample) if said not in printed] == []
+        assert quoted_outputs("python").get(sample, printed) == printed
 
 
 def names_of_the_first_sample(line: str | None = None) -> dict[str, Any]:

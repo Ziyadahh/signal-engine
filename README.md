@@ -199,6 +199,7 @@ for name, plant in PLANTED_LEAKS.items():  # would this data show a leak at all?
 ```python
 from decimal import Decimal
 from pathlib import Path
+from tempfile import mkdtemp
 
 from signal_engine.orders import (
     AlreadyClaimedError,
@@ -224,7 +225,8 @@ def send(order: Order) -> Receipt:
     return Receipt(order=taken, broker_id=answer["id"])  # from the answer, and not from the order
 
 
-ledger = ClaimLedger.create(Path("orders.ledger"))  # once, by a person
+folder = Path(mkdtemp())  # in real life one fixed place, and a person makes the ledger there once
+ledger = ClaimLedger.create(folder / "orders.ledger")
 order = Order("2031-03-14 trend buy ABC", "ABC", Side.BUY, Decimal(10))
 send_once(ledger, order, send)
 try:
@@ -243,11 +245,12 @@ except AskTheBrokerError as error:
 
 ```python
 from pathlib import Path
+from tempfile import mkdtemp
 
 from signal_engine.safety import EmergencyStop
 
-stops = Path("stops")
-stops.mkdir()  # once, by a person: a missing directory means "stopped"
+# In real life this is one fixed place that a person makes once. A missing one means "stopped".
+stops = Path(mkdtemp())
 stop = EmergencyStop(stops, strategies={"trend", "value"})
 
 stop.stop("prices look wrong", by="the morning check", strategy="trend")
