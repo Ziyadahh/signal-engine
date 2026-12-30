@@ -7,6 +7,7 @@ functions failed with "index values must be monotonic".
 from __future__ import annotations
 
 from collections.abc import Callable
+from datetime import date, time
 from typing import Any
 
 import pandas as pd
@@ -204,3 +205,57 @@ def test_a_function_of_nothing_but_the_dates_is_refused() -> None:
 
     with pytest.raises(ValueError, match="and not only its dates"):
         assert_causal(mondays, BARS, lag=1)
+
+
+@pytest.mark.parametrize("form", FORMS)
+def test_a_table_whose_newest_row_comes_first_is_refused(form: str) -> None:
+    """The average of five rows is then one of the days that come next.
+
+    No change of the later rows can show it, because the later rows are the past. Many websites
+    give their data that way.
+    """
+    bars = BARS.assign(date=FORMS[form][0](BARS["date"]))
+    backwards = bars[::-1].reset_index(drop=True)
+
+    def average(table: pd.DataFrame) -> pd.Series:
+        return table["close"].rolling(5).mean()
+
+    with pytest.raises(ValueError, match="oldest first, but the newest date in 'date' comes first"):
+        assert_causal(average, backwards)
+    assert_causal(average, backwards[::-1].reset_index(drop=True))  # what the error says to do
+
+
+@pytest.mark.parametrize("other", ["2031-12-31", BARS["date"] + pd.Timedelta(days=2)])
+def test_a_second_column_of_dates_does_not_hide_that_the_newest_row_comes_first(other: Any) -> None:
+    backwards = BARS.assign(other=other)[::-1].reset_index(drop=True)
+    with pytest.raises(ValueError, match="oldest first, but the newest date in 'date' comes first"):
+        assert_causal(lambda table: table["close"].rolling(5).mean(), backwards)
+
+
+@pytest.mark.parametrize("place", ["index", "column"])
+def test_other_dates_may_run_backwards_when_the_rows_are_in_order(place: str) -> None:
+    """The later rows may belong to a contract that ends earlier. That is no reason to stop."""
+    bars = BARS.assign(ends_on=["2031-06-20"] * 30 + ["2031-03-21"] * 30)
+    if place == "index":
+        bars = bars.set_index("date")
+    assert_causal(lambda table: table["close"].rolling(5).mean(), bars)
+    with pytest.raises(LookAheadError):
+        assert_causal(lambda table: table["close"].shift(-1), bars)
+
+
+@pytest.mark.parametrize(
+    "column",
+    [
+        ["2031-01-31"] * 60,
+        ["31.01.2031"] * 30 + ["01.02.2031"] * 30,
+        ["16:00"] * 30 + ["09:30"] * 30,
+        [time(16)] * 30 + [time(9, 30)] * 30,
+        [date(2031, 6, 20), date(2031, 3, 21)] * 30,
+    ],
+    ids=["one day", "end of a month", "times as text", "times", "up and down"],
+)
+def test_a_column_that_only_seems_to_run_backwards_is_accepted(column: list[Any]) -> None:
+    """Read with the month first, "01.02.2031" would come before "31.01.2031"."""
+    bars = BARS.assign(other=column)
+    assert date_columns(bars) == ["date", "other"]
+    assert_causal(lambda table: table["close"].rolling(5).mean(), bars)

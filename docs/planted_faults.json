@@ -60,6 +60,11 @@
     "noticed_by": "tests/causality/test_dates.py::test_texts_that_can_be_mistaken_for_dates_are_still_swapped"
   },
   {
+    "module": "causality/dates.py",
+    "fault": "a table in order is refused, because another date in it runs backwards",
+    "noticed_by": "tests/causality/test_dates.py::test_other_dates_may_run_backwards_when_the_rows_are_in_order"
+  },
+  {
     "module": "causality/replay.py",
     "fault": "a position may use the close of its own day",
     "noticed_by": "tests/causality/test_replay.py::test_a_position_that_uses_its_own_close_is_caught_as_a_position"
@@ -83,6 +88,11 @@
     "module": "causality/replay.py",
     "fault": "the rare days come before a long average has its first value",
     "noticed_by": "tests/causality/test_changes.py::test_the_rare_days_come_after_long_averages_have_settled"
+  },
+  {
+    "module": "causality/replay.py",
+    "fault": "a table whose newest row comes first is checked all the same",
+    "noticed_by": "tests/causality/test_dates.py::test_a_table_whose_newest_row_comes_first_is_refused"
   },
   {
     "module": "causality/replay.py",

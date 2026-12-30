@@ -35,6 +35,7 @@ file the name begins with `test_` and has underscores.
 | --- | --- |
 | a date that is still text is taken for a word | [an honest function passes with every form of a date](../tests/causality/test_dates.py) |
 | a price that is still text is taken for a date | [texts that can be mistaken for dates are still swapped](../tests/causality/test_dates.py) |
+| a table in order is refused, because another date in it runs backwards | [other dates may run backwards when the rows are in order](../tests/causality/test_dates.py) |
 
 ## [causality/replay.py](../src/signal_engine/causality/replay.py)
 
@@ -45,6 +46,7 @@ file the name begins with `test_` and has underscores.
 | a function that never looks at its data passes | [a function that ignores its argument is refused](../tests/causality/test_replay.py) |
 | a function that gives random numbers is checked all the same | [a function with random results is refused](../tests/causality/test_replay.py) |
 | the rare days come before a long average has its first value | [the rare days come after long averages have settled](../tests/causality/test_changes.py) |
+| a table whose newest row comes first is checked all the same | [a table whose newest row comes first is refused](../tests/causality/test_dates.py) |
 | a clean report is silent about the dates that never changed | [a date of the own row stays unseen and the report says it](../tests/causality/test_dates.py) |
 | a function that refuses a gap passes without a word about it | [a function that refuses rare days passes and the report says it](../tests/causality/test_changes.py) |
 

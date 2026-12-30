@@ -6,7 +6,9 @@ marks it.
 
 Lesson: the detector used to swap whole rows together with their dates. A developer who saw the
 project for the first time tried it on such a table, and it accused three honest functions,
-because pandas refuses dates that are out of order.
+because pandas refuses dates that are out of order. And a table whose newest row comes first,
+as many websites give it, passed with an average of the days that come next. Now it is refused,
+as an index that runs backwards always was.
 
 Limits: a date that is written as a number (20310103, or the seconds since 1970) or in words that
 pandas does not know is not found: turn it into a date before the check. Texts count only when
@@ -36,6 +38,21 @@ def date_columns(table: pd.DataFrame) -> list[Any]:
     return names if len(names) < table.shape[1] else []
 
 
+def newest_first(table: pd.DataFrame) -> list[Any]:
+    """Return the names of the columns whose dates run backwards, when no others run forwards.
+
+    In such a table the later rows are the past, and no change of the past shows a look ahead.
+    """
+    backwards = []
+    for name, column in (("index", table.index.to_series()), *table.items()):
+        readings = [dates for dates in _as_dates(column) if dates.nunique() > 1]
+        if any(dates.is_monotonic_increasing for dates in readings):
+            return []
+        if any(dates.is_monotonic_decreasing for dates in readings):
+            backwards.append(name)
+    return backwards
+
+
 def _says_when(column: pd.Series) -> bool:
     kind = infer_dtype(column.astype(object))
     if kind != "string":
@@ -48,13 +65,19 @@ def _is_clock(texts: pd.Series) -> bool:
     return bool(texts.dropna().astype(str).str.match(r"\d?\d:\d\d").all())
 
 
-def _as_dates(texts: pd.Series) -> list[pd.Series]:
-    """Return each way to read texts as dates: "01.02.2031" is a day in January or in February.
+def _as_dates(column: pd.Series) -> list[pd.Series]:
+    """Return each way to read a column as dates. For texts there may be two, or none.
 
-    Prices can be read as dates too, but then different prices are the same day: pandas takes
-    "2000.25" and "2000.50" for the first day of the year 2000.
+    "01.02.2031" is a day in January or in February. Prices can be read as dates too, but then
+    different prices are the same day: pandas takes "2000.25" and "2000.50" for the first day of
+    the year 2000.
     """
-    texts = texts.dropna().astype(str)
+    kind = infer_dtype(column.astype(object))
+    if kind in _DATES:
+        return [column.dropna()]
+    if kind != "string" or _is_clock(column):
+        return []
+    texts = column.dropna().astype(str)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")  # pandas will stop reading some texts, and says so
         readings = [

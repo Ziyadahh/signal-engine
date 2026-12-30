@@ -97,6 +97,12 @@ old = 'and dates.nunique() == texts.nunique()'
 new = ''
 
 [[fault]]
+module = "causality/dates.py"
+what = "a table in order is refused, because another date in it runs backwards"
+old = 'if any(dates.is_monotonic_increasing for dates in readings):'
+new = 'if False:'
+
+[[fault]]
 module = "causality/replay.py"
 what = "a position may use the close of its own day"
 old = 'start = max(row + 1 - self.lag, 0)'
@@ -126,6 +132,13 @@ tests = "tests/causality/test_changes.py"
 what = "the rare days come before a long average has its first value"
 old = 'row = len(table) - _RARE_DAY_FROM_THE_END'
 new = 'row = len(table) // 2'
+
+[[fault]]
+module = "causality/replay.py"
+tests = "tests/causality/test_dates.py"
+what = "a table whose newest row comes first is checked all the same"
+old = 'for name in newest_first(table):'
+new = 'for name in ():'
 
 [[fault]]
 module = "causality/replay.py"
