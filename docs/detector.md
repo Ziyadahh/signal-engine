@@ -44,10 +44,10 @@ script](assets/README.md). A test compares both with what the example prints tod
 You hand over a function and data: a Series, a table or an array with one row for each point in
 time, oldest first. Several assets go into several columns.
 
-1. The function runs twice on the same data. If the results differ, there is nothing to compare,
-   and the check says so. Random numbers without a fixed seed do that.
-2. For each row, everything after it is changed: cut off, raised, lowered, and swapped for other
-   rows of the same data. Each time the function runs again, and no value up to that row may move.
+1. The function runs twice on the same data. If the results differ, nothing can be compared, and
+   the check ends with an error. Random numbers without a fixed seed do that.
+2. For each row, the later rows are changed: cut off, raised, lowered, and swapped for other rows
+   of the same data. Each time the function runs again, and no value up to that row may move.
 3. When none moved, a day that is rare in real data is planted into it, and the rows around that
    day are checked in the same way. There are three such days: a gap of three rows, one price that
    is far too high, and a deep fall that stays.
@@ -139,6 +139,9 @@ def the_same_rule(table: pd.DataFrame) -> pd.Series:
 
 assert_causal(the_same_rule, moved, lag=1)  # passes
 ```
+
+By moving it you promise that the open is known before the order leaves. The check cannot see at
+which price you buy: who waits for the open buys a moment later, and often at another price.
 
 ## When the function fails on short data
 
