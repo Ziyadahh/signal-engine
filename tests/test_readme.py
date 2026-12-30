@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import tomllib
 from dataclasses import dataclass
 from itertools import pairwise
@@ -21,9 +22,11 @@ from typing import Any
 
 import pytest
 
+from signal_engine import __version__
 from signal_engine.causality import assert_causal, find_leaks
 
 ROOT = Path(__file__).resolve().parents[1]
+PROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
 PAGES = {
     str(path.relative_to(ROOT)): path.read_text(encoding="utf-8")
     for path in [*sorted(ROOT.glob("*.md")), *sorted((ROOT / "docs").rglob("*.md"))]
@@ -149,8 +152,22 @@ def test_the_words_for_the_first_picture_are_the_ones_inside_it() -> None:
     assert f'alt="{words[1]}"' in README
 
 
+def test_the_version_and_its_day_are_the_same_everywhere() -> None:
+    _, coming, *released = headings(PAGES["CHANGELOG.md"])
+    assert coming == "Unreleased"
+    version, _, day = released[0].partition(", ")
+    assert version == __version__
+    assert PROJECT["tool"]["setuptools"]["dynamic"] == {
+        "version": {"attr": "signal_engine.__version__"}
+    }
+    assert f'"signal-engine @ git+{PROJECT["project"]["urls"]["Source"]}@v{version}"' in README
+    iso_day = time.strftime("%Y-%m-%d", time.strptime(day, "%d %B %Y"))
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    assert f"\nversion: {version}\ndate-released: {iso_day}\n" in citation
+
+
 def test_the_versions_of_python_are_the_ones_of_the_package() -> None:
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    project = PROJECT["project"]
     versions = sorted(
         entry.rpartition(" ")[2]
         for entry in project["classifiers"]

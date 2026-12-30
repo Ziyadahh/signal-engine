@@ -28,5 +28,6 @@ still welcome, as an ordinary issue.
 
 ## Which version
 
-The newest state of `main` is the only one that gets fixes. This project is not on PyPI: the
-package with the name `signal-engine` over there belongs to another project.
+A fix goes into the newest state of `main`, and from there into the next version. Older versions get
+none. This project is not on PyPI: `pip install signal-engine` would give you another project's
+package.

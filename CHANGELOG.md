@@ -1,8 +1,10 @@
 # Changelog
 
-Nothing is released yet. If you use this code, you use the newest state of `main`.
+What is new in each version, the newest first.
 
-## Unreleased, to become 0.1.0
+## Unreleased
+
+## 0.1.0, 31 December 2026
 
 - `signal_engine.causality` finds out whether an indicator uses data from the future.
 - `signal_engine.orders` sends an order at most once, trades only on the account that was meant,

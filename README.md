@@ -19,11 +19,11 @@ An indicator that knows tomorrow's price looks brilliant in a test and is worthl
 The detector gives your data another future and runs the function again. If an old value moves, the
 function has looked ahead. It needs numpy, pandas and Python 3.11 or newer.
 
-Keep the address: the `signal-engine` on PyPI belongs to another project.
-
 ```sh
-pip install "signal-engine @ git+https://github.com/Ziyadahh/signal-engine"
+pip install "signal-engine @ git+https://github.com/Ziyadahh/signal-engine@v0.1.0"
 ```
+
+`pip install signal-engine` would give you another project's package.
 
 ```python
 import numpy as np

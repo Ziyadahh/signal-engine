@@ -25,7 +25,7 @@ body:
     id: versions
     attributes:
       label: Your system
-      description: The commit of this repository, Python, numpy, pandas, and the operating system.
-      placeholder: The commit id, Python 3.12, numpy 2.3, pandas 3.0, Linux
+      description: The version or the commit of this project, Python, numpy, pandas, and the operating system.
+      placeholder: Version 0.1.0, Python 3.12, numpy 2.3, pandas 3.0, Linux
     validations:
       required: true
