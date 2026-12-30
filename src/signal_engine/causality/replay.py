@@ -205,11 +205,11 @@ class _Replay:
             for change, start, replayed in self._replays(table, futures, row):
                 try:
                     result = self.function(self.hand_over(replayed))
+                    frame = as_frame(result, replayed.index)
                 except Exception as error:  # noqa: BLE001 - any error belongs in the report
                     text = _in_words(error)
                     found.failures.append(Failure(change, start, table.index[start], text))
                     break
-                frame = as_frame(result, replayed.index)
                 moved = self.difference(rows_up_to(full, newest), rows_up_to(frame, newest))
                 if moved is not None:
                     found.leaks.append(self._leak(table.index, change, start, moved))

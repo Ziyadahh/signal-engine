@@ -6,6 +6,7 @@ from collections.abc import Callable
 from typing import Any
 
 import numpy as np
+import numpy.typing as npt
 import pandas as pd
 import pytest
 from hypothesis import given, settings
@@ -236,6 +237,33 @@ def test_an_error_on_short_data_is_reported_with_the_way_out() -> None:
     report = find_leaks(needs_15_rows, made_up_bars(90), min_rows=15)
     assert report.ok
     assert (report.rows_checked, report.rows_possible) == (75, 75)
+
+
+def test_a_window_that_is_longer_than_the_data_is_reported_with_the_way_out() -> None:
+    """For less than 7 rows ``numpy.convolve`` returns 7 rows all the same."""
+
+    def centred(prices: npt.NDArray[Any]) -> npt.NDArray[Any]:
+        return np.convolve(prices, np.ones(7) / 7, mode="same")
+
+    prices = made_up_bars()["close"].to_numpy()
+    report = find_leaks(centred, prices)
+    assert report.looks_ahead == 3
+    assert len(report.failures) == 6
+    assert "  a hint       it failed on data of up to 6 rows" in str(report)
+    assert not find_leaks(centred, prices, min_rows=7).failures
+    with pytest.raises(
+        ValueError, match=r"7 rows for 5 rows of data; .* pass min_rows=7 and longer"
+    ):
+        find_leaks(centred, prices[:5])
+
+
+def test_a_result_of_another_kind_on_short_data_is_reported_with_the_way_out() -> None:
+    def nothing_for_short_data(prices: pd.Series) -> Any:
+        return prices.rolling(5).mean() if len(prices) >= 5 else None
+
+    report = find_leaks(nothing_for_short_data, made_up_bars()["close"])
+    assert "the function returned NoneType" in str(report)
+    assert "pass min_rows=5" in str(report)
 
 
 def test_an_error_on_changed_data_is_reported_without_that_hint() -> None:

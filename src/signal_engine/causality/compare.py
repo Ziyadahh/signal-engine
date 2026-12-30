@@ -39,10 +39,13 @@ def as_frame(result: object, index: pd.Index) -> pd.DataFrame:
         frame = result.to_frame("value" if result.name is None else result.name)
     elif isinstance(result, np.ndarray) and result.ndim in (1, 2):
         if len(result) != len(index):
-            raise ValueError(
+            text = (
                 f"the function returned {len(result)} rows for {len(index)} rows of data; an array "
                 "has no labels, so it needs exactly one row for each row of the data"
             )
+            if len(result) > len(index):  # as numpy.convolve does when its window is longer
+                text += f"; if only short data does it, pass min_rows={len(result)} and longer data"
+            raise ValueError(text)
         frame = pd.DataFrame(result, index=index)
     else:
         raise TypeError(

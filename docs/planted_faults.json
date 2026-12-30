@@ -76,6 +76,11 @@
   },
   {
     "module": "causality/replay.py",
+    "fault": "a result that does not fit short data ends the check without a report",
+    "noticed_by": "tests/causality/test_replay.py::test_a_window_that_is_longer_than_the_data_is_reported_with_the_way_out"
+  },
+  {
+    "module": "causality/replay.py",
     "fault": "a function that never looks at its data passes",
     "noticed_by": "tests/causality/test_replay.py::test_a_function_that_ignores_its_argument_is_refused"
   },

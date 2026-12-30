@@ -116,6 +116,24 @@ new = 'del text'
 
 [[fault]]
 module = "causality/replay.py"
+what = "a result that does not fit short data ends the check without a report"
+old = '''
+                    frame = as_frame(result, replayed.index)
+                except Exception as error:  # noqa: BLE001 - any error belongs in the report
+                    text = _in_words(error)
+                    found.failures.append(Failure(change, start, table.index[start], text))
+                    break
+'''
+new = '''
+                except Exception as error:  # noqa: BLE001 - any error belongs in the report
+                    text = _in_words(error)
+                    found.failures.append(Failure(change, start, table.index[start], text))
+                    break
+                frame = as_frame(result, replayed.index)
+'''
+
+[[fault]]
+module = "causality/replay.py"
 what = "a function that never looks at its data passes"
 old = 'if not (found.leaks or found.failures or found.reacted):'
 new = 'if False:'

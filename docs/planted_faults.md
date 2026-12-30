@@ -43,6 +43,7 @@ file the name begins with `test_` and has underscores.
 | --- | --- |
 | a position may use the close of its own day | [a position that uses its own close is caught as a position](../tests/causality/test_replay.py) |
 | an error of the function is kept quiet | [an error on short data is reported with the way out](../tests/causality/test_replay.py) |
+| a result that does not fit short data ends the check without a report | [a window that is longer than the data is reported with the way out](../tests/causality/test_replay.py) |
 | a function that never looks at its data passes | [a function that ignores its argument is refused](../tests/causality/test_replay.py) |
 | a function that gives random numbers is checked all the same | [a function with random results is refused](../tests/causality/test_replay.py) |
 | the rare days come before a long average has its first value | [the rare days come after long averages have settled](../tests/causality/test_changes.py) |
