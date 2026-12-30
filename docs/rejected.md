@@ -32,14 +32,24 @@ tested turned out to be a lucky one.
    average of the last 200 days. An idea had to match or beat it on the same names, in the older
    years and in the recent ones.
 3. **Beat 95 of 100 random rivals.** Random days, random names or a random order, with
-   everything else the same. For a ranking the rival is a lottery among the same names.
+   everything else the same. For a ranking the rival is a lottery among the same names. In other
+   words: luck may do as well in at most 5 of 100 tries.
 4. **Every day of the month.** A monthly rule can change its names on any of about 21 trading
    days. An idea is judged on all 21, and "better on 12 of 21" is a draw.
 5. **Names without hindsight.** A list of today's winners knows the future. Where it mattered,
    the test ran on lists as they were at the time, or on lists drawn by lot.
-6. **A draw goes to the simpler rule.** A difference smaller than the noise between two runs is
-   no difference.
+6. **A draw goes to the simpler rule.** A difference smaller than the noise mark is no difference.
 
+What was measured, with its usual name:
+
+- **The result for each unit of risk** is the Sharpe ratio, for a year of 252 trading days and with
+  no interest taken off.
+- **The worst fall** is the maximum drawdown on daily closes, and **the swing** is the volatility.
+- **The noise mark** is how much a result moves when one number of the ranking changes a little.
+  For the long list of names that is 0.11 of the Sharpe ratio and 2 points of the worst fall, for
+  example 22 of 100 instead of 20. For the short list it is 0.10 and 3.5 points.
+
+The marks are the first of the steps on the page [How an idea is judged](how_an_idea_is_judged.md).
 Most tests were checked by other AI sessions, which had not run them. They recounted the key
 numbers with their own code and tried to break the verdict. Several verdicts changed that way.
 
@@ -86,7 +96,7 @@ This book buys a few companies each quarter by a ranking on their reports and ne
 | Idea, and what it promised | How it was tested, and why it was rejected |
 | --- | --- |
 | **Test each measure alone, then combine the best ones**<br>A ranking made of the measures that work | *35 quarterly purchases, with the index members of each date*<br>No single measure and no combination passed |
-| **Rank inside each sector**<br>Cheap compared with its own kind | *The same purchases*<br>When nothing is sold, luck did as well in 17 of 100 tries. With ten new names every quarter it was 3.2, and 6 once the formula was repaired. The mark was 2.5 |
+| **Rank inside each sector**<br>Cheap compared with its own kind | *The same purchases*<br>When nothing is sold, luck did as well in 17 of 100 tries. With ten new names every quarter it was 3.2, and 6 once the formula was repaired. The mark was 2.5: two forms of the same idea were tried together, so each got half of the usual 5 |
 | **Hold more names**<br>A smaller fall | *The same purchases, several sizes*<br>None passed |
 | **Buy one or two months later**<br>Reports that are sure to be known | *The same purchases*<br>None passed |
 | **Only cheap companies above their own 200-day average**<br>Cheap, but not still falling | *Against random picks from the same list*<br>Luck did as well in 8 of 100 tries |

@@ -157,9 +157,9 @@ in this table are real: each happened in the private system or in an earlier ver
 
 [docs/rejected.md](docs/rejected.md) lists the ideas for trading that were tested in the private
 system, and why they were thrown out. Leaving the market when a fear index is high, for example,
-gave a lower result for each unit of risk, and the worst fall was just as deep. Our own ranking of
-names failed the same marks and still runs, on paper only. The steps are in
-[How an idea is judged](docs/how_an_idea_is_judged.md).
+gave a lower result for each unit of risk (the Sharpe ratio), and the worst fall was just as deep.
+Our own ranking of names failed the same marks and still runs, on paper only.
+[How an idea is judged](docs/how_an_idea_is_judged.md) lists the steps.
 
 ## Signal Desk
 
@@ -177,7 +177,7 @@ machine. Its prices are from the U.S. Energy Information Administration (Dec 202
 ## What this is not
 
 - **Not a strategy.** There are no rules for buying or selling in here, no settings, no list of
-  assets and no results.
+  assets and no results of the paper account.
 - **Not a backtester and not a broker connection.** The library opens no connection at all. You
   hand it the function that sends an order or fetches a calendar.
 - **Not proof.** No test proves that there is no leak, and no ledger knows what a broker filled.

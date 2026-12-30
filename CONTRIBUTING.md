@@ -56,7 +56,7 @@ could stand there by mistake, and what would go wrong then. `make faults` writes
 - Nothing that opens a connection. The caller hands over a function that does. The reasons for
   this and for other choices are in [docs/decisions](docs/decisions/README.md).
 - numpy and pandas, and no other package at run time.
-- No strategy: no rules for buying and selling, no settings, no results.
+- No strategy: no rules for buying and selling, no settings, and no results of an account.
 - Made-up numbers and names in examples and tests. Please send no keys, no account numbers, and
   no prices that you may not share.
 
