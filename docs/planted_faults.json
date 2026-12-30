@@ -50,6 +50,16 @@
     "noticed_by": "tests/causality/test_compare.py::test_the_earliest_row_is_named_first"
   },
   {
+    "module": "causality/dates.py",
+    "fault": "a date that is still text is taken for a word",
+    "noticed_by": "tests/causality/test_dates.py::test_an_honest_function_passes_with_every_form_of_a_date"
+  },
+  {
+    "module": "causality/dates.py",
+    "fault": "a price that is still text is taken for a date",
+    "noticed_by": "tests/causality/test_dates.py::test_texts_that_can_be_mistaken_for_dates_are_still_swapped"
+  },
+  {
     "module": "causality/replay.py",
     "fault": "a position may use the close of its own day",
     "noticed_by": "tests/causality/test_replay.py::test_a_position_that_uses_its_own_close_is_caught_as_a_position"
@@ -76,6 +86,11 @@
   },
   {
     "module": "causality/replay.py",
+    "fault": "a clean report is silent about the dates that never changed",
+    "noticed_by": "tests/causality/test_dates.py::test_a_date_of_the_own_row_stays_unseen_and_the_report_says_it"
+  },
+  {
+    "module": "causality/replay.py",
     "fault": "a function that refuses a gap passes without a word about it",
     "noticed_by": "tests/causality/test_changes.py::test_a_function_that_refuses_rare_days_passes_and_the_report_says_it"
   },
@@ -83,6 +98,11 @@
     "module": "causality/changes.py",
     "fault": "later rows are raised and lowered, but never swapped for other ones",
     "noticed_by": "tests/causality/test_replay.py::test_a_leak_of_the_shape_of_a_bar_is_only_seen_when_rows_are_swapped"
+  },
+  {
+    "module": "causality/changes.py",
+    "fault": "the dates are swapped together with the rows",
+    "noticed_by": "tests/causality/test_dates.py::test_functions_that_need_dates_in_order_pass"
   },
   {
     "module": "causality/changes.py",

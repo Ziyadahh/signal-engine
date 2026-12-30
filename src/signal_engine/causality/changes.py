@@ -10,12 +10,15 @@ missed "high minus low, divided by close", because they keep the shape of a bar.
 these missed a back-fill, on data without a gap.
 
 Limits: there are three rare days, and each comes once, near the end of the data, where long
-averages have settled. A leak that waits for another kind of day stays unseen.
+averages have settled. A leak that waits for another kind of day stays unseen. And dates never
+change (see ``dates``). So a position that uses the date of its own row passes, and a look at the
+date of a later row shows only when the rows are cut off.
 """
 
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 from typing import Any
 
 import numpy as np
@@ -42,17 +45,20 @@ def number_columns(table: pd.DataFrame) -> list[Any]:
     ]
 
 
-def other_futures(table: pd.DataFrame) -> dict[Change, pd.DataFrame]:
+def other_futures(table: pd.DataFrame, dates: Sequence[Any] = ()) -> dict[Change, pd.DataFrame]:
     """Return three other tables of the same shape, from which the later rows are taken.
 
     The third one takes whole rows from elsewhere, at random and always in the same way. A fixed
-    distance could put every Friday on a Friday.
+    distance could put every Friday on a Friday. Only the columns named in ``dates`` stay in
+    their place.
     """
     elsewhere = np.random.default_rng(0).permutation(len(table))
+    swapped = table.take(elsewhere).set_axis(table.index)
+    swapped[list(dates)] = table[list(dates)]
     return {
         Change.RAISED: _moved(table, factor=1.25, spreads=1),
         Change.LOWERED: _moved(table, factor=0.8, spreads=-1),
-        Change.SWAPPED: table.take(elsewhere).set_axis(table.index),
+        Change.SWAPPED: swapped,
     }
 
 

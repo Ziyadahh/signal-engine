@@ -85,6 +85,18 @@ old = 'int(places[0])'
 new = 'int(places[-1])'
 
 [[fault]]
+module = "causality/dates.py"
+what = "a date that is still text is taken for a word"
+old = 'or any(dates.is_monotonic_increasing for dates in _as_dates(column))'
+new = ''
+
+[[fault]]
+module = "causality/dates.py"
+what = "a price that is still text is taken for a date"
+old = 'and dates.nunique() == texts.nunique()'
+new = ''
+
+[[fault]]
 module = "causality/replay.py"
 what = "a position may use the close of its own day"
 old = 'start = max(row + 1 - self.lag, 0)'
@@ -117,6 +129,17 @@ new = 'row = len(table) // 2'
 
 [[fault]]
 module = "causality/replay.py"
+tests = "tests/causality/test_dates.py"
+what = "a clean report is silent about the dates that never changed"
+old = """
+    if dates:
+"""
+new = """
+    if False:
+"""
+
+[[fault]]
+module = "causality/replay.py"
 tests = "tests/causality/test_changes.py"
 what = "a function that refuses a gap passes without a word about it"
 old = 'not_tested.append(f"{day}: {_in_words(error)}")'
@@ -128,6 +151,13 @@ tests = "tests/causality/test_replay.py"
 what = "later rows are raised and lowered, but never swapped for other ones"
 old = 'elsewhere = np.random.default_rng(0).permutation(len(table))'
 new = 'elsewhere = np.arange(len(table))'
+
+[[fault]]
+module = "causality/changes.py"
+tests = "tests/causality/test_dates.py"
+what = "the dates are swapped together with the rows"
+old = 'swapped[list(dates)] = table[list(dates)]'
+new = 'pass'
 
 [[fault]]
 module = "causality/changes.py"

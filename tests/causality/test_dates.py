@@ -1,0 +1,206 @@
+"""Does the detector leave the dates alone when they are a column, as ``read_csv`` returns them?
+
+An index of dates never moved. A column of dates was swapped together with the rows, so honest
+functions failed with "index values must be monotonic".
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+import pandas as pd
+import pytest
+
+from signal_engine.causality import (
+    PLANTED_LEAKS,
+    Change,
+    LookAheadError,
+    RareDay,
+    assert_causal,
+    find_leaks,
+)
+from signal_engine.causality.changes import other_futures, with_rare_day
+from signal_engine.causality.dates import date_columns
+from signal_engine.causality.planted import one_bar_early
+from tests.causality.textbook import made_up_bars
+
+BARS = made_up_bars(60).reset_index(names="date")
+RATES = pd.DataFrame({"date": BARS["date"][5::10], "rate": [0.01, 0.02, 0.03, 0.02, 0.01, 0.02]})
+
+# How a file or a database may give the date, and how a function reads it.
+FORMS: dict[str, tuple[Callable[[Any], Any], Callable[[Any], Any]]] = {
+    "dates": (lambda days: days, lambda column: column),
+    "with a time zone": (
+        lambda days: days.dt.tz_localize("America/New_York"),
+        lambda column: column,
+    ),
+    "periods": (lambda days: days.dt.to_period("D"), lambda column: column.dt.to_timestamp()),
+    "objects": (lambda days: days.dt.date, pd.to_datetime),
+    "text, year first": (lambda days: days.dt.strftime("%Y-%m-%d"), pd.to_datetime),
+    "text, month first": (lambda days: days.dt.strftime("%m/%d/%Y"), pd.to_datetime),
+    "text, day first": (
+        lambda days: days.dt.strftime("%d.%m.%Y"),
+        lambda column: pd.to_datetime(column, format="%d.%m.%Y"),
+    ),
+    "text, name of the month": (
+        lambda days: days.dt.strftime("%d-%b-%y"),
+        lambda column: pd.to_datetime(column, format="%d-%b-%y"),
+    ),
+    "text in categories": (
+        lambda days: days.dt.strftime("%Y-%m-%d").astype("category"),
+        lambda column: pd.to_datetime(column.astype(str)),
+    ),
+}
+
+
+def average_of_a_month(bars: pd.DataFrame) -> Any:
+    """Return the mean close of the last 30 days on the calendar."""
+    return bars.rolling("30D", on="date", min_periods=10)["close"].mean()
+
+
+def close_and_rate(bars: pd.DataFrame) -> pd.Series:
+    """Merge a second table on the date, and use the newest rate that was known by then."""
+    return bars["close"] * pd.merge_asof(bars, RATES, on="date")["rate"]
+
+
+def last_finished_week(bars: pd.DataFrame) -> pd.Series:
+    """Return the close of the last week that was over, from a second table made of the bars."""
+    weeks = bars.resample("W-FRI", on="date")["close"].last().shift(1).rename("week")
+    return pd.merge_asof(bars, weeks, on="date", direction="forward")["week"]
+
+
+HONEST: dict[str, Callable[[Any], Any]] = {
+    "average of a month": average_of_a_month,
+    "close and rate": close_and_rate,
+    "last finished week": last_finished_week,
+}
+
+
+@pytest.mark.parametrize("name", HONEST)
+def test_functions_that_need_dates_in_order_pass(name: str) -> None:
+    assert_causal(HONEST[name], BARS)
+    assert_causal(lambda bars: HONEST[name](bars).shift(1), BARS, lag=1)
+
+
+@pytest.mark.parametrize("form", FORMS)
+def test_an_honest_function_passes_with_every_form_of_a_date(form: str) -> None:
+    write, read = FORMS[form]
+    bars = BARS.assign(date=write(BARS["date"]))
+    assert_causal(lambda table: average_of_a_month(table.assign(date=read(table["date"]))), bars)
+
+
+@pytest.mark.parametrize("clock", ["%H:%M", "%H:%M:%S"])
+def test_an_honest_function_passes_when_date_and_time_are_two_columns(clock: str) -> None:
+    """The time starts again every day, so this column alone is never in order."""
+    half_hours = pd.date_range("2031-01-06", periods=5 * 48, freq="30min")
+    times = half_hours[half_hours.indexer_between_time("09:30", "13:00")]
+    bars = made_up_bars(len(times)).reset_index(drop=True)
+    bars = bars.assign(date=times.strftime("%Y.%m.%d"), time=times.strftime(clock))
+
+    def average_of_two_hours(table: pd.DataFrame) -> Any:
+        when = pd.to_datetime(table["date"] + " " + table["time"])
+        return table["close"].set_axis(when).rolling("2h").mean().reset_index(drop=True)
+
+    assert_causal(average_of_two_hours, bars)
+    with pytest.raises(LookAheadError, match="looks ahead"):
+        assert_causal(one_bar_early(average_of_two_hours), bars)
+
+
+@pytest.mark.parametrize("leak", PLANTED_LEAKS)
+@pytest.mark.parametrize("name", HONEST)
+def test_every_planted_leak_is_still_caught(name: str, leak: str) -> None:
+    with pytest.raises(LookAheadError, match="looks ahead"):
+        assert_causal(PLANTED_LEAKS[leak](HONEST[name]), BARS)
+
+
+@pytest.mark.parametrize("form", FORMS)
+def test_all_but_the_date_is_still_swapped(form: str) -> None:
+    """This leak shows neither when rows are cut off nor when whole bars are raised or lowered."""
+    bars = BARS.assign(date=FORMS[form][0](BARS["date"]))
+
+    def wide_bar(table: pd.DataFrame) -> pd.Series:
+        return ((table["high"] - table["low"]) / table["close"] > 0.01).astype(int)
+
+    report = find_leaks(wide_bar, bars, lag=1)
+    assert {leak.change for leak in report.leaks} == {Change.SWAPPED}
+
+
+def test_a_merge_with_a_week_that_is_not_over_is_caught() -> None:
+    def this_week(bars: pd.DataFrame) -> pd.Series:
+        weeks = bars.resample("W-FRI", on="date")["close"].last().rename("week")
+        return pd.merge_asof(bars, weeks, on="date", direction="forward")["week"]
+
+    report = find_leaks(this_week, BARS)
+    assert report.looks_ahead == 4
+
+
+@pytest.mark.parametrize("form", FORMS)
+def test_no_change_of_the_data_moves_a_date(form: str) -> None:
+    bars = BARS.assign(date=FORMS[form][0](BARS["date"]))
+    changed = list(other_futures(bars, date_columns(bars)).values())
+    changed += [with_rare_day(bars, day, 50) for day in RareDay]
+    for table in changed:
+        assert not table["close"].equals(bars["close"])
+        pd.testing.assert_series_equal(table["date"], bars["date"])
+
+
+@pytest.mark.parametrize(
+    "texts",
+    [
+        ["calm", "wild"] * 30,
+        ["may"] * 40 + ["sep"] * 20,
+        ["t1"] * 40 + ["t2"] * 20,
+        ["1,500"] * 40 + ["1,720"] * 20,
+        ["1850", "1900"] * 30,
+        ["2000.25"] * 40 + ["2000.50"] * 20,
+        ["2031-01-02"] * 40 + ["2031-01-03", "unknown"] * 10,
+    ],
+    ids=["words", "months", "groups", "thousands", "up and down", "prices", "dates with a gap"],
+)
+def test_texts_that_can_be_mistaken_for_dates_are_still_swapped(texts: list[str]) -> None:
+    """Some versions of pandas read "may", "t1" and "1,500" as days in the years 1 and 500."""
+    bars = BARS.assign(mood=texts)
+    assert date_columns(bars) == ["date"]
+    assert_causal(lambda table: table["mood"].shift(1), bars, lag=1)
+    with pytest.raises(LookAheadError):
+        assert_causal(lambda table: table["mood"], bars, lag=1)
+
+
+def test_dates_are_swapped_when_there_is_nothing_else() -> None:
+    days = BARS["date"]
+    assert_causal(lambda dates: dates.shift(1), days, lag=1)
+    with pytest.raises(LookAheadError):
+        assert_causal(lambda dates: dates, days, lag=1)
+
+
+def test_a_date_of_the_own_row_stays_unseen_and_the_report_says_it() -> None:
+    """Most dates are known in advance, so this is honest. A date that is not looks the same."""
+
+    def held_on_mondays(bars: pd.DataFrame) -> pd.Series:
+        return bars["close"].shift(1).where(bars["date"].dt.day_of_week == 0)
+
+    report = find_leaks(held_on_mondays, BARS, lag=1)
+    assert report.ok
+    line = "other dates in 'date': they say when a row was, so they stay as they are"
+    assert report.not_tested == (line,)
+    assert f"  not tested   {line}\n" in str(report)
+
+
+def test_a_later_row_of_a_second_table_stays_unseen() -> None:
+    """The detector changes the data that it hands over, and nothing that the function brings."""
+
+    def rate_that_comes_next(bars: pd.DataFrame) -> pd.Series:
+        return bars["close"] * pd.merge_asof(bars, RATES, on="date", direction="forward")["rate"]
+
+    assert_causal(rate_that_comes_next, BARS)
+
+
+def test_a_function_of_nothing_but_the_dates_is_refused() -> None:
+    """Only other dates could show a leak of a calendar, and dates never change."""
+
+    def mondays(bars: pd.DataFrame) -> Any:
+        return (bars["date"].dt.day_of_week == 0).astype(int)
+
+    with pytest.raises(ValueError, match="and not only its dates"):
+        assert_causal(mondays, BARS, lag=1)

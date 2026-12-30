@@ -29,6 +29,13 @@ file the name begins with `test_` and has underscores.
 | the newest row is left out of the comparison | [several columns are all watched](../tests/causality/test_compare.py) |
 | the last difference is reported and not the first | [the earliest row is named first](../tests/causality/test_compare.py) |
 
+## [causality/dates.py](../src/signal_engine/causality/dates.py)
+
+| With this fault | this test fails |
+| --- | --- |
+| a date that is still text is taken for a word | [an honest function passes with every form of a date](../tests/causality/test_dates.py) |
+| a price that is still text is taken for a date | [texts that can be mistaken for dates are still swapped](../tests/causality/test_dates.py) |
+
 ## [causality/replay.py](../src/signal_engine/causality/replay.py)
 
 | With this fault | this test fails |
@@ -38,6 +45,7 @@ file the name begins with `test_` and has underscores.
 | a function that never looks at its data passes | [a function that ignores its argument is refused](../tests/causality/test_replay.py) |
 | a function that gives random numbers is checked all the same | [a function with random results is refused](../tests/causality/test_replay.py) |
 | the rare days come before a long average has its first value | [the rare days come after long averages have settled](../tests/causality/test_changes.py) |
+| a clean report is silent about the dates that never changed | [a date of the own row stays unseen and the report says it](../tests/causality/test_dates.py) |
 | a function that refuses a gap passes without a word about it | [a function that refuses rare days passes and the report says it](../tests/causality/test_changes.py) |
 
 ## [causality/changes.py](../src/signal_engine/causality/changes.py)
@@ -45,6 +53,7 @@ file the name begins with `test_` and has underscores.
 | With this fault | this test fails |
 | --- | --- |
 | later rows are raised and lowered, but never swapped for other ones | [a leak of the shape of a bar is only seen when rows are swapped](../tests/causality/test_replay.py) |
+| the dates are swapped together with the rows | [functions that need dates in order pass](../tests/causality/test_dates.py) |
 | no price is ever missing in the test | [a hidden leak is found on a rare day and only there](../tests/causality/test_changes.py) |
 | the crash is over on the next day | [each rare day is what its name says](../tests/causality/test_changes.py) |
 

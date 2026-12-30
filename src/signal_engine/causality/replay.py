@@ -14,9 +14,9 @@ such days (see ``changes``).
 
 Limits: no test proves that there is no leak. What was fitted outside the function is out of
 reach, like a scaler, a model or the best window that has seen all rows: fit it inside. So is a
-leak through a file, a clock or a list of names that was made later. A *position* that uses the
-close of its own day passes with ``lag=0``: check positions with ``lag=1``. Whether an indicator
-has settled after its first rows is another question, and it is not asked here.
+leak through a second table, a file, a clock or a list of names that was made later. A *position*
+that uses the close of its own day passes with ``lag=0``: check positions with ``lag=1``. Whether
+an indicator has settled after its first rows is another question, and it is not asked here.
 
 False alarms: two honest functions look like leaks. The last trading day of the month, when it is
 read from the rows, moves with the rows after it: take such dates from a calendar. A position
@@ -35,6 +35,7 @@ import pandas as pd
 
 from signal_engine.causality.changes import number_columns, other_futures, with_rare_day
 from signal_engine.causality.compare import Difference, as_frame, first_difference, rows_up_to
+from signal_engine.causality.dates import date_columns
 from signal_engine.causality.report import (
     Change,
     Failure,
@@ -105,7 +106,8 @@ def find_leaks(
     lowered and swapped. When several old values move at once, the report names the earliest.
 
     ``data``: a Series, a DataFrame or an array with one row per point in time, oldest first. A
-    few hundred rows are enough.
+    few hundred rows are enough. The dates may be the index or a column. They stay as they are,
+    so turn a date that is written as a number (20310103) into a date first.
 
     ``lag``: how many rows must pass before a value may be used. 0 is for an indicator: its
     value may use its own row. 1 is for a position that is held during a row: it may only use
@@ -130,7 +132,8 @@ def find_leaks(
         raise ValueError("lag must be 0 or more")
     given = _read(data)
     table = given.table
-    replay = _Replay(function, given.hand_over, lag, rtol, atol)
+    dates = date_columns(table)
+    replay = _Replay(function, given.hand_over, dates, lag, rtol, atol)
     full = replay.run(table)
     if replay.difference(full, replay.run(table)) is not None:
         raise ValueError(
@@ -144,7 +147,8 @@ def find_leaks(
     if not (found.leaks or found.failures or found.reacted):
         raise ValueError(
             "the result never changed although the data did, so nothing was tested; does the "
-            "function use its argument, and is the data long enough to give a value?"
+            "function use its argument, and not only its dates, and is the data long enough to "
+            "give a value?"
         )
     not_tested: list[str] = []
     if not (found.leaks or found.failures):
@@ -152,6 +156,11 @@ def find_leaks(
             found.leaks, not_tested = replay.check_rare_days(table, first)
         else:
             not_tested = [f"{_ALL_RARE_DAYS}: left out"]
+    if dates:
+        names = ", ".join(repr(name) for name in dates)
+        not_tested.append(
+            f"other dates in {names}: they say when a row was, so they stay as they are"
+        )
     return Report(
         rows_checked=len(checked),
         rows_possible=last - first + 1,
@@ -175,6 +184,7 @@ class _Replay:
 
     function: Callable[[Any], Any]
     hand_over: Callable[[pd.DataFrame], Any]
+    dates: list[Any]
     lag: int
     rtol: float
     atol: float
@@ -189,7 +199,7 @@ class _Replay:
     def check(self, table: pd.DataFrame, full: pd.DataFrame, rows: Iterable[int]) -> _Found:
         """Change what comes after each of these rows, and compare the result up to the row."""
         found = _Found()
-        futures = other_futures(table)
+        futures = other_futures(table, self.dates)
         for row in rows:
             newest = table.index[row]
             for change, start, replayed in self._replays(table, futures, row):

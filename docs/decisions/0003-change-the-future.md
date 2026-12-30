@@ -24,6 +24,12 @@ an old one. That makes it a metamorphic test, an idea of
 The swap exists because raising and lowering keep the shape of a bar, and a leak of the kind
 "high minus low, divided by close" survives both.
 
+What says when a row was stays in its place. That is the index, and also a column of dates or
+times, the way `pandas.read_csv` returns them. The swap used to take such a column along, and
+then honest functions failed, because pandas wants dates in order. Dates that are still text
+count when all of them can be read as dates and stand in order. Numbers never count: a date that
+is written as 20310103 has to be turned into a date first.
+
 When no value moved, the same is done around three rare days that are planted into the data: a
 gap, a wrong price and a crash. Not every function accepts such data. An error there is no
 failure, but the report names it. And a clean report says what it does not cover.
@@ -40,8 +46,11 @@ another result each time, and for one whose result never changes with the data.
   leak below the tolerance passes.
 - Two honest functions look like leaks: the last trading day of the month, when it is read from
   the rows, and a purchase at today's open. `causality/replay.py` says what to do about them.
+- Dates never change. So a position that uses the date of its own row passes, and a look at the
+  date of a later row shows only when the rows are cut off. A clean report names the columns
+  that were left alone.
 - Out of reach: what was fitted outside the function, such as a scaler or the best window, and a
-  leak through a file, a clock, or a list of names that was made later.
+  leak through a second table, a file, a clock, or a list of names that was made later.
 
 ## What would change our mind
 
@@ -52,5 +61,7 @@ were. And a way to prove from the source of pandas code that it cannot look ahea
 
 [`causality/replay.py`](../../src/signal_engine/causality/replay.py),
 [`causality/changes.py`](../../src/signal_engine/causality/changes.py),
+[`causality/dates.py`](../../src/signal_engine/causality/dates.py) (what stays in its place),
 [`causality/planted.py`](../../src/signal_engine/causality/planted.py) (five leaks that every
-check has to catch), [`tests/causality/test_replay.py`](../../tests/causality/test_replay.py).
+check has to catch), [`tests/causality/test_replay.py`](../../tests/causality/test_replay.py),
+[`tests/causality/test_dates.py`](../../tests/causality/test_dates.py).

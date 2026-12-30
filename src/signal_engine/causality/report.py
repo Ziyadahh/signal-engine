@@ -81,7 +81,7 @@ class Failure:
 class Report:
     """The result of a look-ahead test. Ask ``ok``, or print it.
 
-    ``not_tested`` says in words which rare days could not be tried, and why.
+    ``not_tested`` says in words what could not be tried, and why.
     """
 
     rows_checked: int

@@ -8,7 +8,7 @@ see in the source.
 | --- | --- | --- |
 | 1 | [The claim is on disk before the order leaves](0001-claim-before-send.md) | `orders/ledger.py`, `orders/submit.py` |
 | 2 | [Every doubt means stopped](0002-doubt-means-stopped.md) | `safety/emergency_stop.py`, and most other modules |
-| 3 | [Change the future, do not only cut it off](0003-change-the-future.md) | `causality/replay.py`, `causality/changes.py` |
+| 3 | [Change the future, do not only cut it off](0003-change-the-future.md) | `causality/replay.py`, `causality/changes.py`, `causality/dates.py` |
 | 4 | [Plant faults by hand](0004-plant-faults-by-hand.md) | `tests/planted_faults/`, `tools/planted_faults.py` |
 | 5 | [A simulator answers for a coin first](0005-a-coin-first.md) | `research/coin_race.py`, `research/evaluation.py` |
 | 6 | [Random rivals of the same shape](0006-random-rivals.md) | `research/random_entry.py` |
