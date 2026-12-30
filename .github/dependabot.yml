@@ -14,7 +14,9 @@ updates:
         patterns: ["*"]
 
   # The ranges in pyproject.toml start at the oldest versions that work, so they change only where
-  # they have to. These two are held back there on purpose.
+  # they have to. Two packages are left out here. The types of pandas are held back there on
+  # purpose. The build tool is not: ">=77" allows every newer one, and 77 is the oldest that knows
+  # the licence fields, so a suggestion could only raise that number without a reason.
   - package-ecosystem: uv
     directory: /
     schedule:

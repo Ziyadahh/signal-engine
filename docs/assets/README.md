@@ -3,7 +3,7 @@
 | File | What it is for |
 | --- | --- |
 | `hero-light.svg`, `hero-dark.svg` | The picture at the top of the [README](../../README.md), for a light and for a dark page |
-| `social.png` | The picture that is shown where a link to the repository is shared, 1280 x 640. The owner uploads it in the settings of the repository, under "Social preview" |
+| `social.png` | The picture for the places where somebody shares a link to the repository, 1280 x 640. GitHub does not take it from here: it is shown only after the owner has uploaded it in the settings of the repository, under "Social preview", and a changed picture has to be uploaded again |
 | `social.svg` | The source of `social.png` |
 | `signal-desk.gif` | A few seconds of a film about a private page, see [Signal Desk](../../README.md#signal-desk). It was recorded there, and nothing in this repository can draw it. Its prices are from the U.S. Energy Information Administration. The [film with sound](https://ziyadahh.github.io/signal-engine/desk/) has a voice and music made by machine |
 
