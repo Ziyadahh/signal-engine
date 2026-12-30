@@ -5,7 +5,7 @@
 | `hero-light.svg`, `hero-dark.svg` | The picture at the top of the [README](../../README.md), for a light and for a dark page |
 | `social.png` | The picture that is shown where a link to the repository is shared, 1280 x 640. The owner uploads it in the settings of the repository, under "Social preview" |
 | `social.svg` | The source of `social.png` |
-| `signal-desk.gif` | A few seconds of a film about a private page, see [Signal Desk](../../README.md#signal-desk). It was recorded there, and nothing in this repository can draw it. Its prices are from the U.S. Energy Information Administration |
+| `signal-desk.gif` | A few seconds of a film about a private page, see [Signal Desk](../../README.md#signal-desk). It was recorded there, and nothing in this repository can draw it. Its prices are from the U.S. Energy Information Administration. The [film with sound](https://ziyadahh.github.io/signal-engine/desk/) has a voice and music made by machine |
 
 Nothing in the first four is typed in. [`src/draw.py`](src/draw.py) runs
 [`examples/planted_leak.py`](../../examples/planted_leak.py), asks the detector what it finds,
