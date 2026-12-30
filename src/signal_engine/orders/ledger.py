@@ -286,6 +286,7 @@ class ClaimLedger:
         try:
             with self._locked(self._path, os.O_RDWR | os.O_APPEND) as descriptor:
                 yield _read(descriptor, self._path)
+                self._require_same_place()
                 _require_same_file(descriptor, self._path)
         except _durable.StillLockedError as error:
             raise LedgerError(f"{self._path} is in use: {error}") from None

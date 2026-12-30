@@ -386,6 +386,16 @@ new = 'return Path(os.path.realpath(given))'
 
 [[fault]]
 module = "orders/ledger.py"
+tests = "tests/orders/test_submit.py"
+what = "a link that changes while the claim is stored is noticed after the order has left"
+old = '''
+                yield _read(descriptor, self._path)
+                self._require_same_place()'''
+new = '''
+                yield _read(descriptor, self._path)'''
+
+[[fault]]
+module = "orders/ledger.py"
 what = "a program goes on without the second lock when it cannot have it"
 old = '''
                 raise self._unusable(error) from error

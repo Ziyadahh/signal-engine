@@ -108,6 +108,7 @@ file the name begins with `test_` and has underscores.
 | the advice about a changed link sends every finished order again | [who does what the text about the link says sends nothing twice](../tests/orders/test_processes.py) |
 | after a move the ledger is called lost, although the link leads to it | [after a move the link is named and not a lost file](../tests/orders/test_ledger.py) |
 | a link that cannot be followed is said to lead to another file | [a link that leads to itself is a ledger error](../tests/orders/test_ledger.py) |
+| a link that changes while the claim is stored is noticed after the order has left | [a link that changes while the claim is stored sends nothing](../tests/orders/test_submit.py) |
 | a program goes on without the second lock when it cannot have it | [without the second lock nothing can be claimed](../tests/orders/test_ledger.py) |
 | a second lock that was deleted is made again without a word | [a second lock that was deleted during a send is missed](../tests/orders/test_ledger.py) |
 | a child process that lives on keeps the lock after the send | [after the answer a child process does not keep the lock](../tests/orders/test_ledger.py) |

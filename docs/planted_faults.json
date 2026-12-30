@@ -276,6 +276,11 @@
   },
   {
     "module": "orders/ledger.py",
+    "fault": "a link that changes while the claim is stored is noticed after the order has left",
+    "noticed_by": "tests/orders/test_submit.py::test_a_link_that_changes_while_the_claim_is_stored_sends_nothing"
+  },
+  {
+    "module": "orders/ledger.py",
     "fault": "a program goes on without the second lock when it cannot have it",
     "noticed_by": "tests/orders/test_ledger.py::test_without_the_second_lock_nothing_can_be_claimed"
   },

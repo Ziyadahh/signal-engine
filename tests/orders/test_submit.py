@@ -225,6 +225,23 @@ def test_a_link_that_leads_to_itself_does_not_hide_that_the_order_left(
     assert caught.value.receipt == Receipt(order=ORDER, broker_id="81")
 
 
+def test_a_link_that_changes_while_the_claim_is_stored_sends_nothing(
+    tmp_path: Path, link: Path, broker: MadeUpBroker, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Every other program reads another file by now, and finds no claim there."""
+    ledger = ClaimLedger(link)
+
+    def flush(_: int) -> None:
+        monkeypatch.undo()
+        link.unlink()
+        link.symlink_to(tmp_path / "another ledger")
+
+    monkeypatch.setattr(_durable, "flush", flush)
+    with pytest.raises(LedgerError, match=r"leads to .*another ledger, but when"):
+        send_once(ledger, ORDER, broker.send)
+    assert broker.received() == []
+
+
 def test_a_clear_no_is_noted_and_the_next_order_may_leave(
     ledger: ClaimLedger, broker: MadeUpBroker
 ) -> None:
