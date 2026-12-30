@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -33,7 +33,7 @@ dev = [
     # A new version of these three can find fault with code that passed before. The types of
     # pandas are the last ones that go together with the oldest numpy above.
     "mypy==2.5.0",
-    "pandas-stubs==2.3.3.260113",
+    "pandas-stubs==3.1.2.261202",
     "ruff==0.17.8",
 ]
 
