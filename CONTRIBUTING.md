@@ -31,9 +31,8 @@ pip install -e ".[dev,fast]"
 | `make faults` | Breaks the package on purpose, once for every fault in the table, and names the test that noticed. It takes minutes |
 | `make format` | Repairs the style |
 
-GitHub runs the same commands on Linux and macOS, with Python 3.11 to 3.14, without numba, and
-with the oldest versions that are allowed. Python 3.15 runs there as well, and may fail until it
-has passed once.
+GitHub runs the same commands on Linux and macOS, with Python 3.11 to 3.15, without numba, and
+with the oldest versions that are allowed.
 
 If you use [pre-commit](https://pre-commit.com), run `pre-commit install` once. From then on the
 quick checks run before every commit, together with a search for passwords and keys in what you

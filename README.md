@@ -148,9 +148,8 @@ in this table are real: each happened in the private system or in an earlier ver
 - **With real processes.** They are [killed in the middle of an
   order](tests/orders/test_processes.py), and they race for the same one.
 - **Without a network.** The operating system [cuts it off](tools/without_network.sh).
-- **On other machines.** It was tested on a Mac with Python 3.11 to 3.13, and
-  [the checks on GitHub](.github/workflows/checks.yml) run it on Linux and with 3.14 as well.
-  Windows does not have the file locks that the ledger and the stop need.
+- **On Linux and macOS.** [GitHub runs all tests](.github/workflows/checks.yml) on both, with
+  Python 3.11 to 3.15. Windows does not have the file locks that the ledger and the stop need.
 - **The pages as well.** Every sample is run, and its output is compared with the page.
 
 ## What was tested and thrown out

@@ -166,15 +166,17 @@ def test_the_version_and_its_day_are_the_same_everywhere() -> None:
     assert f"\nversion: {version}\ndate-released: {iso_day}\n" in citation
 
 
-def test_the_versions_of_python_are_the_ones_of_the_package() -> None:
+def test_the_versions_of_python_are_the_same_everywhere() -> None:
+    """The ones that GitHub runs the tests with, and no other."""
+    checks = (ROOT / ".github" / "workflows" / "checks.yml").read_text(encoding="utf-8")
+    (listed,) = re.findall(r"^ +python: \[(.+)\]$", checks, re.MULTILINE)
+    versions = re.findall(r'"([^"]+)"', listed)
     project = PROJECT["project"]
-    versions = sorted(
-        entry.rpartition(" ")[2]
-        for entry in project["classifiers"]
-        if re.fullmatch(r"Programming Language :: Python :: 3\.\d+", entry)
-    )
-    assert f"Python {versions[0]} to {versions[-1]}" in README
+    named = [entry.rpartition(" ")[2] for entry in project["classifiers"] if ":: 3." in entry]
+    assert named == versions
     assert project["requires-python"] == f">={versions[0]}"
+    for page in ("README.md", "CONTRIBUTING.md"):
+        assert f"Python {versions[0]} to {versions[-1]}" in PAGES[page], page
 
 
 def test_the_readme_does_not_promise_too_many_planted_faults() -> None:

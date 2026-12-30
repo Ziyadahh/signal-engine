@@ -33,18 +33,15 @@ jobs:
     name: ${{ matrix.os }}, Python ${{ matrix.python }}, ${{ matrix.packages }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
-    continue-on-error: ${{ matrix.may-fail == true }}
     permissions:
       contents: read
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
-        python: ["3.11", "3.12", "3.13", "3.14"]
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
         packages: [the lock file]
         include:
-          # The newest version may still fail. It moves into the list above when it has passed once.
-          - { os: ubuntu-latest, python: "3.15", packages: the lock file, may-fail: true }
           - { os: ubuntu-latest, python: "3.13", packages: without numba }
           - { os: ubuntu-latest, python: "3.11", packages: the oldest versions }
     steps:
