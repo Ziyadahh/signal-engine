@@ -27,6 +27,7 @@ from signal_engine.orders import (
 )
 
 Moment = Literal["before the broker has it", "after the broker has it"]
+Habit = Literal["opens the ledger once", "opens it again for each order"]
 
 
 def order(key: str) -> Order:
@@ -120,12 +121,14 @@ def race(ledger: Path, book: Path, keys: list[str], start: Barrier, tell: Connec
     tell.send(sent)
 
 
-def take_turns(ledger: Path, book: Path, keys: list[str], turn: Barrier, tell: Connection) -> None:
+def take_turns(
+    ledger: Path, habit: Habit, book: Path, keys: list[str], turn: Barrier, tell: Connection
+) -> None:
     """Try one order after the other, like a program that runs all day, and report each step.
 
     It waits for its turn before each order, and once more while the order is on its way.
     """
-    broker, opened = MadeUpBroker(book), ClaimLedger(ledger)
+    broker, kept = MadeUpBroker(book), ClaimLedger(ledger)
 
     def send(order: Order) -> Receipt:
         receipt = broker.send(order)
@@ -135,6 +138,7 @@ def take_turns(ledger: Path, book: Path, keys: list[str], turn: Barrier, tell: C
 
     for key in keys:
         turn.wait(timeout=60)
+        opened = kept if habit == "opens the ledger once" else ClaimLedger(ledger)
         try:
             send_once(opened, order(key), send)
             tell.send(f"{key} is sent and noted")

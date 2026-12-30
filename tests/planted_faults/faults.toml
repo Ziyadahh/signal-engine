@@ -352,7 +352,7 @@ yield
 [[fault]]
 module = "orders/ledger.py"
 what = "a ledger with two names has two second locks"
-old = 'self._path = _where_it_leads(self._given)'
+old = 'self._path = _FOUND_FIRST.get(self._given, _where_it_leads(self._given))'
 new = 'self._path = self._given'
 
 [[fault]]
@@ -389,10 +389,17 @@ module = "orders/ledger.py"
 tests = "tests/orders/test_submit.py"
 what = "a link that changes while the claim is stored is noticed after the order has left"
 old = '''
-                yield _read(descriptor, self._path)
+                yield ledger
                 self._require_same_place()'''
 new = '''
-                yield _read(descriptor, self._path)'''
+                yield ledger'''
+
+[[fault]]
+module = "orders/ledger.py"
+tests = "tests/orders/test_processes.py"
+what = "a program that opens the ledger for each order follows the link to another file"
+old = '_FOUND_FIRST.get(self._given, _where_it_leads(self._given))'
+new = '_where_it_leads(self._given)'
 
 [[fault]]
 module = "orders/ledger.py"

@@ -281,6 +281,11 @@
   },
   {
     "module": "orders/ledger.py",
+    "fault": "a program that opens the ledger for each order follows the link to another file",
+    "noticed_by": "tests/orders/test_processes.py::test_a_program_that_runs_keeps_to_its_first_ledger"
+  },
+  {
+    "module": "orders/ledger.py",
     "fault": "a program goes on without the second lock when it cannot have it",
     "noticed_by": "tests/orders/test_ledger.py::test_without_the_second_lock_nothing_can_be_claimed"
   },

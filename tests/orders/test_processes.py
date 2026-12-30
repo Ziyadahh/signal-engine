@@ -16,6 +16,7 @@ from contextlib import suppress
 from multiprocessing.connection import Connection
 from multiprocessing.context import SpawnProcess
 from pathlib import Path
+from typing import get_args
 
 import numpy as np
 import pytest
@@ -28,6 +29,7 @@ from signal_engine.orders import (
     send_once,
 )
 from tests.orders.made_up_broker import (
+    Habit,
     MadeUpBroker,
     Moment,
     ask_for_the_open_claim,
@@ -160,7 +162,7 @@ def lead(link: Path, to: Path) -> None:
 def run_to_its_end(ledger: Path, book: Path, *keys: str) -> list[str]:
     """Start a program as on any other day, and return what it says about its orders."""
     alone = SPAWN.Barrier(1)
-    program, listen = start(take_turns, ledger, book, keys, alone)
+    program, listen = start(take_turns, ledger, "opens the ledger once", book, keys, alone)
     said = []
     with suppress(EOFError):
         while True:
@@ -244,7 +246,8 @@ def test_who_does_what_the_text_about_the_link_says_sends_nothing_twice(
         ClaimLedger.create(new)
 
     turn = SPAWN.Barrier(2)
-    program, listen = start(take_turns, link, book, ["monday", "tuesday"], turn)
+    keys = ["monday", "tuesday"]
+    program, listen = start(take_turns, link, "opens the ledger once", book, keys, turn)
     turn.wait(timeout=60)
     assert listen.recv() == "monday is on its way"
     if moment == "in the middle of an order":
@@ -266,3 +269,26 @@ def test_who_does_what_the_text_about_the_link_says_sends_nothing_twice(
     do_what_the_text_says(text, way, link, broker)
     run_to_its_end(link, book, "monday", "tuesday", "wednesday")
     assert sorted(broker.received()) == ["monday", "tuesday", "wednesday"]
+
+
+@pytest.mark.parametrize("habit", get_args(Habit))
+def test_a_program_that_runs_keeps_to_its_first_ledger(tmp_path: Path, habit: Habit) -> None:
+    """It asks for the order of Monday again, as a program does that looks once a minute.
+
+    A program that opened the ledger again for each order did not see that the link had changed.
+    It found no claim in the new file, and sent the order of Monday twice.
+    """
+    link, new, book = (tmp_path / name for name in ("link", "new", "book"))
+    link.symlink_to(tmp_path / "old")
+    ClaimLedger.create(link)
+    ClaimLedger.create(new)
+    turn = SPAWN.Barrier(2)
+    program, listen = start(take_turns, link, habit, book, ["monday", "monday"], turn)
+    turn.wait(timeout=60)
+    turn.wait(timeout=60)
+    assert [listen.recv(), listen.recv()] == ["monday is on its way", "monday is sent and noted"]
+    lead(link, new)
+    turn.wait(timeout=60)
+    assert listen.recv().startswith(f"LedgerError: {link} leads to {new}, but when this program")
+    program.join(timeout=60)
+    assert MadeUpBroker(book).received() == ["monday"]

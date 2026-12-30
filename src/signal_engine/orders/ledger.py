@@ -73,6 +73,10 @@ from signal_engine.orders.order import Receipt
 _log = logging.getLogger(__name__)
 _VERSION = 1
 
+# Where each path led when this program found a ledger there for the first time. A program that
+# makes a new ClaimLedger for each order keeps to that file as well: its claims are in no other.
+_FOUND_FIRST: dict[Path, Path] = {}
+
 
 class Outcome(StrEnum):
     """What became of an order that was claimed."""
@@ -152,10 +156,10 @@ class ClaimLedger:
         """Use the ledger at this path, and wait up to this long for other programs.
 
         A symbolic link is followed here, so that both names lead to the same second lock. When it
-        leads to another file later, every step ends with a LedgerError.
+        leads to another file later, every step ends with a LedgerError, also with a new object.
         """
         self._given = Path(path).absolute()
-        self._path = _where_it_leads(self._given)
+        self._path = _FOUND_FIRST.get(self._given, _where_it_leads(self._given))
         self._wait_seconds = wait_seconds
         self._sending: tuple[int, int] | None = None  # the process and the thread that send
         self._unanswered = False  # an order of this block may be on its way
@@ -285,7 +289,9 @@ class ClaimLedger:
         """Open, lock and read the file, and make sure at the end that it is still the same one."""
         try:
             with self._locked(self._path, os.O_RDWR | os.O_APPEND) as descriptor:
-                yield _read(descriptor, self._path)
+                ledger = _read(descriptor, self._path)
+                _FOUND_FIRST.setdefault(self._given, self._path)
+                yield ledger
                 self._require_same_place()
                 _require_same_file(descriptor, self._path)
         except _durable.StillLockedError as error:
