@@ -3,6 +3,9 @@
 Small Python modules from a paper-trading system: a look-ahead detector for any pandas function,
 an order ledger that never sends twice, an emergency stop, and tests that tell skill from luck.
 
+[![checks](https://github.com/Ziyadahh/signal-engine/actions/workflows/checks.yml/badge.svg)](https://github.com/Ziyadahh/signal-engine/actions/workflows/checks.yml)
+[![planted faults](https://github.com/Ziyadahh/signal-engine/actions/workflows/planted-faults.yml/badge.svg)](https://github.com/Ziyadahh/signal-engine/actions/workflows/planted-faults.yml)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
   <img src="docs/assets/hero-light.svg" width="100%" alt="The same random prices twice. With a look-ahead leak 100 becomes 387. The detector fails it on row 9. After one shift 100 becomes 82.">
