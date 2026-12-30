@@ -1,0 +1,97 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  style:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: latest-known
+          require-checksums: true
+          python-version: "3.13"
+      - run: uv sync --locked --extra dev
+      - run: uv run --no-sync make lint
+
+  tests:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}, ${{ matrix.packages }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    continue-on-error: ${{ matrix.may-fail == true }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+        packages: [the lock file]
+        include:
+          # The newest version may still fail. It moves into the list above when it has passed once.
+          - { os: ubuntu-latest, python: "3.15", packages: the lock file, may-fail: true }
+          - { os: ubuntu-latest, python: "3.13", packages: without numba }
+          - { os: ubuntu-latest, python: "3.11", packages: the oldest versions }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: latest-known
+          require-checksums: true
+          python-version: ${{ matrix.python }}
+      - if: matrix.packages == 'the lock file'
+        run: uv sync --locked --extra dev --extra fast
+      - if: matrix.packages == 'without numba'
+        run: uv sync --locked --extra dev
+      - if: matrix.packages == 'the oldest versions'
+        run: |
+          uv venv
+          uv pip install --resolution lowest-direct --editable ".[dev,fast]"
+      - run: uv run --no-sync make types
+      - name: Let an ordinary user cut off the network
+        if: runner.os == 'Linux'
+        run: sudo sysctl --write kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Make sure that the network is really gone
+        run: |
+          look=(curl --silent --show-error --output /dev/null --max-time 20 https://github.com)
+          "${look[@]}"
+          if tools/without_network.sh "${look[@]}"; then
+            echo "There still is a network." >&2
+            exit 1
+          fi
+      - name: Run the tests without a network
+        run: uv run --no-sync make offline
+
+  all-green:
+    name: all checks
+    if: always()
+    needs: [style, tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Fail unless every job before this one succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ]
+          done

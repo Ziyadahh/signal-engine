@@ -1,0 +1,31 @@
+name: A fault that no test notices
+description: You broke the code on purpose, and everything stayed green.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the most useful thing you can send. The faults that are noticed so far are in [docs/planted_faults.md](https://github.com/Ziyadahh/signal-engine/blob/main/docs/planted_faults.md).
+  - type: textarea
+    id: change
+    attributes:
+      label: The change
+      description: As a diff, or the old line and the new one. It should be a mistake that can happen, not sabotage.
+      render: diff
+    validations:
+      required: true
+  - type: textarea
+    id: harm
+    attributes:
+      label: What would go wrong with it?
+      description: In words, for a person who relies on the module.
+      placeholder: An order that got no answer would be sent a second time.
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: On which state of the repository did you try it?
+      placeholder: The first seven letters and digits of the commit id
+    validations:
+      required: true

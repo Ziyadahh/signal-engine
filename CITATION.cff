@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you publish something that builds on this code, please name it like this.
+type: software
+title: Signal Engine
+abstract: >-
+  Small Python modules from a paper-trading system: a look-ahead detector for any pandas
+  function, an order ledger that never sends twice, an emergency stop, and tests that tell skill
+  from luck.
+authors:
+  - name: Signal Engine authors
+repository-code: https://github.com/Ziyadahh/signal-engine
+license: MIT

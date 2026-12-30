@@ -1,0 +1,31 @@
+name: Something is wrong
+description: The code does something other than what its documentation says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An issue is public. Please leave out keys, account numbers, orders and prices that you may not share. Made-up numbers do just as well. Errors of the ledger also name the computer that they come from: replace that name.
+  - type: textarea
+    id: example
+    attributes:
+      label: The smallest example that shows it
+      description: Something that others can run, with made-up data.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: With the whole traceback, if there is one.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Your system
+      description: The commit of this repository, Python, numpy, pandas, and the operating system.
+      placeholder: The commit id, Python 3.12, numpy 2.3, pandas 3.0, Linux
+    validations:
+      required: true

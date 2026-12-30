@@ -1,0 +1,32 @@
+# Security
+
+## Report a weakness
+
+Please do not open a public issue for it. Use the private form of GitHub:
+[report a vulnerability](https://github.com/Ziyadahh/signal-engine/security/advisories/new).
+Only the people who look after this repository can read it.
+
+Write what you did, what happened, and what you expected. The smallest example that shows it
+helps the most. There is no bounty, and no promise how soon you get an answer: this is a small
+project. A weakness that is confirmed gets a fix, a planted fault that would bring it back, and
+a line in the [changelog](CHANGELOG.md), with your name if you want that.
+
+## What counts
+
+There is no server behind this repository and no account with money. What counts is what can
+happen to you when you build on the code:
+
+- an order can leave twice, or before its claim is stored
+- a strategy can trade although a stop is in force
+- a secret gets into a log although the module about it says that it is hidden
+- numbers of a broker pass that should be in doubt
+- a stranger can change what the checks on GitHub run
+- this repository shows a key, an address or a name that should not be public
+
+Every module says under "Limits" what it does not do. Those points are known. A better way is
+still welcome, as an ordinary issue.
+
+## Which version
+
+The newest state of `main` is the only one that gets fixes. This project is not on PyPI: the
+package with the name `signal-engine` over there belongs to another project.
