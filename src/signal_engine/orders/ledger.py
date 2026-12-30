@@ -15,8 +15,8 @@ Limits: one ledger for one account, on one machine. A second machine has its own
 knows nothing about this one. The ledger says which orders left, not which were filled. While
 the answer to one order is open no other order can be claimed, so it is made for a handful of
 orders a day and not for thousands. When whole lines at the end get lost it cannot notice: never
-clean the file up, and never put back an old copy. The locks keep out only programs that use this
-module.
+clean the file up, and never put back an old copy as it is. The locks keep out only programs that
+use this module.
 
 A symbolic link to the ledger is followed. Stop every program before you make it lead somewhere
 else, and move the ledger there with its second file. A program that still runs stops when it sees
@@ -76,6 +76,11 @@ _VERSION = 1
 # Where each path led when this program found a ledger there for the first time. A program that
 # makes a new ClaimLedger for each order keeps to that file as well: its claims are in no other.
 _FOUND_FIRST: dict[Path, Path] = {}
+
+_AN_OLD_COPY = (
+    "An old copy of the ledger lacks the newest orders, and they would be sent again: note them in "
+    "it before any program starts"
+)
 
 
 class Outcome(StrEnum):
@@ -344,8 +349,8 @@ class ClaimLedger:
                 "sending just now. Make sure that none is, and put an empty file there"
             )
         return LedgerError(
-            f"{self._path} is missing. Look for the lost file first; only a new account starts "
-            "with ClaimLedger.create()"
+            f"{self._path} is missing. Look for the lost file first. {_AN_OLD_COPY}. Only a new "
+            "account starts with ClaimLedger.create()"
         )
 
 
@@ -409,7 +414,7 @@ def _second_lock(path: Path) -> Path:
 def _require_same_file(descriptor: int, path: Path) -> None:
     """Stop when the path leads to another file by now, for example to a restored copy."""
     if not os.path.samestat(os.fstat(descriptor), path.stat()):
-        raise LedgerError(f"{path} was replaced while it was in use")
+        raise LedgerError(f"{path} was replaced while it was in use. {_AN_OLD_COPY}")
 
 
 def _store(descriptor: int, line: str) -> None:

@@ -911,7 +911,7 @@ def test_a_ledger_that_was_replaced_meanwhile_is_refused(
     ledger.claim("monday buy ABC", ORDER)
     ledger.answer("monday buy ABC", Outcome.SENT, "81")
     put_a_copy_in_its_place(path, step, monkeypatch)
-    with pytest.raises(LedgerError, match="was replaced"):
+    with pytest.raises(LedgerError, match=r"was replaced .*An old copy .* lacks the newest orders"):
         ledger.claim("tuesday buy ABC", ORDER)
 
 

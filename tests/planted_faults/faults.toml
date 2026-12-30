@@ -485,6 +485,13 @@ line + "\n")'''
 
 [[fault]]
 module = "orders/ledger.py"
+tests = "tests/orders/test_processes.py"
+what = "who looks for a lost ledger is not told that an old copy sends orders again"
+old = 'Look for the lost file first. {_AN_OLD_COPY}. Only a new "'
+new = 'Look for the lost file first. Only a new "'
+
+[[fault]]
+module = "orders/ledger.py"
 what = "a ledger can be swapped for an older copy while it is in use"
 old = 'if not os.path.samestat(os.fstat(descriptor), path.stat()):'
 new = 'if False:'

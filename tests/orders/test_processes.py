@@ -271,6 +271,29 @@ def test_who_does_what_the_text_about_the_link_says_sends_nothing_twice(
     assert sorted(broker.received()) == ["monday", "tuesday", "wednesday"]
 
 
+def test_who_puts_back_an_old_copy_as_the_text_says_sends_nothing_twice(tmp_path: Path) -> None:
+    """The ledger is lost, and the copy of last night does not know the order of Monday."""
+    path, copy, book = (tmp_path / name for name in ("ledger", "copy", "book"))
+    ClaimLedger.create(path)
+    shutil.copy(path, copy)
+    run_to_its_end(path, book, "monday")
+    path.unlink()
+    (text,) = run_to_its_end(path, book, "monday")
+    assert text.startswith(
+        f"LedgerError: {path} is missing. Look for the lost file first. An old copy of the ledger "
+        "lacks the newest orders, and they would be sent again: note them in it before any program "
+        "starts. "
+    )
+
+    shutil.copy(copy, path)
+    old, broker = ClaimLedger(path), MadeUpBroker(book)
+    for key in broker.received():
+        old.claim(key, {"symbol": "ABC", "side": "buy", "quantity": "10"})
+        old.answer(key, Outcome.SENT, "looked into the order book of the broker")
+    run_to_its_end(path, book, "monday", "tuesday")
+    assert broker.received() == ["monday", "tuesday"]
+
+
 @pytest.mark.parametrize("habit", get_args(Habit))
 def test_a_program_that_runs_keeps_to_its_first_ledger(tmp_path: Path, habit: Habit) -> None:
     """It asks for the order of Monday again, as a program does that looks once a minute.
