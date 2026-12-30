@@ -108,6 +108,19 @@ def test_an_honest_function_passes_when_date_and_time_are_two_columns(clock: str
         assert_causal(one_bar_early(average_of_two_hours), bars)
 
 
+def test_a_result_with_the_dates_as_its_labels_is_refused_with_two_ways_out() -> None:
+    """The labels of the data are numbers here, so the rows of the two do not fit together."""
+
+    def average(bars: pd.DataFrame) -> pd.Series:
+        return bars.set_index("date")["close"].rolling("30D").mean()
+
+    ways_out = r"set_index or reset_index, do that before the check, or .* with to_numpy\(\)"
+    with pytest.raises(TypeError, match=f"the same kind of row labels as the data.*{ways_out}"):
+        assert_causal(average, BARS)
+    assert_causal(lambda bars: bars["close"].rolling("30D").mean(), BARS.set_index("date"))
+    assert_causal(lambda bars: average(bars).to_numpy(), BARS)
+
+
 @pytest.mark.parametrize("leak", PLANTED_LEAKS)
 @pytest.mark.parametrize("name", HONEST)
 def test_every_planted_leak_is_still_caught(name: str, leak: str) -> None:

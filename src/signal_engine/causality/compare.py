@@ -62,7 +62,11 @@ def rows_up_to(frame: pd.DataFrame, label: Any) -> pd.DataFrame:
     try:
         count = frame.index.searchsorted(label, side="right")
     except TypeError as error:
-        raise TypeError("the result must carry the same kind of row labels as the data") from error
+        raise TypeError(
+            "the result must carry the same kind of row labels as the data; when the function "
+            "calls set_index or reset_index, do that before the check, or return the plain values "
+            "with to_numpy()"
+        ) from error
     return frame.iloc[:count]
 
 
