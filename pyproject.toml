@@ -1,0 +1,147 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signal-engine"
+dynamic = ["version"]
+description = "Small modules from a paper-trading system: a look-ahead detector for any pandas function, an order ledger that never sends twice, an emergency stop, and tests that tell skill from luck."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Signal Engine authors" }]
+dependencies = ["numpy>=1.26", "pandas>=2.1"]
+classifiers = [
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+fast = ["numba>=0.59"]
+dev = [
+    "hypothesis>=6.100",
+    "pytest>=8.2",
+    "pytest-cov>=7",
+    "python-dateutil>=2.8",
+    # A new version of these three can find fault with code that passed before. The types of
+    # pandas are the last ones that go together with the oldest numpy above.
+    "mypy==2.5.0",
+    "pandas-stubs==2.3.3.260113",
+    "ruff==0.17.8",
+]
+
+[project.urls]
+Source = "https://github.com/Ziyadahh/signal-engine"
+Changelog = "https://github.com/Ziyadahh/signal-engine/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "signal_engine.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+signal_engine = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "."]
+
+[tool.ruff.lint]
+select = [
+    "A",    # names that hide a built-in
+    "ARG",  # unused arguments
+    "B",    # likely bugs
+    "BLE",  # "except Exception" without a reason
+    "C4",   # comprehensions
+    "C90",  # functions with too many branches
+    "D",    # docstrings
+    "D415",
+    "DTZ",  # dates without a time zone
+    "E",
+    "ERA",  # commented-out code
+    "F",
+    "FIX",  # notes to do something later
+    "FURB",
+    "G",    # logging calls
+    "I",
+    "LOG",
+    "N",
+    "NPY",
+    "PERF",
+    "PGH",  # "ignore" comments without a rule name
+    "PIE",
+    "PLC",
+    "PLE",
+    "PLW",
+    "PT",
+    "PTH",
+    "RET",
+    "RSE",
+    "RUF",
+    "S",    # security
+    "SIM",
+    "SLF",  # use of private names of another object
+    "T20",  # print in a library
+    "TID",
+    "UP",
+    "W",
+]
+ignore = [
+    "D105", # a docstring for every magic method
+    "D107", # a docstring for every __init__
+    "D400", # a first line may also end with a question mark, see D415
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "D102", # test names say what is tested
+    "D103",
+    "S101", # tests use assert
+    "S603", # tests start their own scripts
+]
+"examples/**" = ["T20"]
+"tools/**" = ["S603", "T20"]
+
+[tool.mypy]
+strict = true
+warn_unreachable = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+mypy_path = "src"
+explicit_package_bases = true
+files = ["src", "tests", "examples", "tools"]
+
+[[tool.mypy.overrides]]
+# The first one ships no type information, and numba does not have to be installed.
+module = ["dateutil.*", "numba.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.2"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = ["-ra", "--strict-markers", "--strict-config", "-m", "not planted_faults"]
+filterwarnings = ["error"]
+xfail_strict = true
+markers = [
+    "planted_faults: breaks the package on purpose and runs its tests; slow, start it with -m planted_faults",
+]
+
+[tool.coverage.run]
+branch = true
+source_pkgs = ["signal_engine"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true

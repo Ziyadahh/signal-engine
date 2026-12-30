@@ -1,0 +1,26 @@
+Signal Engine
+Copyright (c) 2026 Signal Engine authors
+
+The code and the texts of this repository are under the MIT licence, see LICENSE.
+
+No code of another project was copied into this repository. It uses these packages, which are
+installed next to it and keep their own licences, like the packages that they bring with them:
+
+  at run time      numpy (BSD-3-Clause and others), pandas (BSD-3-Clause), and python-dateutil
+                   (BSD-3-Clause), which pandas needs
+  if you want it   numba (BSD-2-Clause), and llvmlite (BSD-2-Clause and Apache-2.0 with the LLVM
+                   exception), which numba needs
+  for development  coverage (Apache-2.0), hypothesis (MPL-2.0), mypy (MIT), pandas-stubs
+                   (BSD-3-Clause), pytest (MIT), pytest-cov (MIT), python-dateutil
+                   (BSD-3-Clause), ruff (MIT)
+
+docs/assets/social.png was drawn with two fonts. The font files are not in this repository. Both
+fonts are under the SIL Open Font License 1.1, https://openfontlicense.org:
+
+  Atkinson Hyperlegible Next, Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors
+  (https://github.com/googlefonts/atkinson-hyperlegible-next)
+  Source Serif 4, Copyright 2014 The Source Serif 4 Project Authors
+  (https://github.com/adobe-fonts/source-serif)
+
+Names of products and companies belong to their owners. They are used only to say what is
+meant, and no person or company named here has approved this project or takes part in it.

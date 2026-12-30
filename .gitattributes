@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# Written by a program. GitHub folds these in a pull request.
+docs/planted_faults.json linguist-generated
+docs/planted_faults.md linguist-generated
+uv.lock linguist-generated
