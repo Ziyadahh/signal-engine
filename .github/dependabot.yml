@@ -13,12 +13,17 @@ updates:
       actions:
         patterns: ["*"]
 
+  # The ranges in pyproject.toml start at the oldest versions that work, so they change only where
+  # they have to. The types of pandas are held back there on purpose.
   - package-ecosystem: uv
     directory: /
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
+    versioning-strategy: increase-if-necessary
+    ignore:
+      - dependency-name: pandas-stubs
     groups:
       packages:
         patterns: ["*"]

@@ -26,13 +26,17 @@ def _the_system_can_do_it() -> None:
 
 
 def test_a_program_finds_no_network() -> None:
+    """Without a network a Mac opens no server. Linux opens one, and nobody can reach it."""
     try:
         server = socket.create_server(("127.0.0.1", 0))
     except OSError:
         pytest.skip("the network is cut off already")
     with server:
         program = [sys.executable, "-c", CONNECT, str(server.getsockname()[1])]
-        assert run(*program).returncode == 0
+        as_usual = run(*program)
+        if "Network is unreachable" in as_usual.stderr:
+            pytest.skip("the network is cut off already")
+        assert as_usual.returncode == 0, as_usual.stderr
         assert run(SCRIPT, *program).returncode != 0
 
 
