@@ -48,6 +48,8 @@ again. A broker may not offer that, so here a second request is not sent at all.
 - One lost reply blocks the whole account until a person, or a program that knows this broker,
   has looked.
 - A `send` that hangs blocks the other programs as well, so it needs a time limit of its own.
+- What `send` does inside cannot be seen from here. Some libraries try again by themselves after
+  an error, and then one claim stands for two orders. That has to be turned off.
 - Two flushes for each order. This is made for a handful of orders a day, not for thousands.
 - One ledger, one account, one machine. A second machine has its own ledger and knows nothing
   about this one, and a network drive may ignore the locks. A new ledger needs a drive with hard

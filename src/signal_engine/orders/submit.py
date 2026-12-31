@@ -11,7 +11,9 @@ leaves. An error after that frees nothing: only a clear "no" from the broker cou
 sent".
 
 Limits: nothing here tries again by itself, and nothing here asks the broker. That is the job of
-a person, or of a program that knows how this broker searches for an order by its key.
+a person, or of a program that knows how this broker searches for an order by its key. What
+``send`` does inside cannot be seen from here. Some libraries try again by themselves after an
+error, and then one claim stands for two orders: turn that off.
 """
 
 from __future__ import annotations
@@ -38,10 +40,11 @@ def send_once(
 ) -> Receipt:
     """Send the order if it was never claimed before, and return the receipt.
 
-    Give ``send`` a time limit of its own: the other programs have to wait until it is back. When
-    it gives up, nothing that it started may go on. Only a child process made by ``fork`` is seen
-    from here, and waited for. A thread, an older worker process or another program that is still
-    sending is not, and "not sent" would be wrong a moment later.
+    ``send`` may try only once, also inside of the library that it uses. Give it a time limit of
+    its own: the other programs have to wait until it is back. When it gives up, nothing that it
+    started may go on. Only a child process made by ``fork`` is seen from here, and waited for. A
+    thread, an older worker process or another program that is still sending is not, and "not
+    sent" would be wrong a moment later.
 
     ``may_send`` is asked at the last moment, after the claim and right before the order leaves.
     It raises an error when the order has to stay, for example
