@@ -247,7 +247,8 @@ def test_a_second_column_of_dates_does_not_hide_that_the_newest_row_comes_first(
 
 def two_assets(form: str, *by: str, newest_first: bool = False) -> pd.DataFrame:
     """Return the bars of two assets under each other, sorted by these columns."""
-    both = pd.concat([BARS.assign(asset="ABC"), BARS.assign(asset="XYZ", close=BARS["low"])])
+    other_close = BARS["close"].to_numpy()[::-1]
+    both = pd.concat([BARS.assign(asset="ABC"), BARS.assign(asset="XYZ", close=other_close)])
     directions = [name == "asset" or not newest_first for name in by]
     both = both.sort_values(list(by), ascending=directions, ignore_index=True)
     return both.assign(date=FORMS[form][0](both["date"]))
@@ -280,6 +281,32 @@ def test_assets_under_each_other_are_accepted_when_the_days_are_in_order(form: s
     assert_causal(lambda table: table.groupby("asset")["close"].cummax(), bars)
     with pytest.raises(LookAheadError):
         assert_causal(xyz_follows_abc, bars)
+
+
+def test_a_rank_among_assets_gets_the_hint_to_put_each_of_them_into_a_column() -> None:
+    """It is honest. But the other assets of the same day are later rows in this table."""
+    bars = two_assets("dates", "date", "asset")
+    report = find_leaks(lambda table: table.groupby("date")["close"].rank(), bars)
+    assert (
+        "  a hint       some rows have the same date; if they are different assets, put each asset "
+        "into a column\n"
+    ) in str(report)
+
+    closes = bars.pivot(index="date", columns="asset", values="close")
+    assert_causal(lambda table: table.rank(axis=1), closes)
+    own = find_leaks(lambda table: table.groupby("asset")["close"].cummax(), bars)
+    assert "a hint" not in str(own)
+
+
+@pytest.mark.parametrize("place", ["index", "column"])
+def test_a_date_that_stays_for_weeks_is_no_reason_for_the_hint(place: str) -> None:
+    """The day of the last report comes again and again, and the date still tells rows apart."""
+    bars = BARS.assign(reported=["2031-01-31"] * 30 + ["2031-04-30"] * 30)
+    if place == "index":
+        bars = bars.set_index("date")
+    report = find_leaks(lambda table: table["close"].shift(-1), bars)
+    assert not report.ok
+    assert "a hint" not in str(report)
 
 
 def test_one_day_in_the_wrong_place_is_enough_to_refuse_the_table() -> None:

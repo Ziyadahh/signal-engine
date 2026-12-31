@@ -81,7 +81,8 @@ class Failure:
 class Report:
     """The result of a look-ahead test. Ask ``ok``, or print it.
 
-    ``not_tested`` says in words what could not be tried, and why.
+    ``not_tested`` says in words what could not be tried, and why. ``hints`` say what can make an
+    honest function look like a leak.
     """
 
     rows_checked: int
@@ -90,6 +91,7 @@ class Report:
     failures: tuple[Failure, ...]
     not_tested: tuple[str, ...] = ()
     lag: int = 0
+    hints: tuple[str, ...] = ()
 
     @property
     def ok(self) -> bool:
@@ -115,7 +117,10 @@ class Report:
             lines += self._about_leaks()
         if self.failures:
             lines += self._about_failures()
-        lines = lines or ["No look-ahead found: the past never moved when the later rows changed."]
+        if self.ok:
+            lines = ["No look-ahead found: the past never moved when the later rows changed."]
+        else:
+            lines += [f"  a hint       {hint}" for hint in self.hints]
         lines.append(f"  checked      {checked}")
         if self.ok:
             lines += self._what_is_left_open()

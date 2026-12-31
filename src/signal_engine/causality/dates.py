@@ -54,6 +54,14 @@ def out_of_order(table: pd.DataFrame) -> list[Any]:
     return names
 
 
+def share_a_date(table: pd.DataFrame) -> bool:
+    """Tell whether two rows have the same date, and no index of dates tells them apart."""
+    dates = date_columns(table)
+    if not dates or _says_when(table.index.to_series()):
+        return False
+    return bool(table.duplicated(subset=dates).any())
+
+
 def _says_when(column: pd.Series) -> bool:
     kind = infer_dtype(column.astype(object))
     if kind != "string":

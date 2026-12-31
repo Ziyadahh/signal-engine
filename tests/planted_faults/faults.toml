@@ -167,6 +167,13 @@ new = 'for name in ():'
 [[fault]]
 module = "causality/replay.py"
 tests = "tests/causality/test_dates.py"
+what = "an honest rank among assets is called a leak, and nothing points to the table"
+old = 'if share_a_date(table) else'
+new = 'if False else'
+
+[[fault]]
+module = "causality/replay.py"
+tests = "tests/causality/test_dates.py"
 what = "a clean report is silent about the dates that never changed"
 old = """
     if dates:

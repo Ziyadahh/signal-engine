@@ -49,6 +49,7 @@ file the name begins with `test_` and has underscores.
 | a function that gives random numbers is checked all the same | [a function with random results is refused](../tests/causality/test_replay.py) |
 | the rare days come before a long average has its first value | [the rare days come after long averages have settled](../tests/causality/test_changes.py) |
 | a table whose newest row comes first is checked all the same | [a table whose newest row comes first is refused](../tests/causality/test_dates.py) |
+| an honest rank among assets is called a leak, and nothing points to the table | [a rank among assets gets the hint to put each of them into a column](../tests/causality/test_dates.py) |
 | a clean report is silent about the dates that never changed | [a date of the own row stays unseen and the report says it](../tests/causality/test_dates.py) |
 | a function that refuses a gap passes without a word about it | [a function that refuses rare days passes and the report says it](../tests/causality/test_changes.py) |
 

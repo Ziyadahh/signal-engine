@@ -35,7 +35,7 @@ import pandas as pd
 
 from signal_engine.causality.changes import number_columns, other_futures, with_rare_day
 from signal_engine.causality.compare import Difference, as_frame, first_difference, rows_up_to
-from signal_engine.causality.dates import date_columns, out_of_order
+from signal_engine.causality.dates import date_columns, out_of_order, share_a_date
 from signal_engine.causality.report import (
     Change,
     Failure,
@@ -53,6 +53,9 @@ Result = pd.Series | pd.DataFrame | npt.NDArray[Any]
 _RARE_DAY_FROM_THE_END = 8  # so that a gap of three rows still has rows after it to change
 _ROWS_AROUND = (-21, -13, -8, -5, -3, -2, -1, 0, 1, 2, 3)  # the ones checked around a rare day
 _ALL_RARE_DAYS = "gaps, wrong prices and crashes"
+_ASSETS_UNDER_EACH_OTHER = (
+    "some rows have the same date; if they are different assets, put each asset into a column"
+)
 
 
 def assert_causal(
@@ -161,6 +164,7 @@ def find_leaks(
         not_tested.append(
             f"other dates in {names}: they say when a row was, so they stay as they are"
         )
+    hints = [_ASSETS_UNDER_EACH_OTHER] if share_a_date(table) else []
     return Report(
         rows_checked=len(checked),
         rows_possible=last - first + 1,
@@ -168,6 +172,7 @@ def find_leaks(
         failures=tuple(found.failures),
         not_tested=tuple(not_tested),
         lag=lag,
+        hints=tuple(hints),
     )
 
 
