@@ -14,9 +14,9 @@ answer, and without an answer a child process that is still sending keeps it.
 Limits: one ledger for one account, on one machine. A second machine has its own ledger and
 knows nothing about this one. The ledger says which orders left, not which were filled. While
 the answer to one order is open no other order can be claimed, so it is made for a handful of
-orders a day and not for thousands. When whole lines at the end get lost it cannot notice: never
-clean the file up, and never put back an old copy as it is. The locks keep out only programs that
-use this module.
+orders a day and not for thousands. When whole lines at the end get lost, a program that has seen
+them notices it, but none that starts later: never clean the file up, and never put back an old
+copy as it is. The locks keep out only programs that use this module.
 
 A symbolic link to the ledger is followed. Stop every program before you make it lead somewhere
 else, and move the ledger there with its second file. A program that still runs stops when it sees
@@ -76,6 +76,9 @@ _VERSION = 1
 # Where each path led when this program found a ledger there for the first time. A program that
 # makes a new ClaimLedger for each order keeps to that file as well: its claims are in no other.
 _FOUND_FIRST: dict[Path, Path] = {}
+
+# The claims that this program has seen in each ledger. They only ever get more.
+_SEEN: dict[Path, dict[str, Claim]] = {}
 
 _AN_OLD_COPY = (
     "An old copy of the ledger lacks the newest orders, and they would be sent again: note them in "
@@ -193,6 +196,7 @@ class ClaimLedger:
             _second_lock(path).touch(mode=0o600)
             path.hardlink_to(draft.name)
         _durable.flush_directory(path.parent)
+        _SEEN.pop(path, None)
         return cls(given)
 
     @contextmanager
@@ -282,7 +286,7 @@ class ClaimLedger:
     def claims(self) -> dict[str, Claim]:
         """Return every claim by its key, oldest first, also one that is being sent just now."""
         with self._open() as ledger:
-            return ledger.claims
+            return dict(ledger.claims)
 
     def open_claim(self) -> Claim | None:
         """Return the claim without an answer, if there is one. Ask this when the program starts."""
@@ -300,6 +304,7 @@ class ClaimLedger:
             with self._locked(self._path, os.O_RDWR | os.O_APPEND) as descriptor:
                 ledger = _read(descriptor, self._path)
                 _FOUND_FIRST.setdefault(self._given, self._path)
+                _require_every_order(ledger.claims, self._path)
                 yield ledger
                 self._require_same_place()
                 _require_same_file(descriptor, self._path)
@@ -402,6 +407,7 @@ class _OpenLedger:
                 os.ftruncate(self.descriptor, self.size)
                 _durable.flush(self.descriptor)
             raise
+        self.claims[claim.key] = claim
         return claim
 
 
@@ -433,6 +439,17 @@ def _require_same_file(descriptor: int, path: Path) -> None:
     """Stop when the path leads to another file by now, for example to a restored copy."""
     if not os.path.samestat(os.fstat(descriptor), path.stat()):
         raise LedgerError(f"{path} was replaced while it was in use. {_AN_OLD_COPY}")
+
+
+def _require_every_order(claims: dict[str, Claim], path: Path) -> None:
+    """Stop when an order is missing that this program has seen here, for example in an old copy."""
+    missing = [key for key in _SEEN.get(path, ()) if key not in claims]
+    if missing:
+        raise LedgerError(
+            f"{path} lacks the order {missing[-1]!r}, and this program has seen it there. "
+            f"{_AN_OLD_COPY}"
+        )
+    _SEEN[path] = claims
 
 
 def _store(descriptor: int, line: str) -> None:

@@ -412,14 +412,19 @@ def turn_a_string_into_a_number(lines: list[str]) -> str:
     ],
 )
 def test_a_damaged_ledger_is_refused_and_left_alone(
-    ledger: ClaimLedger, path: Path, damage: Callable[[list[str]], str]
+    ledger: ClaimLedger,
+    path: Path,
+    damage: Callable[[list[str]], str],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    """The program has just started, so it does not know what was in the file before."""
     ledger.claim("monday buy ABC", ORDER)
     ledger.answer("monday buy ABC", Outcome.SENT, "81")
     ledger.claim("monday buy XYZ", ORDER)
     ledger.answer("monday buy XYZ", Outcome.SENT, "82")
     damaged = damage(path.read_text().splitlines())
     path.write_text(damaged)
+    monkeypatch.setattr(ledger_module, "_SEEN", {})
     with pytest.raises(LedgerError):
         ledger.claim("tuesday buy ABC", ORDER)
     with pytest.raises(LedgerError):
@@ -428,9 +433,9 @@ def test_a_damaged_ledger_is_refused_and_left_alone(
 
 
 def test_a_crash_after_any_byte_never_frees_an_order_that_may_have_left(
-    ledger: ClaimLedger, path: Path
+    ledger: ClaimLedger, path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Cut the file after every single byte, as a crash during a write would.
+    """Cut the file after every single byte, as a crash during a write would, and start again.
 
     An order leaves after the whole line of its claim is stored, and not before.
     """
@@ -441,6 +446,7 @@ def test_a_crash_after_any_byte_never_frees_an_order_that_may_have_left(
     answered = path.read_bytes()
     for size in range(len(empty), len(answered) + 1):
         path.write_bytes(answered[:size])
+        monkeypatch.setattr(ledger_module, "_SEEN", {})
         if size < len(claimed) - 1:  # without its line break the line is whole already
             assert ledger.claims() == {}
             assert path.read_bytes() == empty
@@ -459,10 +465,16 @@ def test_a_crash_after_any_byte_never_frees_an_order_that_may_have_left(
     ("lost", "words"), [(10, "monday buy ABC"), (1, "line break")], ids=["half a line", "its end"]
 )
 def test_the_file_is_not_repaired_without_a_word(
-    ledger: ClaimLedger, path: Path, caplog: pytest.LogCaptureFixture, lost: int, words: str
+    ledger: ClaimLedger,
+    path: Path,
+    caplog: pytest.LogCaptureFixture,
+    monkeypatch: pytest.MonkeyPatch,
+    lost: int,
+    words: str,
 ) -> None:
     ledger.claim("monday buy ABC", ORDER)
     path.write_bytes(path.read_bytes()[:-lost])
+    monkeypatch.setattr(ledger_module, "_SEEN", {})
     with caplog.at_level(logging.WARNING):
         ledger.claims()
     assert words in caplog.text
@@ -924,6 +936,68 @@ def test_a_file_that_is_no_longer_the_ledger_gets_no_new_line(
     with pytest.raises(LedgerError, match="was replaced"):
         ledger.claim("monday buy ABC", ORDER)
     assert moved.read_bytes() == before
+
+
+def note(path: Path, *keys: str) -> None:
+    for key in keys:
+        ClaimLedger(path).claim(key, ORDER)
+        ClaimLedger(path).answer(key, Outcome.SENT, "81")
+
+
+def test_a_program_that_misses_an_order_goes_on_when_it_is_noted_again(
+    path: Path, ledger: ClaimLedger, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The text names the newest order that is missing. The others are missed as well."""
+    old_copy = path.read_bytes()
+    note(path, "monday buy ABC", "monday buy XYZ")
+    path.write_bytes(old_copy)
+    for step in every_step(ClaimLedger(path)):
+        with pytest.raises(LedgerError, match=r"lacks the order 'monday buy XYZ', and .* An old c"):
+            step()
+    assert path.read_bytes() == old_copy
+
+    with monkeypatch.context() as another_program:
+        another_program.setattr(ledger_module, "_SEEN", {})
+        note(path, "monday buy XYZ")
+    with pytest.raises(LedgerError, match="lacks the order 'monday buy ABC'"):
+        ledger.claims()
+    with monkeypatch.context() as another_program:
+        another_program.setattr(ledger_module, "_SEEN", {})
+        note(path, "monday buy ABC")
+    assert ledger.claim("tuesday buy ABC", ORDER) == ledger.open_claim()
+
+
+def test_an_old_copy_that_is_put_back_during_a_send_is_noticed_as_well(
+    ledger: ClaimLedger, path: Path
+) -> None:
+    """The program has never read its claim in the file, but it has written it there."""
+    old_copy = path.read_bytes()
+    with ledger.sending():
+        ledger.claim("monday buy ABC", ORDER)
+        path.write_bytes(old_copy)
+        with pytest.raises(LedgerError, match="lacks the order 'monday buy ABC'"):
+            ledger.answer("monday buy ABC", Outcome.SENT, "81")
+    with pytest.raises(LedgerError, match="lacks the order 'monday buy ABC'"):
+        ledger.claim("monday buy ABC", ORDER)
+
+
+def test_a_new_ledger_owes_nothing_to_an_old_one_at_the_same_place(
+    ledger: ClaimLedger, path: Path, second_lock: Path
+) -> None:
+    """A person has said that this is a new account. That is what create is for."""
+    ledger.claim("monday buy ABC", ORDER)
+    path.unlink()
+    second_lock.unlink()
+    assert ClaimLedger.create(path).claims() == {}
+    ledger.claim("monday buy ABC", ORDER)
+
+
+def test_the_claims_belong_to_the_caller(ledger: ClaimLedger) -> None:
+    """What the caller puts in or takes out is not missing in the file."""
+    ledger.claim("monday buy ABC", ORDER)
+    claims = ledger.claims()
+    claims["an order of his own"] = claims.pop("monday buy ABC")
+    assert list(ledger.claims()) == ["monday buy ABC"]
 
 
 def test_a_ledger_that_was_removed_meanwhile_is_not_read(

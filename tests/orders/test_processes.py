@@ -396,3 +396,30 @@ def test_a_program_that_runs_keeps_to_its_first_ledger(tmp_path: Path, habit: Ha
     assert listen.recv().startswith(f"LedgerError: {link} leads to {new}, but when this program")
     program.join(timeout=60)
     assert MadeUpBroker(book).received() == ["monday"]
+
+
+@pytest.mark.parametrize("habit", get_args(Habit))
+def test_a_program_that_runs_notices_that_an_old_copy_was_put_back(
+    tmp_path: Path, habit: Habit
+) -> None:
+    """The copy of last night does not know the order of Monday, but the program does.
+
+    A program that read only what the file said now sent the order of Monday twice.
+    """
+    path, copy, book = (tmp_path / name for name in ("ledger", "copy", "book"))
+    ClaimLedger.create(path)
+    shutil.copy(path, copy)
+    turn = SPAWN.Barrier(2)
+    program, listen = start(take_turns, path, habit, book, ["monday", "monday"], turn)
+    turn.wait(timeout=60)
+    turn.wait(timeout=60)
+    assert [listen.recv(), listen.recv()] == ["monday is on its way", "monday is sent and noted"]
+    shutil.copy(copy, path)
+    turn.wait(timeout=60)
+    assert listen.recv() == (
+        f"LedgerError: {path} lacks the order 'monday', and this program has seen it there. An old "
+        "copy of the ledger lacks the newest orders, and they would be sent again: note them in it "
+        "before any program starts"
+    )
+    program.join(timeout=60)
+    assert MadeUpBroker(book).received() == ["monday"]

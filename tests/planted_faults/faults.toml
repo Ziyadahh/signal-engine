@@ -449,6 +449,22 @@ new = 'if not self._path.exists():'
 [[fault]]
 module = "orders/ledger.py"
 tests = "tests/orders/test_processes.py"
+what = "a program that has seen an order does not miss it in an old copy, and sends it again"
+old = 'if key not in claims]'
+new = 'if False]'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "a program does not remember its own last order, only the ones that it has read"
+old = '''
+            raise
+        self.claims[claim.key] = claim'''
+new = '''
+            raise'''
+
+[[fault]]
+module = "orders/ledger.py"
+tests = "tests/orders/test_processes.py"
 what = "who puts back an old copy without its second file is not told what it lacks"
 old = '''
 put an empty file there. "

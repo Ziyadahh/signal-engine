@@ -120,6 +120,8 @@ file the name begins with `test_` and has underscores.
 | the advice about a changed link sends every finished order again | [who does what the text about the link says sends nothing twice](../tests/orders/test_processes.py) |
 | the advice about a changed link names the directory for the old file, and not its new name | [who does what the text about the link says sends nothing twice](../tests/orders/test_processes.py) |
 | a link in the place of the old file is taken for the old file | [who moved the old file away is told what to do as well](../tests/orders/test_processes.py) |
+| a program that has seen an order does not miss it in an old copy, and sends it again | [a program that runs notices that an old copy was put back](../tests/orders/test_processes.py) |
+| a program does not remember its own last order, only the ones that it has read | [an old copy that is put back during a send is noticed as well](../tests/orders/test_ledger.py) |
 | who puts back an old copy without its second file is not told what it lacks | [an old copy that came back without its second file is named too](../tests/orders/test_processes.py) |
 | after a move the ledger is called lost, although the link leads to it | [after a move the link is named and not a lost file](../tests/orders/test_ledger.py) |
 | a link that cannot be followed is said to lead to another file | [a link that leads to itself is a ledger error](../tests/orders/test_ledger.py) |
