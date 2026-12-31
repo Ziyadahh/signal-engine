@@ -107,7 +107,7 @@ def test_the_longest_distance_is_the_one_that_counts() -> None:
 
 
 def test_rows_that_were_left_out_are_mentioned() -> None:
-    warning = "so a leak on the other dates would stay unseen"
+    warning = "so a leak on the other rows would stay unseen"
     assert warning in str(Report(rows_checked=3, rows_possible=9, leaks=(), failures=()))
     assert warning not in str(Report(rows_checked=9, rows_possible=9, leaks=(), failures=()))
 

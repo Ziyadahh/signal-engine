@@ -111,7 +111,7 @@ class Report:
         """Return the report as text of a few lines."""
         checked = f"{self.rows_checked} of {self.rows_possible} rows were checked"
         if self.rows_checked < self.rows_possible:
-            checked += ", so a leak on the other dates would stay unseen"
+            checked += ", so a leak on the other rows would stay unseen"
         lines = []
         if self.leaks:
             lines += self._about_leaks()

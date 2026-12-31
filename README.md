@@ -58,16 +58,16 @@ average moves, and the close of the day stays in. Now put your own function ther
 hundred rows of your data. In a test one line is enough:
 `assert_causal(my_positions, prices, lag=1)`, from the same module.
 
-- **What the check does.** It cuts off, raises, lowers and swaps the later rows, and runs the
-  function again each time. When no old value moves, it plants a gap, a wrong price and a crash into
-  the data and does it all again. With `lag=1` a position may use only the rows before its own. An
-  indicator may use its own row as well: that is `lag=0`, the default.
-- **What a clean result does not cover.** What was fitted outside the function: a scaler, a model
-  or the best window that has seen all rows. A leak that waits for another kind of day than the
-  three planted ones. A position that was checked with `lag=0`.
-- **When it accuses an honest function.** Whether a day is the last trading day of its month depends
-  on the row after it: take such dates from a calendar. And today's open stands in the same row as
-  the close: for an order at the open, move it into the row before.
+- **What the check does.** It cuts off, raises, lowers and swaps the later rows, but never changes
+  a date, and runs the function again each time. When no old value moves, it plants a gap, a wrong
+  price and a crash into the data and does it all again. With `lag=1` a position may use only the
+  rows before its own, and its own date. An indicator may use its own row: `lag=0`, the default.
+- **What a clean result does not cover.** What was made outside the function from all rows: a
+  scaler, a model, the best window, a second table. A leak that waits for another kind of day than
+  the three planted ones. A position that was checked with `lag=0`.
+- **When it accuses an honest function.** The last trading day of a month depends on the row after
+  it: take it from a calendar. Today's open stands in the same row as the close: for an order at the
+  open, move it into the row before. Assets under each other share a day: give each its own column.
 
 [docs/detector.md](docs/detector.md) says all of this in full, explains the lines of the report,
 and has the example that is in the picture above.

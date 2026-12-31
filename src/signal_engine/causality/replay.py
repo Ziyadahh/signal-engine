@@ -18,9 +18,11 @@ leak through a second table, a file, a clock or a list of names that was made la
 that uses the close of its own day passes with ``lag=0``: check positions with ``lag=1``. Whether
 an indicator has settled after its first rows is another question, and it is not asked here.
 
-False alarms: two honest functions look like leaks. The last trading day of the month, when it is
+False alarms: some honest functions look like leaks. The last trading day of the month, when it is
 read from the rows, moves with the rows after it: take such dates from a calendar. A position
 that is bought at today's open uses a number of its own row: move the open into the row before.
+When several assets stand under each other, a later row can be the same day: put each asset into
+a column.
 """
 
 from __future__ import annotations

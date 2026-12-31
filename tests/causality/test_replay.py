@@ -104,7 +104,7 @@ def test_a_leak_on_some_dates_hides_from_a_sample() -> None:
     bars = made_up_bars()
     sampled = find_leaks(leaky, bars, rows=range(30, 88, 21), rare_days=False)
     assert sampled.ok
-    assert "a leak on the other dates would stay unseen" in str(sampled)
+    assert "a leak on the other rows would stay unseen" in str(sampled)
     assert not find_leaks(leaky, bars).ok
 
 

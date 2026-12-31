@@ -45,8 +45,9 @@ another result each time, and for one whose result never changes with the data.
   would stay unseen.
 - A tolerance is needed, because the same sum in another order differs in its last digits. A
   leak below the tolerance passes.
-- Two honest functions look like leaks: the last trading day of the month, when it is read from
-  the rows, and a purchase at today's open. `causality/replay.py` says what to do about them.
+- Some honest functions look like leaks: the last trading day of the month, when it is read from
+  the rows, a purchase at today's open, and a comparison of assets that stand under each other.
+  [The page about the detector](../detector.md#when-it-accuses-an-honest-function) says what to do.
 - Dates never change. So a position that uses the date of its own row passes, and a look at the
   date of a later row shows only when the rows are cut off. A clean report names the columns
   that were left alone.
