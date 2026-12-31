@@ -26,6 +26,6 @@ body:
     attributes:
       label: Your system
       description: The version or the commit of this project, Python, numpy, pandas, and the operating system.
-      placeholder: Version 0.1.0, Python 3.12, numpy 2.3, pandas 3.0, Linux
+      placeholder: Version 0.1.1, Python 3.12, numpy 2.3, pandas 3.0, Linux
     validations:
       required: true

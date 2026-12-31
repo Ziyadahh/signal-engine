@@ -21,7 +21,7 @@ The detector gives your data another future and runs the function again. If an o
 function has looked ahead. It needs numpy, pandas and Python 3.11 or newer.
 
 ```sh
-pip install "signal-engine @ git+https://github.com/Ziyadahh/signal-engine@v0.1.0"
+pip install "signal-engine @ git+https://github.com/Ziyadahh/signal-engine@v0.1.1"
 ```
 
 `pip install signal-engine` would give you another project's package.

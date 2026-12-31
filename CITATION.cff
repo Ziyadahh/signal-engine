@@ -7,7 +7,7 @@ abstract: >-
   order ledger against double orders, an emergency stop, and a comparison with random trades.
 authors:
   - name: Signal Engine authors
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-31
 repository-code: https://github.com/Ziyadahh/signal-engine
 license: MIT

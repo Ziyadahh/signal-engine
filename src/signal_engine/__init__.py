@@ -7,4 +7,4 @@
 - ``research``: was it skill, or would chance have done the same?
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

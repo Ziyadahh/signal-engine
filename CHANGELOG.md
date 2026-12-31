@@ -4,6 +4,10 @@ What is new in each version, the newest first.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.1.1, 31 December 2026
+
 - The emergency stop: only the user of the program can read why trading was stopped. The stop itself
   holds for the programs of every user.
 
