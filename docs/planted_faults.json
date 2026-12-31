@@ -541,6 +541,11 @@
   },
   {
     "module": "safety/emergency_stop.py",
+    "fault": "every user of the machine can read why trading was stopped",
+    "noticed_by": "tests/safety/test_emergency_stop.py::test_only_the_user_of_the_program_can_read_the_reason"
+  },
+  {
+    "module": "safety/emergency_stop.py",
     "fault": "a stop for everything stops no strategy",
     "noticed_by": "tests/safety/test_emergency_stop.py::test_a_stop_for_everything_stops_every_strategy"
   },

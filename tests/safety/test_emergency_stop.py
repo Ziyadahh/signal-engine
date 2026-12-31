@@ -62,6 +62,14 @@ def test_a_stop_holds_after_a_restart(switch: EmergencyStop, directory: Path) ->
     assert stopped(EmergencyStop(directory, STRATEGIES)) == ["trend"]
 
 
+def test_only_the_user_of_the_program_can_read_the_reason(
+    switch: EmergencyStop, directory: Path
+) -> None:
+    switch.stop("the broker shows another amount", by="account check")
+    (file,) = directory.iterdir()
+    assert file.stat().st_mode & 0o777 == 0o600
+
+
 def test_a_smaller_stop_and_its_release_never_lift_the_bigger_one(switch: EmergencyStop) -> None:
     switch.stop("something is wrong", by="a person")
     switch.stop("lost too much today", by="loss check", strategy="trend")

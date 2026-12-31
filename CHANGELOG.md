@@ -4,6 +4,9 @@ What is new in each version, the newest first.
 
 ## Unreleased
 
+- The emergency stop: only the user of the program can read why trading was stopped. The stop itself
+  holds for the programs of every user.
+
 ## 0.1.0, 31 December 2026
 
 - `signal_engine.causality` finds out whether an indicator uses data from the future.

@@ -790,6 +790,12 @@ new = 'if not directory:'
 
 [[fault]]
 module = "safety/emergency_stop.py"
+what = "every user of the machine can read why trading was stopped"
+old = 'os.O_WRONLY, 0o600)'
+new = 'os.O_WRONLY, 0o644)'
+
+[[fault]]
+module = "safety/emergency_stop.py"
 what = "a stop for everything stops no strategy"
 old = 'files = self._files_for(_EVERYTHING, _NOT_LISTED, strategy)'
 new = 'files = self._files_for(_NOT_LISTED, strategy)'

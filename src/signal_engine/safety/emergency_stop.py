@@ -15,11 +15,12 @@ and to list the same strategies.
 
 How it works: every stop is a file of its own, and it holds as long as the file is there. The
 name begins with ``all`` or with the name of one strategy, followed by a dot. The text in the
-file is for people only, so ``touch all.stop`` is enough. A file with any other name, perhaps a
-typing mistake, stops everything. So does a stop that another program wrote for a strategy which
-is not listed here, and this program never lifts it. Only hidden files do not count, those whose
-name begins with a dot, because the system makes such files on its own. The directory is made
-once, by hand: a missing one means "stopped" as well.
+file is for people only, so ``touch all.stop`` is enough. Other users of the machine cannot read
+what a program wrote into it, but the stop holds for their programs as well. A file with any
+other name, perhaps a typing mistake, stops everything. So does a stop that another program wrote
+for a strategy which is not listed here, and this program never lifts it. Only hidden files do
+not count, those whose name begins with a dot, because the system makes such files on its own.
+The directory is made once, by hand: a missing one means "stopped" as well.
 """
 
 from __future__ import annotations
@@ -218,7 +219,8 @@ class EmergencyStop:
 
 
 def _write(file: Path, text: str) -> None:
-    descriptor = os.open(file, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+    # A reason may name an account or an amount, so it is not for every user of the machine.
+    descriptor = os.open(file, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     try:
         _durable.write_all(descriptor, text)
         _durable.flush(descriptor)

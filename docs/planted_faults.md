@@ -181,6 +181,7 @@ file the name begins with `test_` and has underscores.
 | a directory that cannot be read means that trading goes on | [a missing directory means stopped](../tests/safety/test_emergency_stop.py) |
 | who has lost the directory of the stops is not told that a new one lifts them all | [a missing directory means stopped](../tests/safety/test_emergency_stop.py) |
 | an empty path is taken for the current directory, where no stop lies | [an empty setting is not taken for a directory](../tests/safety/test_emergency_stop.py) |
+| every user of the machine can read why trading was stopped | [only the user of the program can read the reason](../tests/safety/test_emergency_stop.py) |
 | a stop for everything stops no strategy | [a stop for everything stops every strategy](../tests/safety/test_emergency_stop.py) |
 | a stop with a typing mistake in its name stops nothing | [a file made by hand stops everything even with a typing mistake](../tests/safety/test_emergency_stop.py) |
 | the release of one strategy lifts every stop | [a smaller stop and its release never lift the bigger one](../tests/safety/test_emergency_stop.py) |
