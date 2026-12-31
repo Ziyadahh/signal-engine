@@ -37,8 +37,8 @@ file the name begins with `test_` and has underscores.
 | a date that is written as a number is raised like a price | [an honest function passes with every form of a date](../tests/causality/test_dates.py) |
 | a volume of 20 million is taken for a date | [a volume that is a day in most rows does not put the table out of order](../tests/causality/test_dates.py) |
 | a price that is still text is taken for a date | [texts that can be mistaken for dates are still swapped](../tests/causality/test_dates.py) |
-| a table of two assets, one under the other, is checked although its dates start again | [a table whose dates start again with each asset is refused](../tests/causality/test_dates.py) |
-| a table in order is refused, because another date in it runs backwards | [other dates may run backwards when the rows are in order](../tests/causality/test_dates.py) |
+| a table of two assets, one under the other, is checked although its dates start again | [a table whose newest row comes first is refused](../tests/causality/test_dates.py) |
+| a table in order is refused, because another date in it runs backwards | [functions that need dates in order pass](../tests/causality/test_dates.py) |
 | the time of the day's high stays as it is, so a position may know it in the morning | [a time of the day in a daily table is something that happened](../tests/causality/test_dates.py) |
 | the times of a day with several rows are swapped, and an honest function fails | [an honest function passes when date and time are two columns](../tests/causality/test_dates.py) |
 
@@ -55,7 +55,7 @@ file the name begins with `test_` and has underscores.
 | the rare days come before a long average has its first value | [the rare days come after long averages have settled](../tests/causality/test_changes.py) |
 | a table whose newest row comes first is checked all the same | [a table whose newest row comes first is refused](../tests/causality/test_dates.py) |
 | an honest rank among assets is called a leak, and nothing points to the table | [a rank among assets gets the hint to put each of them into a column](../tests/causality/test_dates.py) |
-| a clean report is silent about the dates that never changed | [a date of the own row stays unseen and the report says it](../tests/causality/test_dates.py) |
+| a clean report is silent about the dates that never changed | [a position may use the time of its own row when a day has several](../tests/causality/test_dates.py) |
 | a function that refuses a gap passes without a word about it | [a function that refuses rare days passes and the report says it](../tests/causality/test_changes.py) |
 
 ## [causality/changes.py](../src/signal_engine/causality/changes.py)
