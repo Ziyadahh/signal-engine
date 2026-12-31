@@ -311,6 +311,11 @@
   },
   {
     "module": "orders/ledger.py",
+    "fault": "who puts back an old copy without its second file is not told what it lacks",
+    "noticed_by": "tests/orders/test_processes.py::test_an_old_copy_that_came_back_without_its_second_file_is_named_too"
+  },
+  {
+    "module": "orders/ledger.py",
     "fault": "after a move the ledger is called lost, although the link leads to it",
     "noticed_by": "tests/orders/test_ledger.py::test_after_a_move_the_link_is_named_and_not_a_lost_file"
   },

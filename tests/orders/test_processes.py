@@ -320,6 +320,14 @@ def test_who_moved_the_old_file_away_is_told_what_to_do_as_well(
     assert sorted(MadeUpBroker(book).received()) == ["monday", "tuesday", "wednesday"]
 
 
+def note_what_the_broker_has(path: Path, broker: MadeUpBroker) -> None:
+    """Note the newest orders in an old copy of the ledger, as the text about such a copy says."""
+    ledger = ClaimLedger(path)
+    for key in broker.received():
+        ledger.claim(key, {"symbol": "ABC", "side": "buy", "quantity": "10"})
+        ledger.answer(key, Outcome.SENT, "looked into the order book of the broker")
+
+
 def test_who_puts_back_an_old_copy_as_the_text_says_sends_nothing_twice(tmp_path: Path) -> None:
     """The ledger is lost, and the copy of last night does not know the order of Monday."""
     path, copy, book = (tmp_path / name for name in ("ledger", "copy", "book"))
@@ -335,12 +343,36 @@ def test_who_puts_back_an_old_copy_as_the_text_says_sends_nothing_twice(tmp_path
     )
 
     shutil.copy(copy, path)
-    old, broker = ClaimLedger(path), MadeUpBroker(book)
-    for key in broker.received():
-        old.claim(key, {"symbol": "ABC", "side": "buy", "quantity": "10"})
-        old.answer(key, Outcome.SENT, "looked into the order book of the broker")
+    note_what_the_broker_has(path, MadeUpBroker(book))
     run_to_its_end(path, book, "monday", "tuesday")
-    assert broker.received() == ["monday", "tuesday"]
+    assert MadeUpBroker(book).received() == ["monday", "tuesday"]
+
+
+def test_an_old_copy_that_came_back_without_its_second_file_is_named_too(tmp_path: Path) -> None:
+    """The backup did not have the empty file, because it looks like a leftover.
+
+    An earlier text said only "put an empty file there". Who did that, and started every program
+    again, sent the order of Monday twice.
+    """
+    path, copy, book = (tmp_path / name for name in ("ledger", "copy", "book"))
+    second_file = Path(f"{path}.sending")
+    ClaimLedger.create(path)
+    shutil.copy(path, copy)
+    run_to_its_end(path, book, "monday")
+    second_file.unlink()
+    shutil.copy(copy, path)
+    (text,) = run_to_its_end(path, book, "monday")
+    assert text == (
+        f"LedgerError: {second_file} is missing, so it is unknown whether a program is sending "
+        "just now. Make sure that none is, and put an empty file there. An old copy of the ledger "
+        "lacks the newest orders, and they would be sent again: note them in it before any program "
+        "starts"
+    )
+
+    second_file.touch()
+    note_what_the_broker_has(path, MadeUpBroker(book))
+    run_to_its_end(path, book, "monday", "tuesday")
+    assert MadeUpBroker(book).received() == ["monday", "tuesday"]
 
 
 @pytest.mark.parametrize("habit", get_args(Habit))

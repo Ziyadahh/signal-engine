@@ -363,7 +363,8 @@ class ClaimLedger:
         if self._path.exists():
             return LedgerError(
                 f"{_second_lock(self._path)} is missing, so it is unknown whether a program is "
-                "sending just now. Make sure that none is, and put an empty file there"
+                "sending just now. Make sure that none is, and put an empty file there. "
+                f"{_AN_OLD_COPY}"
             )
         return LedgerError(
             f"{self._path} is missing. Look for the lost file first. {_AN_OLD_COPY}. Only a new "
