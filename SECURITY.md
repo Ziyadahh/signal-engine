@@ -29,9 +29,9 @@ For the first point the ledger expects two things of you, because it knows only 
   move both files there: the ledger, and the one with the same name and `.sending` at the end.
   Otherwise one program can still use the old file while the next one uses the new file. Neither
   knows the orders of the other, and the same order can leave twice.
-- Never put back an old copy of the ledger as it is. It lacks the newest orders, and they would be
-  sent again. If you have nothing else, note these orders in it before any program starts, under the
-  same keys. [A sample](docs/samples.md#note-an-order-by-hand) shows how.
+- Never put back an old copy of the ledger as it is, and never just take a bad line out. Each order
+  that is missing would be sent again. If you have nothing else, note these orders in it before any
+  program starts, under the same keys. [A sample](docs/samples.md#note-an-order-by-hand) shows how.
 
 Every module says under "Limits" what it does not do. Those points are known. A better way is
 still welcome, as an ordinary issue.

@@ -117,7 +117,10 @@ class EmergencyStop:
         try:
             files = self._files_for(_EVERYTHING, _NOT_LISTED, strategy)
         except OSError as error:
-            return (f"the directory of the stops cannot be read ({error})",)
+            return (
+                f"the directory of the stops cannot be read ({error}). If it is lost, look for it "
+                "first: a new one has none of its stops",
+            )
         return (*self._only_here(_EVERYTHING, strategy), *map(self._reason, files))
 
     def stop(self, reason: str, *, by: str, strategy: str | None = None) -> None:

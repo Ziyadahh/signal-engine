@@ -25,11 +25,14 @@ take it again. These faults are repaired:
   again for each order keeps to the file that it found first. A link that changes while a claim is
   stored stops the order before it leaves. And a program that still runs notices an old copy of the
   file.
-- The ledger: after a lost reply the error says that a "no" of the broker can come too early.
+- The ledger: after a lost reply the error says that a "no" of the broker can come too early. And
+  the error about a damaged file says that an order whose line is taken out would be sent again.
+  Whoever creates a second ledger in the same place is told to open the first one.
 - The detector: dates in a column stay as they are. Functions that need them in order, such as
   `rolling("30D", on="date")` and `merge_asof`, were accused although they were honest.
 - The detector: a table whose dates go back is refused. With the newest row first, or with one asset
   under the other, a leak could pass.
 - The detector: an array function that returns too many rows for short data is reported with a hint,
   and no longer ends the check.
-- The emergency stop: the error about the name of a strategy says which names are allowed.
+- The emergency stop: the error about the name of a strategy says which names are allowed. And when
+  the directory of the stops is missing, it says that a new one has none of the old stops.

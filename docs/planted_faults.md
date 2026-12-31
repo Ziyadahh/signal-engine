@@ -147,6 +147,10 @@ file the name begins with `test_` and has underscores.
 | a claim is written but not stored before the order leaves | [the claim is stored before the order leaves](../tests/orders/test_submit.py) |
 | who looks for a lost ledger is not told that an old copy sends orders again | [who puts back an old copy as the text says sends nothing twice](../tests/orders/test_processes.py) |
 | who notes an order in an old copy is not told that it needs its old key | [who puts back an old copy as the text says sends nothing twice](../tests/orders/test_processes.py) |
+| who creates a ledger for the second time is not told to keep the first one | [create never replaces a ledger](../tests/orders/test_ledger.py) |
+| who has two ledgers is not told how to join them, and does it with an editor | [who does what the text about the link says sends nothing twice](../tests/orders/test_processes.py) |
+| who takes a bad line out of a ledger is not told that its order would be sent again | [who repairs a damaged ledger as the text says sends nothing twice](../tests/orders/test_processes.py) |
+| who finds an empty ledger is not told that its orders would be sent again | [a damaged ledger is refused and left alone](../tests/orders/test_ledger.py) |
 | who asks the broker is not told that a no can come too early | [the text says that a no of the broker can come too early](../tests/orders/test_submit.py) |
 | a ledger can be swapped for an older copy while it is in use | [a second lock that was replaced meanwhile does not count](../tests/orders/test_ledger.py) |
 
@@ -175,6 +179,7 @@ file the name begins with `test_` and has underscores.
 | With this fault | this test fails |
 | --- | --- |
 | a directory that cannot be read means that trading goes on | [a missing directory means stopped](../tests/safety/test_emergency_stop.py) |
+| who has lost the directory of the stops is not told that a new one lifts them all | [a missing directory means stopped](../tests/safety/test_emergency_stop.py) |
 | an empty path is taken for the current directory, where no stop lies | [an empty setting is not taken for a directory](../tests/safety/test_emergency_stop.py) |
 | a stop for everything stops no strategy | [a stop for everything stops every strategy](../tests/safety/test_emergency_stop.py) |
 | a stop with a typing mistake in its name stops nothing | [a file made by hand stops everything even with a typing mistake](../tests/safety/test_emergency_stop.py) |

@@ -199,8 +199,8 @@ def do_what_the_text_says(text: str, way: str, link: Path, broker: MadeUpBroker)
     found = re.search(
         r"leads to (\S+), but when this program started it led to (\S+)\. Stop every program and "
         r"start none yet: an order that is noted only in the old file would be sent again\. If the "
-        r"new file has orders of its own, note them in the old one as well, under the same keys\. "
-        r"Then (let the link lead back), or "
+        r"new file has orders of its own, note them in the old one as well with claim\(\) and "
+        r"answer\(\), under the same keys\. Then (let the link lead back), or "
         r"(move the old file) to (\S+) and its \.sending file to (\S+), "
         r"and start every program again$",
         text,
@@ -310,8 +310,9 @@ def test_who_moved_the_old_file_away_is_told_what_to_do_as_well(
         f"LedgerError: {link} leads to {new}, but when this program started it led to {old}, and "
         "that file is not there any more. Stop every program and start none yet: an order that is "
         "noted only in the old file would be sent again. Look whether the new file has every order "
-        "of the old one, also the newest. If not, find the old file, note in it what only the new "
-        f"one has, under the same keys, and move it to {new}. Then start every program again"
+        "of the old one, also the newest. If not, find the old file, note in it with claim() and "
+        "answer() what only the new one has, under the same keys, and move it to "
+        f"{new}. Then start every program again"
     )
     if place == "an archive":
         note_the_orders_of(new, archive, MadeUpBroker(book))
@@ -321,9 +322,11 @@ def test_who_moved_the_old_file_away_is_told_what_to_do_as_well(
 
 
 def note_what_the_broker_has(path: Path, broker: MadeUpBroker) -> None:
-    """Note the newest orders in an old copy of the ledger, as the text about such a copy says."""
+    """Note in this ledger each order that is missing there, as the text about it says."""
     ledger = ClaimLedger(path)
     for key in broker.received():
+        if key in ledger.claims():
+            continue
         ledger.claim(key, {"symbol": "ABC", "side": "buy", "quantity": "10"})
         ledger.answer(key, Outcome.SENT, "looked into the order book of the broker")
 
@@ -350,6 +353,40 @@ def test_who_puts_back_an_old_copy_as_the_text_says_sends_nothing_twice(tmp_path
     note_what_the_broker_has(path, MadeUpBroker(book))
     run_to_its_end(path, book, "monday", "tuesday")
     assert MadeUpBroker(book).received() == ["monday", "tuesday"]
+
+
+@pytest.mark.parametrize("repair", ["the lines are taken out", "a new ledger is made"])
+def test_who_repairs_a_damaged_ledger_as_the_text_says_sends_nothing_twice(
+    tmp_path: Path, repair: str
+) -> None:
+    """Somebody has joined two ledgers with an editor, and the first one is refused now.
+
+    An earlier text said only that a line cannot be trusted. Who took the new lines out again, and
+    started the program, sent the order of Tuesday twice.
+    """
+    path, second, book = (tmp_path / name for name in ("ledger", "second", "book"))
+    for ledger, key in ((path, "monday"), (second, "tuesday")):
+        ClaimLedger.create(ledger)
+        run_to_its_end(ledger, book, key)
+    whole = path.read_text()
+    path.write_text(whole + second.read_text())
+    (text,) = run_to_its_end(path, book, "monday")
+    assert text == (
+        f"LedgerError: line 4 of {path} cannot be trusted: line is 1 and should be 4. Keep a copy "
+        "of the file before you repair it or make a new one. Each order that is missing after "
+        "that would be sent again: note it with claim() and answer(), under the same key, before "
+        "any program starts"
+    )
+
+    if repair == "the lines are taken out":
+        path.write_text(whole)
+    else:
+        path.unlink()
+        Path(f"{path}.sending").unlink()
+        ClaimLedger.create(path)
+    note_what_the_broker_has(path, MadeUpBroker(book))
+    run_to_its_end(path, book, "monday", "tuesday", "wednesday")
+    assert MadeUpBroker(book).received() == ["monday", "tuesday", "wednesday"]
 
 
 def test_an_old_copy_that_came_back_without_its_second_file_is_named_too(tmp_path: Path) -> None:

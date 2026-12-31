@@ -58,10 +58,10 @@ again. A broker may not offer that, so here a second request is not sent at all.
   files have to move there. A program that still runs keeps to the file that it found first, and
   stops when it sees the change, but in the middle of an order only after the order has left. A
   program that starts in between finds no claim, and nothing here can keep it from sending again.
-- An old copy of the ledger lacks the newest orders. When nothing else is left, a person has to
-  [note them in it](../samples.md#note-an-order-by-hand), under the same keys, before any program
-  starts. Only a program that still runs notices such a copy, because it remembers which orders it
-  has seen.
+- An old copy of the ledger lacks the newest orders, and a damaged one lacks each line that is taken
+  out to repair it. When nothing else is left, a person has to [note these orders in
+  it](../samples.md#note-an-order-by-hand), under the same keys, before any program starts. Only a
+  program that still runs notices what is missing, because it remembers which orders it has seen.
 - The ledger knows which orders left, not which were filled.
 
 ## What would change our mind

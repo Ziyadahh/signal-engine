@@ -99,7 +99,7 @@ def send(order: Order) -> Receipt:  # yours: place the order, and read the answe
 
 
 folder = Path(mkdtemp())  # in real life one fixed place, made once by a person
-ledger = ClaimLedger.create(folder / "orders.ledger")
+ledger = ClaimLedger.create(folder / "orders.ledger")  # later: ClaimLedger(path)
 order = Order("2031-03-14 trend buy ABC", "ABC", Side.BUY, Decimal(10))
 send_once(ledger, order, send)
 try:
@@ -121,7 +121,7 @@ hear "no". After a crash or a lost reply nothing leaves again by itself. The led
 order until a person has asked the broker and noted the answer.
 
 It is made for one account on one machine and a handful of orders a day. All that it knows is in its
-file. An old copy of that file lacks the newest orders, so never put one back as it is.
+file. So take no line out, and never put back an old copy as it is: it lacks the newest orders.
 [Decision 1](docs/decisions/0001-claim-before-send.md) says what it costs,
 [a longer sample](docs/samples.md#send-an-order-at-most-once) has a broker that takes less than was
 ordered, and [an example](examples/crash_between_claim_and_send.py) kills a program in the middle.

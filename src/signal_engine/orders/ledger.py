@@ -84,6 +84,11 @@ _AN_OLD_COPY = (
     "An old copy of the ledger lacks the newest orders, and they would be sent again: note each of "
     "them in it with claim() and answer(), under the same key, before any program starts"
 )
+_BEFORE_A_REPAIR = (
+    "Keep a copy of the file before you repair it or make a new one. Each order that is missing "
+    "after that would be sent again: note it with claim() and answer(), under the same key, before "
+    "any program starts"
+)
 _START_NONE_YET = (
     "Stop every program and start none yet: an order that is noted only in the old file would be "
     "sent again"
@@ -191,7 +196,11 @@ class ClaimLedger:
         """
         given, path = path, _where_it_leads(Path(path))
         if path.exists():  # an old ledger that has lost its second lock must not get a new one
-            raise FileExistsError(f"{path} is there already. A ledger is created once")
+            raise FileExistsError(
+                f"{path} is there already. A ledger is created once, and after that every program "
+                "opens it with ClaimLedger(path). Do not delete it, because its orders could be "
+                "sent again"
+            )
         with NamedTemporaryFile(dir=path.parent, prefix=f"{path.name}.") as draft:
             _store(draft.fileno(), json.dumps({"line": 1, "kind": "ledger", "version": _VERSION}))
             _second_lock(path).touch(mode=0o600)
@@ -353,14 +362,14 @@ class ClaimLedger:
             raise LedgerError(
                 f"{change}, and that file is not there any more. {_START_NONE_YET}. Look whether "
                 "the new file has every order of the old one, also the newest. If not, find the "
-                "old file, note in it what only the new one has, under the same keys, and move it "
-                f"to {now}. Then start every program again"
+                "old file, note in it with claim() and answer() what only the new one has, under "
+                f"the same keys, and move it to {now}. Then start every program again"
             )
         raise LedgerError(
             f"{change}. {_START_NONE_YET}. If the new file has orders of its own, note them in the "
-            "old one as well, under the same keys. Then let the link lead back, or move the old "
-            f"file to {now} and its .sending file to {_second_lock(now)}, and start every program "
-            "again"
+            "old one as well with claim() and answer(), under the same keys. Then let the link "
+            f"lead back, or move the old file to {now} and its .sending file to "
+            f"{_second_lock(now)}, and start every program again"
         )
 
     def _unusable(self, error: OSError) -> LedgerError:
@@ -503,7 +512,9 @@ def _without_half_a_line(content: bytes) -> bytes:
 def _parse(content: bytes, path: Path) -> dict[str, Claim]:
     """Return all claims, or refuse the whole file. There is no "mostly readable"."""
     if not content.endswith(b"\n"):
-        raise LedgerError(f"{path} is empty, or it does not end with a line of a ledger")
+        raise LedgerError(
+            f"{path} is empty, or it does not end with a line of a ledger. {_BEFORE_A_REPAIR}"
+        )
     claims: dict[str, Claim] = {}
     for number, line in enumerate(content[:-1].split(b"\n"), start=1):
         try:
@@ -516,7 +527,9 @@ def _parse(content: bytes, path: Path) -> dict[str, Claim]:
                 claim = _read_line(record, number, claims)
                 claims[claim.key] = claim
         except (KeyError, TypeError, ValueError) as error:
-            raise LedgerError(f"line {number} of {path} cannot be trusted: {error}") from error
+            raise LedgerError(
+                f"line {number} of {path} cannot be trusted: {error}. {_BEFORE_A_REPAIR}"
+            ) from error
     return claims
 
 

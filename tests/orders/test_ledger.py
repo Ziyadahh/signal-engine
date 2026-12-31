@@ -285,9 +285,17 @@ def test_no_file_is_left_open(path: Path) -> None:
 
 
 def test_create_never_replaces_a_ledger(ledger: ClaimLedger, path: Path) -> None:
+    """Whoever runs a first try again sees this error, and to delete the file looks like a way out.
+
+    The earlier text said only that a ledger is created once. Who deleted it sent his order twice.
+    """
     ledger.claim("monday buy ABC", ORDER)
-    with pytest.raises(FileExistsError):
+    with pytest.raises(FileExistsError) as caught:
         ClaimLedger.create(path)
+    assert str(caught.value) == (
+        f"{path} is there already. A ledger is created once, and after that every program opens it "
+        "with ClaimLedger(path). Do not delete it, because its orders could be sent again"
+    )
     assert ledger.open_claim() is not None
 
 
@@ -425,9 +433,10 @@ def test_a_damaged_ledger_is_refused_and_left_alone(
     damaged = damage(path.read_text().splitlines())
     path.write_text(damaged)
     monkeypatch.setattr(ledger_module, "_SEEN", {})
-    with pytest.raises(LedgerError):
+    advice = "Each order that is missing after that would be sent again: note it with claim"
+    with pytest.raises(LedgerError, match=advice):
         ledger.claim("tuesday buy ABC", ORDER)
-    with pytest.raises(LedgerError):
+    with pytest.raises(LedgerError, match=advice):
         ledger.open_claim()
     assert path.read_text() == damaged
 

@@ -106,9 +106,12 @@ def test_hidden_files_of_the_system_are_no_stop(switch: EmergencyStop, directory
 
 
 def test_a_missing_directory_means_stopped(tmp_path: Path) -> None:
+    """The quickest way out is to make a new one, and that would lift the stops of the lost one."""
     switch = EmergencyStop(tmp_path / "typing mistake", STRATEGIES)
     assert stopped(switch) == ["trend", "value"]
-    assert "cannot be read" in switch.reasons("trend")[0]
+    (reason,) = switch.reasons("trend")
+    assert "cannot be read" in reason
+    assert reason.endswith("If it is lost, look for it first: a new one has none of its stops")
 
 
 def test_the_directory_can_be_given_as_text(switch: EmergencyStop, directory: Path) -> None:

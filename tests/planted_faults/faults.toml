@@ -487,8 +487,8 @@ new = '''
 module = "orders/ledger.py"
 tests = "tests/orders/test_processes.py"
 what = "the advice about a changed link names the directory for the old file, and not its new name"
-old = 'f"file to {now} and its .sending'
-new = 'f"file to {now.parent} and its .sending'
+old = 'move the old file to {now} and its .sending'
+new = 'move the old file to {now.parent} and its .sending'
 
 [[fault]]
 module = "orders/ledger.py"
@@ -645,8 +645,39 @@ new = 'Look for the lost file first. Only a new "'
 module = "orders/ledger.py"
 tests = "tests/orders/test_processes.py"
 what = "who notes an order in an old copy is not told that it needs its old key"
-old = 'answer(), under the same key, before'
-new = 'answer(), before'
+old = 'them in it with claim() and answer(), under the same key, before'
+new = 'them in it with claim() and answer(), before'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "who creates a ledger for the second time is not told to keep the first one"
+old = '''
+ Do not delete it, because its orders could be "
+                "sent again"
+'''
+new = '''
+"
+'''
+
+[[fault]]
+module = "orders/ledger.py"
+tests = "tests/orders/test_processes.py"
+what = "who has two ledgers is not told how to join them, and does it with an editor"
+old = 'old one as well with claim() and answer(), under'
+new = 'old one as well, under'
+
+[[fault]]
+module = "orders/ledger.py"
+tests = "tests/orders/test_processes.py"
+what = "who takes a bad line out of a ledger is not told that its order would be sent again"
+old = 'cannot be trusted: {error}. {_BEFORE_A_REPAIR}"'
+new = 'cannot be trusted: {error}"'
+
+[[fault]]
+module = "orders/ledger.py"
+what = "who finds an empty ledger is not told that its orders would be sent again"
+old = 'does not end with a line of a ledger. {_BEFORE_A_REPAIR}"'
+new = 'does not end with a line of a ledger"'
 
 [[fault]]
 module = "orders/ledger.py"
@@ -733,8 +764,23 @@ send(order)
 [[fault]]
 module = "safety/emergency_stop.py"
 what = "a directory that cannot be read means that trading goes on"
-old = 'return (f"the directory of the stops cannot be read ({error})",)'
-new = 'return ()'
+old = '''
+return (
+                f"the directory of the stops cannot be read ({error}). If it is lost, look for it "
+                "first: a new one has none of its stops",
+            )
+'''
+new = '''
+return ()
+'''
+
+[[fault]]
+module = "safety/emergency_stop.py"
+what = "who has lost the directory of the stops is not told that a new one lifts them all"
+old = '''
+ If it is lost, look for it "
+                "first: a new one has none of its stops"'''
+new = '"'
 
 [[fault]]
 module = "safety/emergency_stop.py"

@@ -67,7 +67,7 @@ def send(order: Order) -> Receipt:
 
 
 folder = Path(mkdtemp())  # in real life one fixed place, made once by a person
-ledger = ClaimLedger.create(folder / "orders.ledger")
+ledger = ClaimLedger.create(folder / "orders.ledger")  # later: ClaimLedger(path)
 
 order = Order("2031-03-17 trend buy ABC", "ABC", Side.BUY, Decimal("2.5"))
 try:
@@ -116,6 +116,10 @@ assert key in copy.claims()  # so no program sends it again
 
 The key has to be the same, because the program looks for nothing else. If your `send` hands the key
 to the broker as your own id of the order, you find it there again.
+
+Do the same when you repair a damaged ledger, and when two ledgers have to become one. An editor
+does not help there. The lines have numbers, so the ledger refuses lines that were put below it. And
+when they are taken out again, their orders are missing.
 
 Tested: [who does this sends nothing twice](../tests/orders/test_processes.py).
 
