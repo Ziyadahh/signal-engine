@@ -141,8 +141,9 @@ assert stop.is_stopped("trend")
 assert stop.is_stopped("value")
 ```
 
-All programs that share the directory have to list the same strategies. To ask at the last moment
-before an order leaves, hand the question to the ledger:
+You see two lines when you run this, because each stop and each release is also a warning in the
+log. All programs that share the directory have to list the same strategies. To ask at the last
+moment before an order leaves, hand the question to the ledger:
 `send_once(ledger, order, send, may_send=lambda: stop.require_running("trend"))`.
 
 Tested: [a missing directory, an unreadable one and a typing mistake all mean
