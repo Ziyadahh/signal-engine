@@ -168,9 +168,9 @@ Our own ranking of names failed the same marks and still runs, on paper only.
 
 A private page of the same system, not in this repository. Nine language models read one chart, here
 the price of crude oil, and seven of them put marks on it. Plain code strikes out every mark that is
-wrong: 5 of 17 in this round. On 599 charts with hidden names the best of four models was right on
-342, simply staying in on 338, and the 200-day line on 332. None of the three is clearly better, so
-the one that everybody can check by hand decides: the line.
+wrong: 5 of 17 in this round. On 599 charts with hidden names the best of four models was right
+about the next month 342 times, staying in 338 times, and the 200-day line 332 times. No clear lead,
+so no model decides. The line does: it was no better, but everybody can check it by hand.
 
 [The website](https://ziyadahh.github.io/signal-engine/desk/) has every mark, these numbers and a film.
 Its voice and music are made by machine. Prices: U.S. Energy Information Administration (Dec 2026).
