@@ -23,10 +23,14 @@ happen to you when you build on the code:
 - a stranger can change what the checks on GitHub run
 - this repository shows a key, an address or a name that should not be public
 
-For the first point the ledger expects one thing of you. Before a link to the ledger is made to lead
-somewhere else, stop every program that uses it, and move the ledger along with both of its files.
-Otherwise one program can still use the old file while the next one uses the new file. Neither knows
-the orders of the other, and the same order can leave twice.
+For the first point the ledger expects two things of you, because it knows only what is in its file:
+
+- Before a link to the ledger is made to lead somewhere else, stop every program that uses it, and
+  move both files there: the ledger, and the one with the same name and `.sending` at the end.
+  Otherwise one program can still use the old file while the next one uses the new file. Neither
+  knows the orders of the other, and the same order can leave twice.
+- Never put back an old copy of the ledger as it is. It lacks the newest orders, and they would be
+  sent again. If you have nothing else, note these orders in it before any program starts.
 
 Every module says under "Limits" what it does not do. Those points are known. A better way is
 still welcome, as an ordinary issue.

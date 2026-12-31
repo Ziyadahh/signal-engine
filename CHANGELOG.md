@@ -16,3 +16,18 @@ What is new in each version, the newest first.
 - `signal_engine.research` compares a strategy with random rivals, and plays a trading evaluation
   with a simulator that has to be right about a coin first.
 - `tools/planted_faults.py` breaks the package on purpose and names the test that notices.
+
+The code was on GitHub for some hours before this version got its tag. Whoever took it then should
+take it again. These faults are repaired:
+
+- The ledger: when a link to it had been changed, the error gave advice that led to a second order.
+  Now it says what prevents one, and names the places. A program that opens the ledger again for
+  each order keeps to the file that it found first. A link that changes while a claim is stored
+  stops the order before it leaves. And a program that still runs notices an old copy of the file.
+- The detector: dates in a column stay as they are. Functions that need them in order, such as
+  `rolling("30D", on="date")` and `merge_asof`, were accused although they were honest.
+- The detector: a table whose dates go back is refused. With the newest row first, or with one asset
+  under the other, a leak could pass.
+- The detector: an array function that returns too many rows for short data is reported with a hint,
+  and no longer ends the check.
+- The emergency stop: the error about the name of a strategy says which names are allowed.

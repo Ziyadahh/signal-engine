@@ -120,7 +120,8 @@ under one lock: an earlier version asked, noted and sent in three steps, and two
 hear "no". After a crash or a lost reply nothing leaves again by itself. The ledger refuses every
 order until a person has asked the broker and noted the answer.
 
-It is made for one account on one machine and a handful of orders a day.
+It is made for one account on one machine and a handful of orders a day. All that it knows is in its
+file. An old copy of that file lacks the newest orders, so never put one back as it is.
 [Decision 1](docs/decisions/0001-claim-before-send.md) says what it costs,
 [a longer sample](docs/samples.md#send-an-order-at-most-once) has a broker that takes less than was
 ordered, and [an example](examples/crash_between_claim_and_send.py) kills a program in the middle.
