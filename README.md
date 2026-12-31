@@ -166,14 +166,14 @@ Our own ranking of names failed the same marks and still runs, on paper only.
 
 <img src="docs/assets/signal-desk.gif" width="640" alt="The price of crude oil on black, as a moving picture. It begins with the finished picture: the 200-day line, amber and at 92 dollars, lies above the last price at 87 dollars, and the words say: under the line, the rule says out. Then pointers with the names of language models come in, with the small labels that they put on the price. A pointer named Judge goes over the labels: 12 are true and 5 are struck out.">
 
-A private page of the same system, not in this repository. Nine language models put marks on one
-chart, here the price of crude oil, and plain code strikes out every mark that is wrong: 5 of 17 in
-this round. The models do not decide. On 599 charts with hidden names the best of four models was
-right on 342, simply staying in on 338, and the 200-day line on 332 (from the private record). None
-of the three is clearly better, so the one that everybody can check by hand decides: the line.
+A private page of the same system, not in this repository. Nine language models read one chart, here
+the price of crude oil, and seven of them put marks on it. Plain code strikes out every mark that is
+wrong: 5 of 17 in this round. On 599 charts with hidden names the best of four models was right on
+342, simply staying in on 338, and the 200-day line on 332. None of the three is clearly better, so
+the one that everybody can check by hand decides: the line.
 
-[The film with sound](https://ziyadahh.github.io/signal-engine/desk/) has a voice and music made by
-machine. Its prices are from the U.S. Energy Information Administration (Dec 2026).
+[The website](https://ziyadahh.github.io/signal-engine/desk/) has every mark, these numbers and a film.
+Its voice and music are made by machine. Prices: U.S. Energy Information Administration (Dec 2026).
 
 ## What this is not
 
