@@ -1,0 +1,262 @@
+{
+ "schema": "signal-engine.desk-replay/2",
+ "src": "data/desk-replay.json",
+ "claims": 17,
+ "ms": [
+  3000,
+  3000,
+  3000,
+  3000,
+  3000,
+  3000,
+  3000,
+  5000,
+  5000,
+  5000,
+  5000,
+  3000,
+  5000,
+  3000,
+  3000,
+  3000,
+  3000
+ ],
+ "at": {
+  "wide": {
+   "x": [
+    0.0195,
+    0.0648,
+    0.1102,
+    0.168,
+    0.2133,
+    0.2586,
+    0.3039,
+    0.3617,
+    0.407,
+    0.4523,
+    0.5102,
+    0.5555,
+    0.6008,
+    0.6586,
+    0.7039,
+    0.7617,
+    0.8512,
+    0.9755
+   ],
+   "y": [
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854,
+    0.8854
+   ],
+   "box": [
+    0.8272,
+    0.1728
+   ]
+  },
+  "phone": {
+   "x": [
+    0.0344,
+    0.1125,
+    0.1906,
+    0.2906,
+    0.3688,
+    0.4469,
+    0.525,
+    0.625,
+    0.7031,
+    0.7812,
+    0.0344,
+    0.1125,
+    0.1906,
+    0.2906,
+    0.3688,
+    0.4688,
+    0.6522,
+    0.8037
+   ],
+   "y": [
+    0.725,
+    0.725,
+    0.725,
+    0.725,
+    0.725,
+    0.725,
+    0.725,
+    0.725,
+    0.725,
+    0.725,
+    0.8893,
+    0.8893,
+    0.8893,
+    0.8893,
+    0.8893,
+    0.8893,
+    0.8893,
+    0.8893
+   ],
+   "box": [
+    0.6679,
+    0.3321
+   ]
+  }
+ },
+ "words": {
+  "start": "From the start",
+  "back": "Back",
+  "next": "Next",
+  "play": "Play",
+  "pause": "Pause",
+  "off": "Play is off while motion is paused or reduced. The steps still work.",
+  "row": "The claims, one by one",
+  "hint": "The arrow keys and a drag along the row step too.",
+  "hint_phone": "A tap on a square shows its claim.",
+  "valuetext": [
+   "Claim 1 of 17. Sonnet, a move: stood.",
+   "Claim 2 of 17. Sonnet, a move: stood.",
+   "Claim 3 of 17. Sonnet, a move: stood.",
+   "Claim 4 of 17. Luna, a high: stood.",
+   "Claim 5 of 17. Luna, a low: stood.",
+   "Claim 6 of 17. Luna, a high: stood.",
+   "Claim 7 of 17. Luna, a low: stood.",
+   "Claim 8 of 17. Sol, a ceiling: struck.",
+   "Claim 9 of 17. Sol, a floor: struck.",
+   "Claim 10 of 17. Sol, a floor: struck.",
+   "Claim 11 of 17. Terra, a break higher: struck.",
+   "Claim 12 of 17. Terra, a break lower: stood.",
+   "Claim 13 of 17. Terra, a break lower: struck.",
+   "Claim 14 of 17. Haiku, a higher low: stood.",
+   "Claim 15 of 17. Haiku, a higher low: stood.",
+   "Claim 16 of 17. Gemini, a calm stretch: stood.",
+   "Claim 17 of 17. Opus, a crossing of the line: stood.",
+   "After the last claim: the line decides."
+  ]
+ },
+ "seats": [
+  {
+   "seat": "Sonnet",
+   "stood": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "seat": "Luna",
+   "stood": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "seat": "Sol",
+   "stood": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "seat": "Terra",
+   "stood": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "seat": "Haiku",
+   "stood": [
+    true,
+    true
+   ]
+  },
+  {
+   "seat": "Gemini",
+   "stood": [
+    true
+   ]
+  },
+  {
+   "seat": "Opus",
+   "stood": [
+    true
+   ]
+  }
+ ],
+ "crew": [
+  {
+   "seat": "Luna",
+   "job": "turning points",
+   "marks": true
+  },
+  {
+   "seat": "Sol",
+   "job": "levels",
+   "marks": true
+  },
+  {
+   "seat": "Terra",
+   "job": "breaks",
+   "marks": true
+  },
+  {
+   "seat": "Haiku",
+   "job": "steps",
+   "marks": true
+  },
+  {
+   "seat": "Sonnet",
+   "job": "big moves",
+   "marks": true
+  },
+  {
+   "seat": "Gemini",
+   "job": "calm stretches",
+   "marks": true
+  },
+  {
+   "seat": "Astra",
+   "job": "look-alike",
+   "marks": false
+  },
+  {
+   "seat": "Opus",
+   "job": "the attack",
+   "marks": true
+  },
+  {
+   "seat": "Fable",
+   "job": "plain words",
+   "marks": false
+  }
+ ],
+ "source": {
+  "offers": [
+   "desk"
+  ],
+  "short_hash": "d7bb9962",
+  "inputs": {
+   "round": "d7bb9962",
+   "prices": "a6b1ea35",
+   "judge": "3ea6e359",
+   "public": "98416fbd"
+  }
+ }
+}

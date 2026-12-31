@@ -1,0 +1,237 @@
+{
+ "schema": "site.gate-steps/2",
+ "kind": "backtest",
+ "demo": false,
+ "verified": true,
+ "labelled": true,
+ "certainty": "Backtest",
+ "note": "Geometry and checks only. Every figure a reader sees is a fact's display, in the markup.",
+ "gate": {
+  "state": "open",
+  "n": 19,
+  "trending": 10,
+  "needed": 8,
+  "top_k": 3,
+  "held": 3,
+  "held_unmarked": 0,
+  "haven_held": false
+ },
+ "slips": [
+  {
+   "pos": 1,
+   "state": "trend",
+   "name": "AAPL"
+  },
+  {
+   "pos": 2,
+   "state": "flat",
+   "name": "AEP"
+  },
+  {
+   "pos": 3,
+   "state": "long",
+   "name": "AMD"
+  },
+  {
+   "pos": 4,
+   "state": "flat",
+   "name": "BTC-USD"
+  },
+  {
+   "pos": 5,
+   "state": "flat",
+   "name": "CNQ"
+  },
+  {
+   "pos": 6,
+   "state": "flat",
+   "name": "ICE"
+  },
+  {
+   "pos": 7,
+   "state": "flat",
+   "name": "ISRG"
+  },
+  {
+   "pos": 8,
+   "state": "trend",
+   "name": "IWF"
+  },
+  {
+   "pos": 9,
+   "state": "trend",
+   "name": "LLY"
+  },
+  {
+   "pos": 10,
+   "state": "flat",
+   "name": "MLM"
+  },
+  {
+   "pos": 11,
+   "state": "flat",
+   "name": "ORLY"
+  },
+  {
+   "pos": 12,
+   "state": "trend",
+   "name": "QQQ"
+  },
+  {
+   "pos": 13,
+   "state": "trend",
+   "name": "SCHG"
+  },
+  {
+   "pos": 14,
+   "state": "trend",
+   "name": "TSLA"
+  },
+  {
+   "pos": 15,
+   "state": "flat",
+   "name": "TT"
+  },
+  {
+   "pos": 16,
+   "state": "long",
+   "name": "VGT"
+  },
+  {
+   "pos": 17,
+   "state": "flat",
+   "name": "VLO"
+  },
+  {
+   "pos": 18,
+   "state": "trend",
+   "name": "VRTX"
+  },
+  {
+   "pos": 19,
+   "state": "long",
+   "name": "XLK"
+  }
+ ],
+ "facts": {
+  "gate_steps.bt.date_long": {
+   "id": "gate_steps.bt.date_long",
+   "value": "2026-06-01",
+   "display": "1 June 2026",
+   "unit": "date",
+   "certainty": "Backtest",
+   "label": "Day of the walk-through: the backtest's last rebalance",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a",
+    "pointer": "/rebalances",
+    "transform": "the last entry's date"
+   },
+   "note": null,
+   "unknown_reason": null
+  },
+  "gate_steps.bt.held": {
+   "id": "gate_steps.bt.held",
+   "value": 3,
+   "display": "3",
+   "unit": "count",
+   "certainty": "Backtest",
+   "label": "Assets held after the backtest's last rebalance, the safe haven not counted",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a",
+    "pointer": "/rebalances",
+    "transform": "the last entry's book, the safe haven not counted"
+   },
+   "note": null,
+   "unknown_reason": null
+  },
+  "gate_steps.bt.needed": {
+   "id": "gate_steps.bt.needed",
+   "value": 8,
+   "display": "8",
+   "unit": "count",
+   "certainty": "Backtest",
+   "label": "Trending assets the gate needs, backtest",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a",
+    "pointer": "/gate/needed",
+    "transform": "as written"
+   },
+   "note": null,
+   "unknown_reason": null
+  },
+  "gate_steps.bt.not_trending": {
+   "id": "gate_steps.bt.not_trending",
+   "value": 9,
+   "display": "9",
+   "unit": "count",
+   "certainty": "Backtest",
+   "label": "Assets not trending at the backtest's last rebalance",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a",
+    "pointer": "/states",
+    "transform": "the last rebalance's states that do not trend"
+   },
+   "note": null,
+   "unknown_reason": null
+  },
+  "gate_steps.bt.trending": {
+   "id": "gate_steps.bt.trending",
+   "value": 10,
+   "display": "10",
+   "unit": "count",
+   "certainty": "Backtest",
+   "label": "Assets trending at the backtest's last rebalance",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a",
+    "pointer": "/rebalances",
+    "transform": "the last entry's trending count"
+   },
+   "note": null,
+   "unknown_reason": null
+  },
+  "gate_steps.bt.waiting": {
+   "id": "gate_steps.bt.waiting",
+   "value": 7,
+   "display": "7",
+   "unit": "count",
+   "certainty": "Backtest",
+   "label": "Assets trending but not held after the backtest's last rebalance",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a",
+    "pointer": "/states",
+    "transform": "the last rebalance's states that trend and are not held"
+   },
+   "note": null,
+   "unknown_reason": null
+  }
+ },
+ "cites": [
+  "bt.window_end_long",
+  "gate_steps.bt.date_long",
+  "gate_steps.bt.held",
+  "gate_steps.bt.needed",
+  "gate_steps.bt.not_trending",
+  "gate_steps.bt.trending",
+  "gate_steps.bt.waiting",
+  "rules.rebalance_frequency",
+  "rules.top_k",
+  "rules.universe_n"
+ ],
+ "source": {
+  "trend_matrix": {
+   "id": "trend-matrix",
+   "sha256": "f31e381ab6c95e51a824be68dc4812a983846902660ed9fbe656442ca7f724d7",
+   "rebalance": "the last"
+  },
+  "backtest": {
+   "id": "backtest-current-rules",
+   "sha256": "06e88f8f37ea6b51287846e32063e489bdc387ec3b8eb35d0746d350a72bbe13"
+  }
+ }
+}

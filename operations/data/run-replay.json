@@ -1,0 +1,108 @@
+{
+ "schema": "lab.run-replay/1",
+ "variant": "public",
+ "demo": false,
+ "src": "data/run-replay.json",
+ "duration_ms": 8400,
+ "flip_x": 0.62,
+ "words": {
+  "replay": "Replay the latest run",
+  "pause": "Pause",
+  "resume": "Resume",
+  "skip": "Show the finished run",
+  "waiting": "Not replayed yet",
+  "waiting_short": "Not yet",
+  "off": "Replay is off while motion is paused or reduced.",
+  "off_small": "Replay is off on small and touch screens.",
+  "finished": "Replay finished. In this run, 8 steps ran and 2 failed."
+ },
+ "steps": [
+  {
+   "id": "signals_set",
+   "x": 0.05,
+   "tag": "Signals",
+   "state": "ran",
+   "side": "end"
+  },
+  {
+   "id": "orders_p1_ibkr",
+   "x": 0.0583,
+   "tag": "IBKR orders",
+   "state": "failed",
+   "side": "end"
+  },
+  {
+   "id": "orders_p1_alpaca",
+   "x": 0.0583,
+   "tag": "Alpaca orders",
+   "state": "ran",
+   "side": "end"
+  },
+  {
+   "id": "health_check",
+   "x": 0.125,
+   "tag": "Health check",
+   "state": "ran",
+   "side": "end"
+  },
+  {
+   "id": "signal_check",
+   "x": 0.25,
+   "tag": "Signal check",
+   "state": "ran",
+   "side": "end"
+  },
+  {
+   "id": "prop_signals_set",
+   "x": 0.2917,
+   "tag": "Prop-Firm signals",
+   "state": "ran",
+   "side": "end"
+  },
+  {
+   "id": "prop_orders",
+   "x": 0.375,
+   "tag": "Prop-Firm orders",
+   "state": "ran",
+   "side": "end"
+  },
+  {
+   "id": "ledger_update",
+   "x": 0.4583,
+   "tag": "Ledger",
+   "state": "ran",
+   "side": "end"
+  },
+  {
+   "id": "drawdown_check",
+   "x": 0.5,
+   "tag": "Drawdown",
+   "state": "ran",
+   "side": "end"
+  },
+  {
+   "id": "position_check",
+   "x": 0.7667,
+   "tag": "Positions",
+   "state": "failed",
+   "side": "start"
+  }
+ ],
+ "ruler": {
+  "segments": [
+   {
+    "x0": 0.0,
+    "x1": 1.0
+   }
+  ],
+  "breaks": []
+ },
+ "source": {
+  "dataset": "live",
+  "offers": [
+   "run_steps",
+   "jobs"
+  ],
+  "short_hash": "69966776"
+ }
+}

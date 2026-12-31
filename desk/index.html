@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="no-js" data-theme="day" data-surface="site" data-page="desk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39; &#39;sha256-QXeEiMkprXNBMYC4k2lbLS1MgIHhka8RrnLfVpUn4XM=&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; media-src &#39;self&#39;; connect-src &#39;self&#39;; manifest-src &#39;self&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;; object-src &#39;none&#39;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>The desk, Signal Engine</title>
+<meta name="description" content="A recorded round: 9 language models read one chart, plain code checks every mark they make, and the 200-day line decides." data-facts="desk.seats desk.rule.line_days">
+<link rel="canonical" href="https://ziyadahh.github.io/signal-engine/desk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Engine">
+<meta property="og:title" content="The desk, Signal Engine">
+<meta property="og:description" content="A recorded round: 9 language models read one chart, plain code checks every mark they make, and the 200-day line decides." data-facts="desk.seats desk.rule.line_days">
+<meta property="og:url" content="https://ziyadahh.github.io/signal-engine/desk/">
+<meta property="og:image" content="https://ziyadahh.github.io/signal-engine/share/twenty-one-days.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One dollar in three books, each set on every one of 21 trading days of a month. By the engine’s rules it became 4.08 to 14.03, by the plainest rule 4.92 to 5.87, in a fixed mix 5.42 to 6.07. The 19 names were chosen later, and for each unit of risk the rules were behind the fixed mix on 16 of those days." data-facts="days.n days.rules.low.dollar days.rules.high.dollar days.plain.low.dollar days.plain.high.dollar days.mix.low.dollar days.mix.high.dollar days.names days.ahead.mix_rules.sharpe">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var d=document.documentElement,p=false,r=false;d.classList.remove('no-js');d.classList.add('js');try{var t=localStorage.getItem('se-theme');if(t==='day'||t==='night')d.setAttribute('data-theme',t);p=localStorage.getItem('se-motion')==='paused';}catch(e){}if(p)d.setAttribute('data-motion','paused');r=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);if(!p&&!r){d.classList.add('entrance');try{if(d.getAttribute('data-page')==='home'&&!sessionStorage.getItem('se-set')){d.classList.add('set-entry');sessionStorage.setItem('se-set','1');}}catch(e){}}})();</script>
+<link rel="icon" href="/signal-engine/icon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="/signal-engine/assets/main-kfzcqvku.js"></script>
+  <link rel="stylesheet" crossorigin href="/signal-engine/assets/main-kuznnkzt.css">
+  <link rel="stylesheet" crossorigin href="/signal-engine/assets/desk-iuoekvig.css">
+  <link rel="preload" as="font" type="font/woff2" href="/signal-engine/assets/source-serif-4-latin-opsz-normal-ghncpnzz.woff2" crossorigin="">
+  <link rel="preload" as="font" type="font/woff2" href="/signal-engine/assets/atkinson-hyperlegible-next-latin-wght-normal-fqkivngj.woff2" crossorigin="">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="wordmark" href="/signal-engine/"><svg class="mark" viewBox="4 2 16 20" fill="currentColor" aria-hidden="true" focusable="false"><polygon points="4,2 20,2 20,7 10.5,7 10.5,14 4,14"/><polygon points="4,22 20,22 20,10 13.5,10 13.5,17 4,17"/></svg><span class="wordmark__name">Signal Engine</span></a>
+    <nav class="masthead__nav" aria-label="Pages"><ul class="masthead__links" role="list"><li><a href="/signal-engine/">Today</a></li><li><a href="/signal-engine/method/">Method</a></li><li><a href="/signal-engine/evidence/">Evidence</a></li><li><a href="/signal-engine/operations/">Operations</a></li><li><a href="/signal-engine/desk/" aria-current="page">Desk</a></li><li><a href="/signal-engine/proof/">Proof</a></li></ul></nav>
+    <a class="button masthead__check" href="/signal-engine/evidence/#check-a-number" data-lookup-open>Check a number</a>
+    <div class="masthead__controls needs-js" role="group" aria-label="Display"><button type="button" class="control control--pref" data-theme-toggle title="Reading room: switches the page to the night theme" data-name-other="Day" data-hint-other="Switches the page back to the day theme">Night</button><button type="button" class="control control--pref" data-motion-toggle title="Stops every moving figure on the site" data-name-other="Resume motion" data-hint-other="Lets the figures on the site move again">Pause motion</button></div>
+    <details class="masthead__more needs-js"><summary>Display</summary><div class="masthead__more-body" role="group" aria-label="Display"><button type="button" class="control control--pref" data-theme-toggle title="Reading room: switches the page to the night theme" data-name-other="Day" data-hint-other="Switches the page back to the day theme">Night</button><button type="button" class="control control--pref" data-motion-toggle title="Stops every moving figure on the site" data-name-other="Resume motion" data-hint-other="Lets the figures on the site move again">Pause motion</button></div></details>
+  </div>
+</header>
+<div class="status-line" role="region" aria-label="Status">
+  <p class="status-line__text wrap"><span class="status-line__item status-line__item--paper"><strong>Paper accounts only.</strong></span><span class="status-line__item status-line__item--entry">Entry of <span class="fact" data-fact="today.date_full">Wednesday 30 December 2026</span>, set from the <span class="fact" data-fact="today.run_slot_et">17:00</span> ET run.</span><span class="status-line__item status-line__item--gate">Gate open: <span class="nobr"><span class="fact" data-fact="gate.trending">10</span> of <span class="fact" data-fact="gate.total">19</span></span> trending, <span class="nobr"><span class="fact" data-fact="gate.needed">8</span> needed</span>.</span><span class="status-line__item status-line__item--outage"><span class="visually-hidden">Fault: </span><span class="nobr"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg>IBKR</span> paper lane of <span class="fact" data-fact="names.p1">P1 (Momentum)</span> stopped since <span class="fact" data-fact="lane.p1-ibkr.since_short">28 Oct</span>.</span></p>
+</div>
+<main id="content" tabindex="-1">
+<div class="page page--chapter page--desk">
+<section class="section section--intro section--chapter" aria-labelledby="chapter-title">
+  <div class="grid">
+    <div class="col-prose">
+      <h1 class="display chapter__title" id="chapter-title">One line decides.</h1>
+      <p class="statement chapter__standfirst">On the desk, <span class="fact" data-fact="desk.seats">9</span> language models of <span class="fact" data-fact="desk.makers">3</span> makers read the same chart; <span class="fact" data-fact="desk.marking">7</span> of them mark it. Plain code checks every mark against the prices. None of them decides.</p>
+      <p class="text chapter__text">The desk is a study beside the engine: it places no order, and the engine reads nothing from it. Its own private page is called Signal Desk. OpenAI, Anthropic and Google make the models and have nothing to do with this site.</p><p class="text chapter__text desk-crew"><span class="fact" data-fact="desk.marking">7</span> of them mark the chart, each with one kind of thing to find: <span class="desk-crew__seat"><strong>Luna</strong>, turning points</span>; <span class="desk-crew__seat"><strong>Sol</strong>, levels</span>; <span class="desk-crew__seat"><strong>Terra</strong>, breaks</span>; <span class="desk-crew__seat"><strong>Haiku</strong>, steps</span>; <span class="desk-crew__seat"><strong>Sonnet</strong>, big moves</span>; <span class="desk-crew__seat"><strong>Gemini</strong>, calm stretches</span>; <span class="desk-crew__seat"><strong>Opus</strong>, the attack on the line, the day the close goes through it</span>. The others read it and make no mark: <span class="desk-crew__seat"><strong>Astra</strong>, stretches of the past that look alike</span>; <span class="desk-crew__seat"><strong>Fable</strong>, the round in plain words</span>.</p>
+    </div>
+    <aside class="desk-hero" aria-label="The recorded round, finished">
+  <ul class="desk-hero__row" role="list">
+    <li class="desk-hero__seat"><span class="desk-hero__squares"><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden">stood</span></span><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden">stood</span></span><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden">stood</span></span></span><span class="desk-hero__name">Sonnet</span></li><li class="desk-hero__seat"><span class="desk-hero__squares"><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden">stood</span></span><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden">stood</span></span><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden">stood</span></span><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden">stood</span></span></span><span class="desk-hero__name">Luna</span></li><li class="desk-hero__seat"><span class="desk-hero__squares"><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="desk-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><span class="visually-hidden">struck</span></span><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="desk-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><span class="visually-hidden">struck</span></span><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="desk-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><span class="visually-hidden">struck</span></span></span><span class="desk-hero__name">Sol</span></li><li class="desk-hero__seat"><span class="desk-hero__squares"><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="desk-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><span class="visually-hidden">struck</span></span><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden">stood</span></span><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="desk-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><span class="visually-hidden">struck</span></span></span><span class="desk-hero__name">Terra</span></li><li class="desk-hero__seat"><span class="desk-hero__squares"><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden">stood</span></span><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden">stood</span></span></span><span class="desk-hero__name">Haiku</span></li><li class="desk-hero__seat"><span class="desk-hero__squares"><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden">stood</span></span></span><span class="desk-hero__name">Gemini</span></li><li class="desk-hero__seat"><span class="desk-hero__squares"><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden">stood</span></span></span><span class="desk-hero__name">Opus</span></li>
+    <li class="desk-hero__seat desk-hero__seat--line"><span class="desk-hero__squares"><span class="desk-sq-wrap"><svg class="desk-sq desk-sq--line" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="desk-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="visually-hidden"></span></span></span><span class="desk-hero__name">The line</span></li>
+  </ul>
+  <p class="note desk-hero__say"><span class="fact" data-fact="desk.round.claims">17</span> claims about one chart, a square each: <span class="fact" data-fact="desk.round.stood">12</span> stood and <span class="fact" data-fact="desk.round.struck">5</span> were struck. The blue square is the <span class="nobr"><span class="fact" data-fact="desk.rule.line_days">200</span>-day line</span>. It alone says in or out of the market: in while the price stands above it, out while it stands under it. In this round the price stands under the line, so the rule’s answer is out.</p>
+</aside><nav class="contents col-note" aria-labelledby="desk-contents-title">
+  <h2 class="contents__title" id="desk-contents-title">On this page</h2>
+  <ul class="contents__list" role="list"><li><a href="#round">One recorded round</a></li><li><a href="#checks">What the code checks</a></li><li><a href="#blind">Do they beat simply staying in?</a></li><li><a href="#luck">What luck reaches</a></li><li><a href="#film">The film</a></li></ul>
+</nav>
+  </div>
+</section>
+<section class="section section--band section--chapter-part" id="round" aria-labelledby="round-title" data-certainty="Recorded run">
+  <div class="grid">
+    <div class="col-prose">
+      <h2 class="title" id="round-title">One recorded round</h2>
+      <p class="lede">Crude oil over <span class="fact" data-fact="desk.rule.days">160</span> trading days, read once on <span class="fact" data-fact="desk.round.date_long">30 December 2026</span> and shown as it came. Step through the <span class="fact" data-fact="desk.round.claims">17</span> claims: what was claimed, what the code looked at, and whether it stood.</p>
+      
+    </div>
+    <aside class="margin-note col-note desk-look" aria-label="What to look for">
+  <p><strong>What to look for.</strong> A square is one claim. Filled, the prices bear it out; crossed, they do not. The blue line is the average of the last <span class="fact" data-fact="desk.rule.line_days">200</span> prices, and it alone says in or out of the market.</p><p>The checks are listed in the order the code runs them. It stops at the first that fails, so a check after it is never reached.</p>
+</aside>
+<div class="col-full desk-replay"><figure class="dr" data-effect="desk-replay" data-effect-src="data/desk-replay.json" data-effect-table="data/desk-replay.csv" data-certainty="Recorded run" aria-labelledby="dr-title">
+<div class="dr__head"><h3 class="dr__title" id="dr-title">The round, claim by claim</h3><p class="note dr__certainty"><strong>Recorded run, <span class="fact" data-fact="desk.round.date_long">30 December 2026</span>.</strong> Crude oil, dollars a barrel.</p></div>
+<div class="dr__stage">
+<div class="dr__plate"><div class="dr__drawn"><div class="dr__at dr__at--wide"><svg class="dr__svg dr__svg--wide" viewBox="0 0 640 301" role="img" aria-labelledby="dr-wide-title dr-wide-desc" focusable="false"><title id="dr-wide-title">The round week by week, its average line, and the marks the models made</title><desc id="dr-wide-desc">One band a week, from the week’s lowest price to its highest, a line through each week’s last price, and the average line. Under them a row of squares, one a claim, grouped by the seat that made it, and one square for the line. The table below holds every claim.</desc><path class="dr-grid" d="M36 212H632"/><path class="dr-grid" d="M36 145.3H632"/><path class="dr-grid" d="M36 78.7H632"/><path class="dr-grid" d="M36 12H632"/><path class="dr-grid dr-grid--tick" d="M99.7 212V217"/><path class="dr-grid dr-grid--tick" d="M178.4 212V217"/><path class="dr-grid dr-grid--tick" d="M260.9 212V217"/><path class="dr-grid dr-grid--tick" d="M339.6 212V217"/><path class="dr-grid dr-grid--tick" d="M418.3 212V217"/><path class="dr-grid dr-grid--tick" d="M500.8 212V217"/><path class="dr-grid dr-grid--tick" d="M575.8 212V217"/><rect class="dr-week" x="36" y="59.8" width="8.6" height="24.3"/><rect class="dr-week" x="46.1" y="48.7" width="17.2" height="33.7"/><rect class="dr-week" x="64.9" y="37.8" width="17.2" height="40.2"/><rect class="dr-week" x="83.6" y="77.5" width="13.5" height="30.6"/><rect class="dr-week" x="98.6" y="79.5" width="17.2" height="28.7"/><rect class="dr-week" x="117.3" y="95.3" width="17.2" height="21.3"/><rect class="dr-week" x="136.1" y="116.6" width="13.5" height="29.4"/><rect class="dr-week" x="151.1" y="144.2" width="17.2" height="33.5"/><rect class="dr-week" x="169.8" y="172.4" width="13.5" height="7.1"/><rect class="dr-week" x="184.8" y="163.5" width="17.2" height="16.5"/><rect class="dr-week" x="203.6" y="133.9" width="17.2" height="36.6"/><rect class="dr-week" x="222.3" y="101.7" width="17.2" height="32.2"/><rect class="dr-week" x="241" y="106.2" width="17.2" height="36.1"/><rect class="dr-week" x="259.8" y="124.8" width="17.2" height="31.3"/><rect class="dr-week" x="278.5" y="128.8" width="17.2" height="17.3"/><rect class="dr-week" x="297.3" y="112.8" width="17.2" height="19.2"/><rect class="dr-week" x="316" y="121.3" width="17.2" height="12.5"/><rect class="dr-week" x="334.8" y="103" width="17.2" height="27.1"/><rect class="dr-week" x="353.5" y="66.8" width="13.5" height="36.3"/><rect class="dr-week" x="368.5" y="55.3" width="17.2" height="19.2"/><rect class="dr-week" x="387.2" y="73.9" width="17.2" height="54"/><rect class="dr-week" x="406" y="79.4" width="17.2" height="48.5"/><rect class="dr-week" x="424.7" y="82.9" width="17.2" height="12.4"/><rect class="dr-week" x="443.5" y="51.3" width="17.2" height="44.1"/><rect class="dr-week" x="462.2" y="45.3" width="17.2" height="20.2"/><rect class="dr-week" x="480.9" y="46.3" width="17.2" height="21.2"/><rect class="dr-week" x="499.7" y="53.5" width="17.2" height="52.8"/><rect class="dr-week" x="518.4" y="97.4" width="17.2" height="15.8"/><rect class="dr-week" x="537.2" y="105.5" width="17.2" height="17.3"/><rect class="dr-week" x="555.9" y="120" width="13.5" height="20.6"/><rect class="dr-week" x="570.9" y="120.7" width="17.2" height="15.4"/><rect class="dr-week" x="589.6" y="128.2" width="17.2" height="20.5"/><rect class="dr-week" x="608.4" y="133.1" width="17.2" height="19.8"/><rect class="dr-week" x="627.1" y="123.2" width="4.9" height="9.9"/><path class="dr-under" data-claim="line" d="M538.3 111.8L553.3 120L568.3 133.9L587 128.2L605.8 148.7L624.5 133.1L632 123.2L632 105.4L624.5 105.2L605.8 105.8L587 107.2L568.3 108.9L553.3 110.2Z"/><rect class="dr-days" data-claim="1" x="266.9" y="12" width="197.9" height="200"/><path class="dr-lead" data-claim="1" d="M12.5 251V242H268.4V159.1"/><rect class="dr-days" data-claim="2" x="68.2" y="12" width="119.2" height="200"/><path class="dr-lead" data-claim="2" d="M41.5 251V242H69.7V41.4"/><rect class="dr-days" data-claim="3" x="461.8" y="12" width="152.9" height="200"/><path class="dr-lead" data-claim="3" d="M70.5 251V242H463.3V48.3"/><rect class="dr-days" data-claim="4" x="49.5" y="12" width="40.5" height="200"/><path class="dr-lead" data-claim="4" d="M107.5 251V242H69.7V40.8"/><rect class="dr-days" data-claim="5" x="165.7" y="12" width="40.5" height="200"/><path class="dr-lead" data-claim="5" d="M136.5 251V242H185.9V183"/><rect class="dr-days" data-claim="6" x="443.1" y="12" width="40.5" height="200"/><path class="dr-lead" data-claim="6" d="M165.5 251V242H463.3V48.3"/><rect class="dr-days" data-claim="7" x="593" y="12" width="40.5" height="200"/><path class="dr-lead" data-claim="7" d="M194.5 251V242H613.3V155.9"/><rect class="dr-days" data-claim="8" x="371.9" y="12" width="89.2" height="200"/><path class="dr-lead" data-claim="8" d="M231.5 251V242H373.4V58.3"/><rect class="dr-days" data-claim="9" x="263.2" y="12" width="14.2" height="200"/><path class="dr-lead" data-claim="9" d="M260.5 251V242H264.7V157.2"/><rect class="dr-days" data-claim="10" x="390.6" y="12" width="63" height="200"/><path class="dr-lead" data-claim="10" d="M289.5 251V242H392.1V98.4"/><rect class="dr-days" data-claim="11" x="323.1" y="12" width="40.5" height="200"/><path class="dr-lead" data-claim="11" d="M326.5 251V242H362.1V69.8"/><rect class="dr-days" data-claim="12" x="499.3" y="12" width="40.5" height="200"/><path class="dr-lead" data-claim="12" d="M355.5 251V242H538.3V117.5"/><rect class="dr-days" data-claim="13" x="566.8" y="12" width="40.5" height="200"/><path class="dr-lead" data-claim="13" d="M384.5 251V242H605.8V151.7"/><rect class="dr-days" data-claim="14" x="165.7" y="12" width="40.5" height="200"/><rect class="dr-days" data-claim="14" x="248.2" y="12" width="40.5" height="200"/><path class="dr-lead" data-claim="14" d="M421.5 251V242H185.9V183"/><rect class="dr-days" data-claim="15" x="248.2" y="12" width="40.5" height="200"/><rect class="dr-days" data-claim="15" x="383.1" y="12" width="40.5" height="200"/><path class="dr-lead" data-claim="15" d="M450.5 251V242H268.4V159.1"/><rect class="dr-days" data-claim="16" x="548" y="12" width="55.5" height="200"/><path class="dr-lead" data-claim="16" d="M487.5 251V242H549.5V143.6"/><rect class="dr-days" data-claim="17" x="263.2" y="12" width="6.7" height="200"/><path class="dr-lead" data-claim="17" d="M544.7 251V242H268.4V161.4"/><path class="dr-close" d="M36 82.8L43.5 82.4L62.2 48.7L81 77.5L96 108.1L114.7 97.6L133.5 116.6L148.5 144.2L167.2 177.7L182.2 179.6L200.9 170.5L219.7 133.9L238.4 106.2L257.2 124.8L275.9 146.1L294.6 132L313.4 121.3L332.1 130.1L350.9 103L365.9 74.4L384.6 73.9L403.3 127.9L422.1 85.7L440.8 82.9L459.6 51.3L478.3 46.3L497.1 53.5L515.8 97.4L534.5 105.5L553.3 120L568.3 133.9L587 128.2L605.8 148.7L624.5 133.1L632 123.2"/><path class="dr-line" data-claim="line" d="M36 177.9L43.5 176.9L62.2 173.7L81 170.7L96 168.8L114.7 166.1L133.5 163.8L148.5 162.7L167.2 161.9L182.2 161.4L200.9 160.7L219.7 159.3L238.4 157.2L257.2 155.4L275.9 153.7L294.6 151.7L313.4 149.6L332.1 147.6L350.9 145L365.9 142.4L384.6 138.7L403.3 135.9L422.1 132.5L440.8 129.1L459.6 125.6L478.3 121.5L497.1 117.7L515.8 114.6L534.5 112.2L553.3 110.2L568.3 108.9L587 107.2L605.8 105.8L624.5 105.2L632 105.4"/><text class="dr-tick fact" data-fact="dr.tick.60" x="29" y="216.6" text-anchor="end" font-size="13">60</text><text class="dr-tick fact" data-fact="dr.tick.80" x="29" y="149.9" text-anchor="end" font-size="13">80</text><text class="dr-tick fact" data-fact="dr.tick.100" x="29" y="83.2" text-anchor="end" font-size="13">100</text><text class="dr-tick fact" data-fact="dr.tick.120" x="29" y="16.6" text-anchor="end" font-size="13">120</text><text class="dr-tick" x="102.7" y="231" font-size="13">Jun</text><text class="dr-tick" x="181.4" y="231" font-size="13">Jul</text><text class="dr-tick" x="263.9" y="231" font-size="13">Aug</text><text class="dr-tick" x="342.6" y="231" font-size="13">Sep</text><text class="dr-tick" x="421.3" y="231" font-size="13">Oct</text><text class="dr-tick" x="503.8" y="231" font-size="13">Nov</text><text class="dr-tick" x="578.8" y="231" font-size="13">Dec</text><text class="dr-label dr-label--line" x="632" y="95.4" text-anchor="end" font-size="13"><tspan class="fact" data-fact="desk.rule.line_days">200</tspan>-day line</text><text class="dr-label" x="39" y="196.6" font-size="13">Week’s last price</text><g class="dr-mark dr-mark--ok" data-claim="1"><path class="dr-m" d="M268.4 156.1L463.3 45.3"/><rect class="dr-m dr-m--dot" x="265.4" y="153.1" width="6" height="6"/><rect class="dr-m dr-m--dot" x="460.3" y="42.3" width="6" height="6"/></g><g class="dr-mark dr-mark--ok" data-claim="2"><path class="dr-m" d="M69.7 38.4L185.9 180"/><rect class="dr-m dr-m--dot" x="66.7" y="35.4" width="6" height="6"/><rect class="dr-m dr-m--dot" x="182.9" y="177" width="6" height="6"/></g><g class="dr-mark dr-mark--ok" data-claim="3"><path class="dr-m" d="M463.3 45.3L613.3 152.9"/><rect class="dr-m dr-m--dot" x="460.3" y="42.3" width="6" height="6"/><rect class="dr-m dr-m--dot" x="610.3" y="149.9" width="6" height="6"/></g><g class="dr-mark dr-mark--ok" data-claim="4"><path class="dr-m" d="M64.7 32.8L74.7 32.8"/><path class="dr-m" d="M69.7 32.8L69.7 37.8"/></g><g class="dr-mark dr-mark--ok" data-claim="5"><path class="dr-m" d="M180.9 185L190.9 185"/><path class="dr-m" d="M185.9 185L185.9 180"/></g><g class="dr-mark dr-mark--ok" data-claim="6"><path class="dr-m" d="M458.3 40.3L468.3 40.3"/><path class="dr-m" d="M463.3 40.3L463.3 45.3"/></g><g class="dr-mark dr-mark--ok" data-claim="7"><path class="dr-m" d="M608.3 157.9L618.3 157.9"/><path class="dr-m" d="M613.3 157.9L613.3 152.9"/></g><g class="dr-mark dr-mark--no" data-claim="8"><path class="dr-m" d="M373.4 55.3L459.6 55.3"/><path class="dr-m" d="M373.4 55.3L373.4 59.3"/><path class="dr-m" d="M459.6 55.3L459.6 59.3"/><path class="dr-m dr-m--strike" d="M409.5 62.3L423.5 48.3"/></g><g class="dr-mark dr-mark--no" data-claim="9"><path class="dr-m" d="M264.7 154.2L275.9 154.2"/><path class="dr-m" d="M264.7 154.2L264.7 150.2"/><path class="dr-m" d="M275.9 154.2L275.9 150.2"/><path class="dr-m dr-m--strike" d="M263.3 161.2L277.3 147.2"/></g><g class="dr-mark dr-mark--no" data-claim="10"><path class="dr-m" d="M392.1 95.4L452.1 95.4"/><path class="dr-m" d="M392.1 95.4L392.1 91.4"/><path class="dr-m" d="M452.1 95.4L452.1 91.4"/><path class="dr-m dr-m--strike" d="M415.1 102.4L429.1 88.4"/></g><g class="dr-mark dr-mark--no" data-claim="11"><path class="dr-m" d="M324.6 87.8L362.1 87.8"/><rect class="dr-m dr-m--dot" x="359.1" y="63.8" width="6" height="6"/><path class="dr-m dr-m--strike" d="M336.4 94.8L350.4 80.8"/></g><g class="dr-mark dr-mark--ok" data-claim="12"><path class="dr-m" d="M500.8 113.3L538.3 113.3"/><rect class="dr-m dr-m--dot" x="535.3" y="111.5" width="6" height="6"/></g><g class="dr-mark dr-mark--no" data-claim="13"><path class="dr-m" d="M568.3 140.6L605.8 140.6"/><rect class="dr-m dr-m--dot" x="602.8" y="145.7" width="6" height="6"/><path class="dr-m dr-m--strike" d="M580 147.6L594 133.6"/></g><g class="dr-mark dr-mark--ok" data-claim="14"><path class="dr-m" d="M180.9 185L190.9 185"/><path class="dr-m" d="M185.9 185L185.9 180"/><path class="dr-m" d="M263.4 161.1L273.4 161.1"/><path class="dr-m" d="M268.4 161.1L268.4 156.1"/><path class="dr-m" d="M185.9 185L268.4 161.1"/></g><g class="dr-mark dr-mark--ok" data-claim="15"><path class="dr-m" d="M263.4 161.1L273.4 161.1"/><path class="dr-m" d="M268.4 161.1L268.4 156.1"/><path class="dr-m" d="M398.3 132.9L408.3 132.9"/><path class="dr-m" d="M403.3 132.9L403.3 127.9"/><path class="dr-m" d="M268.4 161.1L403.3 132.9"/></g><g class="dr-mark dr-mark--ok" data-claim="16"><rect class="dr-m" x="549.5" y="120" width="52.5" height="20.6"/></g><g class="dr-mark dr-mark--ok" data-claim="17"><rect class="dr-m" x="264.4" y="150.4" width="8" height="8"/></g><g class="dr-sq dr-sq--ok" data-claim="1"><rect class="dr-sq__box" x="0.5" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="0" y="254" width="25" height="25"/><rect class="dr-sq__now" x="0" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="2"><rect class="dr-sq__box" x="29.5" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="29" y="254" width="25" height="25"/><rect class="dr-sq__now" x="29" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="3"><rect class="dr-sq__box" x="58.5" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="58" y="254" width="25" height="25"/><rect class="dr-sq__now" x="58" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="4"><rect class="dr-sq__box" x="95.5" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="95" y="254" width="25" height="25"/><rect class="dr-sq__now" x="95" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="5"><rect class="dr-sq__box" x="124.5" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="124" y="254" width="25" height="25"/><rect class="dr-sq__now" x="124" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="6"><rect class="dr-sq__box" x="153.5" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="153" y="254" width="25" height="25"/><rect class="dr-sq__now" x="153" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="7"><rect class="dr-sq__box" x="182.5" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="182" y="254" width="25" height="25"/><rect class="dr-sq__now" x="182" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--no" data-claim="8"><rect class="dr-sq__box" x="219.5" y="254.5" width="24" height="24"/><path class="dr-sq__x" d="M224.5 259.5L238.5 273.5M238.5 259.5L224.5 273.5"/><rect class="dr-sq__now" x="219" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--no" data-claim="9"><rect class="dr-sq__box" x="248.5" y="254.5" width="24" height="24"/><path class="dr-sq__x" d="M253.5 259.5L267.5 273.5M267.5 259.5L253.5 273.5"/><rect class="dr-sq__now" x="248" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--no" data-claim="10"><rect class="dr-sq__box" x="277.5" y="254.5" width="24" height="24"/><path class="dr-sq__x" d="M282.5 259.5L296.5 273.5M296.5 259.5L282.5 273.5"/><rect class="dr-sq__now" x="277" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--no" data-claim="11"><rect class="dr-sq__box" x="314.5" y="254.5" width="24" height="24"/><path class="dr-sq__x" d="M319.5 259.5L333.5 273.5M333.5 259.5L319.5 273.5"/><rect class="dr-sq__now" x="314" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="12"><rect class="dr-sq__box" x="343.5" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="343" y="254" width="25" height="25"/><rect class="dr-sq__now" x="343" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--no" data-claim="13"><rect class="dr-sq__box" x="372.5" y="254.5" width="24" height="24"/><path class="dr-sq__x" d="M377.5 259.5L391.5 273.5M391.5 259.5L377.5 273.5"/><rect class="dr-sq__now" x="372" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="14"><rect class="dr-sq__box" x="409.5" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="409" y="254" width="25" height="25"/><rect class="dr-sq__now" x="409" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="15"><rect class="dr-sq__box" x="438.5" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="438" y="254" width="25" height="25"/><rect class="dr-sq__now" x="438" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="16"><rect class="dr-sq__box" x="475.5" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="475" y="254" width="25" height="25"/><rect class="dr-sq__now" x="475" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="17"><rect class="dr-sq__box" x="532.7" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="532.2" y="254" width="25" height="25"/><rect class="dr-sq__now" x="532.2" y="282" width="25" height="3"/></g><g class="dr-sq dr-sq--line" data-claim="line"><rect class="dr-sq__box" x="612.3" y="254.5" width="24" height="24"/><rect class="dr-sq__on" x="611.8" y="254" width="25" height="25"/><rect class="dr-sq__now" x="611.8" y="282" width="25" height="3"/></g><text class="dr-seat" x="0" y="298" font-size="13">Sonnet</text><text class="dr-seat" x="95" y="298" font-size="13">Luna</text><text class="dr-seat" x="219" y="298" font-size="13">Sol</text><text class="dr-seat" x="314" y="298" font-size="13">Terra</text><text class="dr-seat" x="409" y="298" font-size="13">Haiku</text><text class="dr-seat" x="475" y="298" font-size="13">Gemini</text><text class="dr-seat" x="532.2" y="298" font-size="13">Opus</text><text class="dr-seat dr-seat--line" x="636.8" y="298" text-anchor="end" font-size="13">The line</text></svg></div><div class="dr__at dr__at--phone"><svg class="dr__svg dr__svg--phone" viewBox="0 0 320 280" role="img" aria-labelledby="dr-phone-title dr-phone-desc" focusable="false"><title id="dr-phone-title">The round week by week, its average line, and the marks the models made</title><desc id="dr-phone-desc">One band a week, from the week’s lowest price to its highest, a line through each week’s last price, and the average line. Under them a row of squares, one a claim, grouped by the seat that made it, and one square for the line. The table below holds every claim.</desc><path class="dr-grid" d="M30 158H316"/><path class="dr-grid" d="M30 108H316"/><path class="dr-grid" d="M30 58H316"/><path class="dr-grid" d="M30 8H316"/><path class="dr-grid dr-grid--tick" d="M60.6 158V163"/><path class="dr-grid dr-grid--tick" d="M98.4 158V163"/><path class="dr-grid dr-grid--tick" d="M137.9 158V163"/><path class="dr-grid dr-grid--tick" d="M175.7 158V163"/><path class="dr-grid dr-grid--tick" d="M213.5 158V163"/><path class="dr-grid dr-grid--tick" d="M253 158V163"/><path class="dr-grid dr-grid--tick" d="M289 158V163"/><rect class="dr-week" x="30" y="43.9" width="3.7" height="18.2"/><rect class="dr-week" x="35.2" y="35.5" width="7.5" height="25.3"/><rect class="dr-week" x="44.2" y="27.4" width="7.5" height="30.1"/><rect class="dr-week" x="53.2" y="57.1" width="5.7" height="23"/><rect class="dr-week" x="60.4" y="58.6" width="7.5" height="21.5"/><rect class="dr-week" x="69.4" y="70.5" width="7.5" height="15.9"/><rect class="dr-week" x="78.4" y="86.4" width="5.7" height="22.1"/><rect class="dr-week" x="85.6" y="107.1" width="7.5" height="25.1"/><rect class="dr-week" x="94.6" y="128.3" width="5.7" height="5.3"/><rect class="dr-week" x="101.8" y="121.6" width="7.5" height="12.4"/><rect class="dr-week" x="110.8" y="99.4" width="7.5" height="27.5"/><rect class="dr-week" x="119.8" y="75.3" width="7.5" height="24.1"/><rect class="dr-week" x="128.8" y="78.7" width="7.5" height="27.1"/><rect class="dr-week" x="137.8" y="92.6" width="7.5" height="23.4"/><rect class="dr-week" x="146.8" y="95.6" width="7.5" height="13"/><rect class="dr-week" x="155.8" y="83.6" width="7.5" height="14.4"/><rect class="dr-week" x="164.8" y="90" width="7.5" height="9.4"/><rect class="dr-week" x="173.8" y="76.3" width="7.5" height="20.3"/><rect class="dr-week" x="182.7" y="49.1" width="5.7" height="27.2"/><rect class="dr-week" x="189.9" y="40.5" width="7.5" height="14.4"/><rect class="dr-week" x="198.9" y="54.4" width="7.5" height="40.5"/><rect class="dr-week" x="207.9" y="58.6" width="7.5" height="36.3"/><rect class="dr-week" x="216.9" y="61.2" width="7.5" height="9.3"/><rect class="dr-week" x="225.9" y="37.5" width="7.5" height="33.1"/><rect class="dr-week" x="234.9" y="33" width="7.5" height="15.2"/><rect class="dr-week" x="243.9" y="33.7" width="7.5" height="15.9"/><rect class="dr-week" x="252.9" y="39.1" width="7.5" height="39.6"/><rect class="dr-week" x="261.9" y="72.1" width="7.5" height="11.9"/><rect class="dr-week" x="270.9" y="78.1" width="7.5" height="12.9"/><rect class="dr-week" x="279.9" y="89" width="5.7" height="15.4"/><rect class="dr-week" x="287.1" y="89.5" width="7.5" height="11.6"/><rect class="dr-week" x="296.1" y="95.1" width="7.5" height="15.4"/><rect class="dr-week" x="305.1" y="98.8" width="7.5" height="14.8"/><rect class="dr-week" x="314.1" y="91.4" width="1.9" height="7.4"/><path class="dr-under" data-claim="line" d="M271 82.9L278.2 89L285.4 99.4L294.4 95.1L303.4 110.5L312.4 98.8L316 91.4L316 78L312.4 77.9L303.4 78.3L294.4 79.4L285.4 80.7L278.2 81.6Z"/><rect class="dr-days" data-claim="1" x="140" y="8" width="96.5" height="150"/><rect class="dr-days" data-claim="2" x="44.7" y="8" width="58.8" height="150"/><rect class="dr-days" data-claim="3" x="233.6" y="8" width="74.9" height="150"/><rect class="dr-days" data-claim="4" x="35.7" y="8" width="21" height="150"/><rect class="dr-days" data-claim="5" x="91.5" y="8" width="21" height="150"/><rect class="dr-days" data-claim="6" x="224.6" y="8" width="21" height="150"/><rect class="dr-days" data-claim="7" x="296.5" y="8" width="21" height="150"/><rect class="dr-days" data-claim="8" x="190.4" y="8" width="44.4" height="150"/><rect class="dr-days" data-claim="9" x="138.2" y="8" width="8.4" height="150"/><rect class="dr-days" data-claim="10" x="199.4" y="8" width="31.8" height="150"/><rect class="dr-days" data-claim="11" x="167" y="8" width="21" height="150"/><rect class="dr-days" data-claim="12" x="251.5" y="8" width="21" height="150"/><rect class="dr-days" data-claim="13" x="283.9" y="8" width="21" height="150"/><rect class="dr-days" data-claim="14" x="91.5" y="8" width="21" height="150"/><rect class="dr-days" data-claim="14" x="131" y="8" width="21" height="150"/><rect class="dr-days" data-claim="15" x="131" y="8" width="21" height="150"/><rect class="dr-days" data-claim="15" x="195.8" y="8" width="21" height="150"/><rect class="dr-days" data-claim="16" x="274.9" y="8" width="28.2" height="150"/><rect class="dr-days" data-claim="17" x="138.2" y="8" width="4.8" height="150"/><path class="dr-close" d="M30 61.1L33.6 60.8L42.6 35.5L51.6 57.1L58.8 80.1L67.8 72.2L76.8 86.4L84 107.1L93 132.2L100.2 133.7L109.1 126.9L118.1 99.4L127.1 78.7L136.1 92.6L145.1 108.6L154.1 98L163.1 90L172.1 96.6L181.1 76.3L188.3 54.8L197.3 54.4L206.3 94.9L215.3 63.3L224.3 61.2L233.3 37.5L242.3 33.7L251.2 39.1L260.2 72.1L269.2 78.1L278.2 89L285.4 99.4L294.4 95.1L303.4 110.5L312.4 98.8L316 91.4"/><path class="dr-line" data-claim="line" d="M30 132.4L33.6 131.6L42.6 129.2L51.6 127L58.8 125.6L67.8 123.6L76.8 121.8L84 121L93 120.4L100.2 120L109.1 119.5L118.1 118.5L127.1 116.9L136.1 115.5L145.1 114.3L154.1 112.8L163.1 111.2L172.1 109.7L181.1 107.8L188.3 105.8L197.3 103L206.3 100.9L215.3 98.4L224.3 95.8L233.3 93.2L242.3 90.1L251.2 87.2L260.2 85L269.2 83.2L278.2 81.6L285.4 80.7L294.4 79.4L303.4 78.3L312.4 77.9L316 78"/><text class="dr-tick fact" data-fact="dr.tick.60" x="23" y="162.9" text-anchor="end" font-size="14">60</text><text class="dr-tick fact" data-fact="dr.tick.80" x="23" y="112.9" text-anchor="end" font-size="14">80</text><text class="dr-tick fact" data-fact="dr.tick.100" x="23" y="62.9" text-anchor="end" font-size="14">100</text><text class="dr-tick fact" data-fact="dr.tick.120" x="23" y="12.9" text-anchor="end" font-size="14">120</text><text class="dr-tick" x="63.6" y="178" font-size="14">Jun</text><text class="dr-tick" x="101.4" y="178" font-size="14">Jul</text><text class="dr-tick" x="140.9" y="178" font-size="14">Aug</text><text class="dr-tick" x="178.7" y="178" font-size="14">Sep</text><text class="dr-tick" x="216.5" y="178" font-size="14">Oct</text><text class="dr-tick" x="256" y="178" font-size="14">Nov</text><text class="dr-tick" x="292" y="178" font-size="14">Dec</text><text class="dr-label dr-label--line" x="33" y="152.4" font-size="14"><tspan class="fact" data-fact="desk.rule.line_days">200</tspan>-day line</text><g class="dr-mark dr-mark--ok" data-claim="1"><path class="dr-m" d="M141.5 116L235.1 33"/><rect class="dr-m dr-m--dot" x="138.5" y="113" width="6" height="6"/><rect class="dr-m dr-m--dot" x="232.1" y="30" width="6" height="6"/></g><g class="dr-mark dr-mark--ok" data-claim="2"><path class="dr-m" d="M46.2 27.8L101.9 134"/><rect class="dr-m dr-m--dot" x="43.2" y="24.8" width="6" height="6"/><rect class="dr-m dr-m--dot" x="98.9" y="131" width="6" height="6"/></g><g class="dr-mark dr-mark--ok" data-claim="3"><path class="dr-m" d="M235.1 33L307 113.7"/><rect class="dr-m dr-m--dot" x="232.1" y="30" width="6" height="6"/><rect class="dr-m dr-m--dot" x="304" y="110.7" width="6" height="6"/></g><g class="dr-mark dr-mark--ok" data-claim="4"><path class="dr-m" d="M42.2 22.4L50.2 22.4"/><path class="dr-m" d="M46.2 22.4L46.2 27.4"/></g><g class="dr-mark dr-mark--ok" data-claim="5"><path class="dr-m" d="M97.9 139L105.9 139"/><path class="dr-m" d="M101.9 139L101.9 134"/></g><g class="dr-mark dr-mark--ok" data-claim="6"><path class="dr-m" d="M231.1 28L239.1 28"/><path class="dr-m" d="M235.1 28L235.1 33"/></g><g class="dr-mark dr-mark--ok" data-claim="7"><path class="dr-m" d="M303 118.7L311 118.7"/><path class="dr-m" d="M307 118.7L307 113.7"/></g><g class="dr-mark dr-mark--no" data-claim="8"><path class="dr-m" d="M191.9 40.5L233.3 40.5"/><path class="dr-m" d="M191.9 40.5L191.9 44.5"/><path class="dr-m" d="M233.3 40.5L233.3 44.5"/><path class="dr-m dr-m--strike" d="M205.6 47.5L219.6 33.5"/></g><g class="dr-mark dr-mark--no" data-claim="9"><path class="dr-m" d="M139.7 114.7L145.1 114.7"/><path class="dr-m" d="M139.7 114.7L139.7 110.7"/><path class="dr-m" d="M145.1 114.7L145.1 110.7"/><path class="dr-m dr-m--strike" d="M135.4 121.7L149.4 107.7"/></g><g class="dr-mark dr-mark--no" data-claim="10"><path class="dr-m" d="M200.9 70.5L229.7 70.5"/><path class="dr-m" d="M200.9 70.5L200.9 66.5"/><path class="dr-m" d="M229.7 70.5L229.7 66.5"/><path class="dr-m dr-m--strike" d="M208.3 77.5L222.3 63.5"/></g><g class="dr-mark dr-mark--no" data-claim="11"><path class="dr-m" d="M168.5 64.8L186.5 64.8"/><rect class="dr-m dr-m--dot" x="183.5" y="46.1" width="6" height="6"/><path class="dr-m dr-m--strike" d="M170.5 71.8L184.5 57.8"/></g><g class="dr-mark dr-mark--ok" data-claim="12"><path class="dr-m" d="M253 83.9L271 83.9"/><rect class="dr-m dr-m--dot" x="268" y="81.9" width="6" height="6"/></g><g class="dr-mark dr-mark--no" data-claim="13"><path class="dr-m" d="M285.4 104.4L303.4 104.4"/><rect class="dr-m dr-m--dot" x="300.4" y="107.5" width="6" height="6"/><path class="dr-m dr-m--strike" d="M287.4 111.4L301.4 97.4"/></g><g class="dr-mark dr-mark--ok" data-claim="14"><path class="dr-m" d="M97.9 139L105.9 139"/><path class="dr-m" d="M101.9 139L101.9 134"/><path class="dr-m" d="M137.5 121L145.5 121"/><path class="dr-m" d="M141.5 121L141.5 116"/><path class="dr-m" d="M101.9 139L141.5 121"/></g><g class="dr-mark dr-mark--ok" data-claim="15"><path class="dr-m" d="M137.5 121L145.5 121"/><path class="dr-m" d="M141.5 121L141.5 116"/><path class="dr-m" d="M202.3 99.9L210.3 99.9"/><path class="dr-m" d="M206.3 99.9L206.3 94.9"/><path class="dr-m" d="M141.5 121L206.3 99.9"/></g><g class="dr-mark dr-mark--ok" data-claim="16"><rect class="dr-m" x="276.4" y="89" width="25.2" height="15.4"/></g><g class="dr-mark dr-mark--ok" data-claim="17"><rect class="dr-m" x="137.5" y="110.8" width="8" height="8"/></g><g class="dr-sq dr-sq--ok" data-claim="1"><rect class="dr-sq__box" x="0.5" y="192.5" width="21" height="21"/><rect class="dr-sq__on" x="0" y="192" width="22" height="22"/><rect class="dr-sq__now" x="0" y="217" width="22" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="2"><rect class="dr-sq__box" x="25.5" y="192.5" width="21" height="21"/><rect class="dr-sq__on" x="25" y="192" width="22" height="22"/><rect class="dr-sq__now" x="25" y="217" width="22" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="3"><rect class="dr-sq__box" x="50.5" y="192.5" width="21" height="21"/><rect class="dr-sq__on" x="50" y="192" width="22" height="22"/><rect class="dr-sq__now" x="50" y="217" width="22" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="4"><rect class="dr-sq__box" x="82.5" y="192.5" width="21" height="21"/><rect class="dr-sq__on" x="82" y="192" width="22" height="22"/><rect class="dr-sq__now" x="82" y="217" width="22" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="5"><rect class="dr-sq__box" x="107.5" y="192.5" width="21" height="21"/><rect class="dr-sq__on" x="107" y="192" width="22" height="22"/><rect class="dr-sq__now" x="107" y="217" width="22" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="6"><rect class="dr-sq__box" x="132.5" y="192.5" width="21" height="21"/><rect class="dr-sq__on" x="132" y="192" width="22" height="22"/><rect class="dr-sq__now" x="132" y="217" width="22" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="7"><rect class="dr-sq__box" x="157.5" y="192.5" width="21" height="21"/><rect class="dr-sq__on" x="157" y="192" width="22" height="22"/><rect class="dr-sq__now" x="157" y="217" width="22" height="3"/></g><g class="dr-sq dr-sq--no" data-claim="8"><rect class="dr-sq__box" x="189.5" y="192.5" width="21" height="21"/><path class="dr-sq__x" d="M193.8 196.8L206.2 209.2M206.2 196.8L193.8 209.2"/><rect class="dr-sq__now" x="189" y="217" width="22" height="3"/></g><g class="dr-sq dr-sq--no" data-claim="9"><rect class="dr-sq__box" x="214.5" y="192.5" width="21" height="21"/><path class="dr-sq__x" d="M218.8 196.8L231.2 209.2M231.2 196.8L218.8 209.2"/><rect class="dr-sq__now" x="214" y="217" width="22" height="3"/></g><g class="dr-sq dr-sq--no" data-claim="10"><rect class="dr-sq__box" x="239.5" y="192.5" width="21" height="21"/><path class="dr-sq__x" d="M243.8 196.8L256.2 209.2M256.2 196.8L243.8 209.2"/><rect class="dr-sq__now" x="239" y="217" width="22" height="3"/></g><g class="dr-sq dr-sq--no" data-claim="11"><rect class="dr-sq__box" x="0.5" y="238.5" width="21" height="21"/><path class="dr-sq__x" d="M4.8 242.8L17.2 255.2M17.2 242.8L4.8 255.2"/><rect class="dr-sq__now" x="0" y="263" width="22" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="12"><rect class="dr-sq__box" x="25.5" y="238.5" width="21" height="21"/><rect class="dr-sq__on" x="25" y="238" width="22" height="22"/><rect class="dr-sq__now" x="25" y="263" width="22" height="3"/></g><g class="dr-sq dr-sq--no" data-claim="13"><rect class="dr-sq__box" x="50.5" y="238.5" width="21" height="21"/><path class="dr-sq__x" d="M54.8 242.8L67.2 255.2M67.2 242.8L54.8 255.2"/><rect class="dr-sq__now" x="50" y="263" width="22" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="14"><rect class="dr-sq__box" x="82.5" y="238.5" width="21" height="21"/><rect class="dr-sq__on" x="82" y="238" width="22" height="22"/><rect class="dr-sq__now" x="82" y="263" width="22" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="15"><rect class="dr-sq__box" x="107.5" y="238.5" width="21" height="21"/><rect class="dr-sq__on" x="107" y="238" width="22" height="22"/><rect class="dr-sq__now" x="107" y="263" width="22" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="16"><rect class="dr-sq__box" x="139.5" y="238.5" width="21" height="21"/><rect class="dr-sq__on" x="139" y="238" width="22" height="22"/><rect class="dr-sq__now" x="139" y="263" width="22" height="3"/></g><g class="dr-sq dr-sq--ok" data-claim="17"><rect class="dr-sq__box" x="198.2" y="238.5" width="21" height="21"/><rect class="dr-sq__on" x="197.7" y="238" width="22" height="22"/><rect class="dr-sq__now" x="197.7" y="263" width="22" height="3"/></g><g class="dr-sq dr-sq--line" data-claim="line"><rect class="dr-sq__box" x="246.7" y="238.5" width="21" height="21"/><rect class="dr-sq__on" x="246.2" y="238" width="22" height="22"/><rect class="dr-sq__now" x="246.2" y="263" width="22" height="3"/></g><text class="dr-seat" x="0" y="234" font-size="14">Sonnet</text><text class="dr-seat" x="82" y="234" font-size="14">Luna</text><text class="dr-seat" x="189" y="234" font-size="14">Sol</text><text class="dr-seat" x="0" y="280" font-size="14">Terra</text><text class="dr-seat" x="82" y="280" font-size="14">Haiku</text><text class="dr-seat" x="139" y="280" font-size="14">Gemini</text><text class="dr-seat" x="197.7" y="280" font-size="14">Opus</text><text class="dr-seat dr-seat--line" x="246.2" y="280" font-size="14">The line</text></svg></div></div><div class="dr__foot"><div class="dr__controls"></div><p class="dr__key note"><span class="dr__key-item"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg>Stood</span><span class="dr__key-item"><svg class="dr-res dr-res--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="dr-sq__x" d="M3 3L9 9M9 3L3 9"/></svg>Struck</span><span class="dr__key-item"><svg class="dr-res dr-res--line" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg>The line</span></p></div><p class="dr__credit note">Prices: <span class="fact" data-fact="open.credit">U.S. Energy Information Administration (Dec 2026)</span>. <a class="dr__link" href="https://www.eia.gov/dnav/pet/hist/RWTCD.htm" rel="external noopener">The agency’s page</a>. The agency has nothing to do with this site. Check it yourself: <a class="dr__link" href="data/desk-replay.csv" download>the <span class="fact" data-fact="desk.rule.days">160</span> rows the models read, as a table file</a> (day, price, average of the last <span class="fact" data-fact="desk.rule.line_days">200</span> prices).</p></div>
+<div class="dr__pane"><p class="dr__status visually-hidden" role="status"></p><div class="dr__readout"><p class="dr__n">After the last claim</p><p class="dr__lead"><span class="dr__v"><svg class="dr-res dr-res--line" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>The line decides.</strong></span></p><p class="dr__say"><span class="fact" data-fact="desk.round.stood">12</span> of the <span class="fact" data-fact="desk.round.claims">17</span> claims stood and <span class="fact" data-fact="desk.round.struck">5</span> were struck.</p><p class="dr__say">Since <span class="fact" data-fact="desk.round.since_short">16 Nov</span> the price has stood under the <span class="nobr"><span class="fact" data-fact="desk.rule.line_days">200</span>-day line</span>; on <span class="fact" data-fact="desk.round.last_short">22 Dec</span> it stood at <span class="fact" data-fact="desk.round.close">86.64</span> dollars, the line at <span class="fact" data-fact="desk.round.line">91.98</span>: <span class="fact" data-fact="desk.round.off">5.8%</span> under it.</p><p class="dr__say">Under the line, the rule’s answer is out. No mark changes that.</p></div></div>
+</div>
+<details class="dr__more plate__table"><summary class="plate__summary">Every claim, as a table</summary><div class="table-wrap dr__table-wrap" tabindex="0" role="region" aria-label="Every claim, as a table"><table class="dr__table"><caption class="visually-hidden">Every claim of the round: who made it, what was claimed, what the code looked at, and whether it stood.</caption><thead><tr><th scope="col">Claim</th><th scope="col">Claimed</th><th scope="col">Checked, in the judge’s order</th><th scope="col">Verdict</th></tr></thead><tbody><tr data-claim="1" data-ok="1"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c1.n">1</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Sonnet</span>, big moves</span></th><td class="dr__claimed">A rise of <span class="fact" data-fact="dr.c1.x">43%</span> from the close of <span class="fact" data-fact="dr.c1.d">5 Aug</span> to the close of <span class="fact" data-fact="dr.c1.e">19 Oct</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The closes give a change of <span class="fact" data-fact="dr.c1.c">+43%</span>: within <span class="fact" data-fact="desk.rule.move_points">0.6</span> percentage points of the claim.</span></li></ul></td><td class="dr__verdict dr__verdict--ok"><span class="dr__v"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>Stood.</strong></span></td></tr><tr data-claim="2" data-ok="1"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c2.n">2</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Sonnet</span>, big moves</span></th><td class="dr__claimed">A fall of <span class="fact" data-fact="dr.c2.x">38%</span> from the close of <span class="fact" data-fact="dr.c2.d">19 May</span> to the close of <span class="fact" data-fact="dr.c2.e">6 Jul</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The closes give a change of <span class="fact" data-fact="dr.c2.c">−38%</span>: within <span class="fact" data-fact="desk.rule.move_points">0.6</span> percentage points of the claim.</span></li></ul></td><td class="dr__verdict dr__verdict--ok"><span class="dr__v"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>Stood.</strong></span></td></tr><tr data-claim="3" data-ok="1"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c3.n">3</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Sonnet</span>, big moves</span></th><td class="dr__claimed">A fall of <span class="fact" data-fact="dr.c3.x">29%</span> from the close of <span class="fact" data-fact="dr.c3.d">19 Oct</span> to the close of <span class="fact" data-fact="dr.c3.e">15 Dec</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The closes give a change of <span class="fact" data-fact="dr.c3.c">−29%</span>: within <span class="fact" data-fact="desk.rule.move_points">0.6</span> percentage points of the claim.</span></li></ul></td><td class="dr__verdict dr__verdict--ok"><span class="dr__v"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>Stood.</strong></span></td></tr><tr data-claim="4" data-ok="1"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c4.n">4</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Luna</span>, turning points</span></th><td class="dr__claimed">A high on <span class="fact" data-fact="dr.c4.d">19 May</span>, at <span class="fact" data-fact="dr.c4.p">112.25</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The high of <span class="fact" data-fact="dr.c4.d">19 May</span> is <span class="fact" data-fact="dr.c4.r">112.25</span>: the level named, within <span class="fact" data-fact="desk.rule.same">0.2%</span>.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> <span class="fact" data-fact="desk.rule.near">5</span> full days stand on each side.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> No high from <span class="fact" data-fact="dr.c4.w0">12 May</span> to <span class="fact" data-fact="dr.c4.w1">27 May</span> is higher.</span></li></ul></td><td class="dr__verdict dr__verdict--ok"><span class="dr__v"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>Stood.</strong></span></td></tr><tr data-claim="5" data-ok="1"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c5.n">5</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Luna</span>, turning points</span></th><td class="dr__claimed">A low on <span class="fact" data-fact="dr.c5.d">6 Jul</span>, at <span class="fact" data-fact="dr.c5.p">69.60</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The low of <span class="fact" data-fact="dr.c5.d">6 Jul</span> is <span class="fact" data-fact="dr.c5.r">69.60</span>: the level named, within <span class="fact" data-fact="desk.rule.same">0.2%</span>.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> <span class="fact" data-fact="desk.rule.near">5</span> full days stand on each side.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> No low from <span class="fact" data-fact="dr.c5.w0">26 Jun</span> to <span class="fact" data-fact="dr.c5.w1">13 Jul</span> is lower.</span></li></ul></td><td class="dr__verdict dr__verdict--ok"><span class="dr__v"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>Stood.</strong></span></td></tr><tr data-claim="6" data-ok="1"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c6.n">6</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Luna</span>, turning points</span></th><td class="dr__claimed">A high on <span class="fact" data-fact="dr.c6.d">19 Oct</span>, at <span class="fact" data-fact="dr.c6.p">110.01</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The high of <span class="fact" data-fact="dr.c6.d">19 Oct</span> is <span class="fact" data-fact="dr.c6.r">110.01</span>: the level named, within <span class="fact" data-fact="desk.rule.same">0.2%</span>.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> <span class="fact" data-fact="desk.rule.near">5</span> full days stand on each side.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> No high from <span class="fact" data-fact="dr.c6.w0">12 Oct</span> to <span class="fact" data-fact="dr.c6.w1">26 Oct</span> is higher.</span></li></ul></td><td class="dr__verdict dr__verdict--ok"><span class="dr__v"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>Stood.</strong></span></td></tr><tr data-claim="7" data-ok="1"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c7.n">7</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Luna</span>, turning points</span></th><td class="dr__claimed">A low on <span class="fact" data-fact="dr.c7.d">15 Dec</span>, at <span class="fact" data-fact="dr.c7.p">77.73</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The low of <span class="fact" data-fact="dr.c7.d">15 Dec</span> is <span class="fact" data-fact="dr.c7.r">77.73</span>: the level named, within <span class="fact" data-fact="desk.rule.same">0.2%</span>.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> <span class="fact" data-fact="desk.rule.near">5</span> full days stand on each side.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> No low from <span class="fact" data-fact="dr.c7.w0">8 Dec</span> to <span class="fact" data-fact="dr.c7.w1">22 Dec</span> is lower.</span></li></ul></td><td class="dr__verdict dr__verdict--ok"><span class="dr__v"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>Stood.</strong></span></td></tr><tr data-claim="8" data-ok="0"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c8.n">8</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Sol</span>, levels</span></th><td class="dr__claimed">A ceiling at <span class="fact" data-fact="dr.c8.p">107.02</span>, from <span class="fact" data-fact="dr.c8.d">15 Sep</span> to <span class="fact" data-fact="dr.c8.e">16 Oct</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--no"><svg class="dr-res dr-res--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="dr-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><span class="dr__words"><span class="dr__res">Failed.</span> The highs within <span class="fact" data-fact="desk.round.tol">1.0%</span> of it lie <span class="fact" data-fact="dr.c8.apart">1</span> day apart; <span class="fact" data-fact="desk.rule.touch_apart">5</span> are needed.</span></li><li class="dr__check dr__check--skip"><svg class="dr-res dr-res--skip" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/></svg><span class="dr__words"><span class="dr__res">Not reached.</span> Whether a close of that stretch went more than <span class="fact" data-fact="desk.round.tol">1.0%</span> over it.</span></li></ul></td><td class="dr__verdict dr__verdict--no"><span class="dr__v"><svg class="dr-res dr-res--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="dr-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><strong>Struck.</strong></span></td></tr><tr data-claim="9" data-ok="0"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c9.n">9</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Sol</span>, levels</span></th><td class="dr__claimed">A floor at <span class="fact" data-fact="dr.c9.p">77.33</span>, from <span class="fact" data-fact="dr.c9.d">4 Aug</span> to <span class="fact" data-fact="dr.c9.e">7 Aug</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--no"><svg class="dr-res dr-res--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="dr-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><span class="dr__words"><span class="dr__res">Failed.</span> The lows within <span class="fact" data-fact="desk.round.tol">1.0%</span> of it lie <span class="fact" data-fact="dr.c9.apart">2</span> days apart; <span class="fact" data-fact="desk.rule.touch_apart">5</span> are needed.</span></li><li class="dr__check dr__check--skip"><svg class="dr-res dr-res--skip" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/></svg><span class="dr__words"><span class="dr__res">Not reached.</span> Whether a close of that stretch went more than <span class="fact" data-fact="desk.round.tol">1.0%</span> under it.</span></li></ul></td><td class="dr__verdict dr__verdict--no"><span class="dr__v"><svg class="dr-res dr-res--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="dr-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><strong>Struck.</strong></span></td></tr><tr data-claim="10" data-ok="0"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c10.n">10</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Sol</span>, levels</span></th><td class="dr__claimed">A floor at <span class="fact" data-fact="dr.c10.p">94.99</span>, from <span class="fact" data-fact="dr.c10.d">22 Sep</span> to <span class="fact" data-fact="dr.c10.e">14 Oct</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> <span class="fact" data-fact="dr.c10.k">5</span> lows come within <span class="fact" data-fact="desk.round.tol">1.0%</span> of it, the first and the last <span class="fact" data-fact="dr.c10.apart">5</span> days apart.</span></li><li class="dr__check dr__check--no"><svg class="dr-res dr-res--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="dr-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><span class="dr__words"><span class="dr__res">Failed.</span> A close between <span class="fact" data-fact="dr.c10.d">22 Sep</span> and <span class="fact" data-fact="dr.c10.e">14 Oct</span> went more than <span class="fact" data-fact="desk.round.tol">1.0%</span> under it.</span></li></ul></td><td class="dr__verdict dr__verdict--no"><span class="dr__v"><svg class="dr-res dr-res--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="dr-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><strong>Struck.</strong></span></td></tr><tr data-claim="11" data-ok="0"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c11.n">11</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Terra</span>, breaks</span></th><td class="dr__claimed">A break higher on <span class="fact" data-fact="dr.c11.d">10 Sep</span>, over <span class="fact" data-fact="dr.c11.p">97.26</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The close of <span class="fact" data-fact="dr.c11.d">10 Sep</span> is over the highest high of the <span class="fact" data-fact="desk.rule.break_days">10</span> days before.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> That high is <span class="fact" data-fact="dr.c11.r">97.26</span>: the level named, within <span class="fact" data-fact="desk.rule.same">0.2%</span>.</span></li><li class="dr__check dr__check--no"><svg class="dr-res dr-res--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="dr-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><span class="dr__words"><span class="dr__res">Failed.</span> It is not the first: the close of the day before had already gone over.</span></li></ul></td><td class="dr__verdict dr__verdict--no"><span class="dr__v"><svg class="dr-res dr-res--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="dr-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><strong>Struck.</strong></span></td></tr><tr data-claim="12" data-ok="1"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c12.n">12</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Terra</span>, breaks</span></th><td class="dr__claimed">A break lower on <span class="fact" data-fact="dr.c12.d">16 Nov</span>, under <span class="fact" data-fact="dr.c12.p">89.62</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The close of <span class="fact" data-fact="dr.c12.d">16 Nov</span> is under the lowest low of the <span class="fact" data-fact="desk.rule.break_days">10</span> days before.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> That low is <span class="fact" data-fact="dr.c12.r">89.62</span>: the level named, within <span class="fact" data-fact="desk.rule.same">0.2%</span>.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> It is the first such close: the day before had not gone under.</span></li></ul></td><td class="dr__verdict dr__verdict--ok"><span class="dr__v"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>Stood.</strong></span></td></tr><tr data-claim="13" data-ok="0"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c13.n">13</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Terra</span>, breaks</span></th><td class="dr__claimed">A break lower on <span class="fact" data-fact="dr.c13.d">11 Dec</span>, under <span class="fact" data-fact="dr.c13.p">81.42</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The close of <span class="fact" data-fact="dr.c13.d">11 Dec</span> is under the lowest low of the <span class="fact" data-fact="desk.rule.break_days">10</span> days before.</span></li><li class="dr__check dr__check--no"><svg class="dr-res dr-res--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="dr-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><span class="dr__words"><span class="dr__res">Failed.</span> That low is <span class="fact" data-fact="dr.c13.r">82.77</span>, not the level named.</span></li><li class="dr__check dr__check--skip"><svg class="dr-res dr-res--skip" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/></svg><span class="dr__words"><span class="dr__res">Not reached.</span> Whether the close of the day before had already gone under.</span></li></ul></td><td class="dr__verdict dr__verdict--no"><span class="dr__v"><svg class="dr-res dr-res--no" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__box" x="0.5" y="0.5" width="11" height="11"/><path class="dr-sq__x" d="M3 3L9 9M9 3L3 9"/></svg><strong>Struck.</strong></span></td></tr><tr data-claim="14" data-ok="1"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c14.n">14</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Haiku</span>, steps</span></th><td class="dr__claimed">A higher low: <span class="fact" data-fact="dr.c14.p">69.60</span> on <span class="fact" data-fact="dr.c14.d">6 Jul</span>, then <span class="fact" data-fact="dr.c14.q">76.78</span> on <span class="fact" data-fact="dr.c14.e">5 Aug</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The two lows are <span class="fact" data-fact="dr.c14.r">69.60</span> and <span class="fact" data-fact="dr.c14.r2">76.78</span>: the levels named, within <span class="fact" data-fact="desk.rule.same">0.2%</span>.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> <span class="fact" data-fact="desk.rule.near">5</span> full days stand on each side.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> Each is the lowest of the <span class="fact" data-fact="desk.rule.near">5</span> days before and after it.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The second is <span class="fact" data-fact="dr.c14.s">10.3%</span> higher: more than the round’s <span class="fact" data-fact="desk.round.tol">1.0%</span>.</span></li></ul></td><td class="dr__verdict dr__verdict--ok"><span class="dr__v"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>Stood.</strong></span></td></tr><tr data-claim="15" data-ok="1"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c15.n">15</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Haiku</span>, steps</span></th><td class="dr__claimed">A higher low: <span class="fact" data-fact="dr.c15.p">76.78</span> on <span class="fact" data-fact="dr.c15.d">5 Aug</span>, then <span class="fact" data-fact="dr.c15.q">85.23</span> on <span class="fact" data-fact="dr.c15.e">25 Sep</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The two lows are <span class="fact" data-fact="dr.c15.r">76.78</span> and <span class="fact" data-fact="dr.c15.r2">85.23</span>: the levels named, within <span class="fact" data-fact="desk.rule.same">0.2%</span>.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> <span class="fact" data-fact="desk.rule.near">5</span> full days stand on each side.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> Each is the lowest of the <span class="fact" data-fact="desk.rule.near">5</span> days before and after it.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The second is <span class="fact" data-fact="dr.c15.s">11.0%</span> higher: more than the round’s <span class="fact" data-fact="desk.round.tol">1.0%</span>.</span></li></ul></td><td class="dr__verdict dr__verdict--ok"><span class="dr__v"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>Stood.</strong></span></td></tr><tr data-claim="16" data-ok="1"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c16.n">16</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Gemini</span>, calm stretches</span></th><td class="dr__claimed">A calm stretch from <span class="fact" data-fact="dr.c16.d">19 Nov</span> to <span class="fact" data-fact="dr.c16.e">10 Dec</span>, between <span class="fact" data-fact="dr.c16.q">81.42</span> and <span class="fact" data-fact="dr.c16.p">87.59</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> It lasts <span class="fact" data-fact="dr.c16.days">15</span> days; <span class="fact" data-fact="desk.rule.calm_days">15</span> are needed.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> Its highest high is <span class="fact" data-fact="dr.c16.r">87.59</span> and its lowest low <span class="fact" data-fact="dr.c16.r2">81.42</span>: the levels named, within <span class="fact" data-fact="desk.rule.same">0.2%</span>.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> It is <span class="fact" data-fact="dr.c16.h">7.6%</span> high; up to <span class="fact" data-fact="dr.c16.al">7.7%</span>, <span class="fact" data-fact="desk.rule.calm_height">4</span> normal days’ ranges, counts as calm.</span></li><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> From its first close to its last the price moved by <span class="fact" data-fact="dr.c16.w">3%</span>: within <span class="fact" data-fact="desk.rule.drift">two thirds</span> of its height.</span></li></ul></td><td class="dr__verdict dr__verdict--ok"><span class="dr__v"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>Stood.</strong></span></td></tr><tr data-claim="17" data-ok="1"><th scope="row"><span class="dr__n">Claim <span class="fact" data-fact="dr.c17.n">17</span> of <span class="fact" data-fact="desk.round.claims">17</span></span> <span class="dr__who"><span class="dr__seat">Opus</span>, the attack</span></th><td class="dr__claimed">A close through the line on <span class="fact" data-fact="dr.c17.d">5 Aug</span>.</td><td class="dr__checked"><ul class="dr__checks"><li class="dr__check dr__check--ok"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><span class="dr__words"><span class="dr__res">Held.</span> The close of <span class="fact" data-fact="dr.c17.d">5 Aug</span> is under the line; the close of the day before was over it.</span></li></ul></td><td class="dr__verdict dr__verdict--ok"><span class="dr__v"><svg class="dr-res dr-res--ok" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="dr-sq__on" x="0" y="0" width="12" height="12"/></svg><strong>Stood.</strong></span></td></tr></tbody></table></div></details>
+<figcaption class="dr__caption note">Crude oil is West Texas Intermediate at Cushing, Oklahoma: the spot price in dollars a barrel, over <span class="fact" data-fact="desk.rule.days">160</span> trading days, <span class="fact" data-fact="desk.round.first_long">6 May 2026</span> to <span class="fact" data-fact="desk.round.last_long">22 December 2026</span>. The agency gives one price a day, so a day’s bar runs from the price of the day before to the day’s own price: its close is the day’s price, its high the larger of the two, its low the smaller. The models read one price a day; the chart draws one bar a week, because a week is easier to read. A band is one week, from its lowest price to its highest; the line joins each week’s last price; a mark keeps its own day and its own price. The round was run once, on <span class="fact" data-fact="desk.round.date_long">30 December 2026</span>, and is shown as it came. The site ran every check again when it built this page: each verdict is the recorded one. Astra and Fable read the chart too and make no mark.</figcaption>
+</figure></div>
+<div class="frame__foot col-prose">
+  <div class="frame__controls needs-js"><button type="button" class="control control--pref" data-motion-toggle title="Stops every moving figure on the site" data-name-other="Resume motion" data-hint-other="Lets the figures on the site move again">Pause motion</button></div>
+  <p class="note source-note">Source: <span class="fact fact--prose" data-fact="src.id.desk-round">Recorded round of the desk</span>, file <code><span class="fact" data-fact="src.hash.d7bb9962">d7bb9962</span></code>.</p>
+</div>
+  </div>
+</section><section class="section section--chapter-part" id="checks" aria-labelledby="checks-title" data-certainty="Recorded run">
+  <div class="grid">
+    <div class="col-prose">
+      <h2 class="title" id="checks-title">What the code checks</h2>
+      <p class="lede"><span class="fact" data-fact="desk.kinds">12</span> kinds of mark, each with its own conditions. Across the <span class="fact" data-fact="desk.rounds.n">16</span> recorded rounds the models made <span class="fact" data-fact="desk.rounds.marks">273</span> marks: <span class="fact" data-fact="desk.rounds.stood">218</span> stood and <span class="fact" data-fact="desk.rounds.struck">55</span> were struck.</p>
+      <p class="text section__more">Three settings run through the conditions. Except for a floor or a ceiling, a level a model names must be the real one within <span class="fact" data-fact="desk.rule.same">0.2%</span>. A normal day is the middle day of the round’s table by its range, from low to high; the round’s tolerance is half of that, <span class="fact" data-fact="desk.round.tol">1.0%</span> in the round above. And a table holds <span class="fact" data-fact="desk.rule.days">160</span> trading days, so a day outside it cannot be marked.</p>
+    </div>
+    
+    <figure class="chapter-figure col-full desk-figure" id="desk-kinds" aria-labelledby="desk-kinds-title">
+  <h3 class="frame__title" id="desk-kinds-title">The kinds of mark, and how many of each stood</h3>
+  <p class="note frame__certainty" data-certainty="Recorded run"><strong>Recorded runs, <span class="fact" data-fact="desk.rounds.first_long">29 December 2026</span> to <span class="fact" data-fact="desk.rounds.last_long">30 December 2026</span>.</strong></p>
+  <div class="table-wrap desk-kinds__wrap" tabindex="0" role="region" aria-label="The kinds of mark, and how many of each stood"><table class="table desk-kinds">
+  <caption class="visually-hidden">Each kind of mark, the condition under which the code counts it as true, and how many marks of that kind stood and were struck in all recorded rounds.</caption>
+  <thead><tr><th scope="col">A mark</th><th scope="col">Counts as true when</th><th scope="col" class="num">Stood</th><th scope="col" class="num">Struck</th></tr></thead>
+  <tbody><tr>
+      <th scope="row">A high</th>
+      <td class="desk-kinds__rule">The day’s high is the highest of the <span class="fact" data-fact="desk.rule.near">5</span> days before it and the <span class="fact" data-fact="desk.rule.near">5</span> days after it, so it is never one of the table’s last <span class="fact" data-fact="desk.rule.near">5</span> days.</td>
+      <td class="num"><span class="fact" data-fact="desk.kind.high.stood">20</span></td>
+      <td class="num"><span class="fact" data-fact="desk.kind.high.struck">12</span></td>
+    </tr><tr>
+      <th scope="row">A low</th>
+      <td class="desk-kinds__rule">The day’s low is the lowest of the <span class="fact" data-fact="desk.rule.near">5</span> days before it and the <span class="fact" data-fact="desk.rule.near">5</span> days after it.</td>
+      <td class="num"><span class="fact" data-fact="desk.kind.low.stood">24</span></td>
+      <td class="num"><span class="fact" data-fact="desk.kind.low.struck">9</span></td>
+    </tr><tr>
+      <th scope="row">A floor</th>
+      <td class="desk-kinds__rule">At least two lows, <span class="fact" data-fact="desk.rule.touch_apart">5</span> or more days apart, come within the tolerance of the level, and no close between the first day and the last goes further under it.</td>
+      <td class="num"><span class="fact" data-fact="desk.kind.support.stood">13</span></td>
+      <td class="num"><span class="fact" data-fact="desk.kind.support.struck">10</span></td>
+    </tr><tr>
+      <th scope="row">A ceiling</th>
+      <td class="desk-kinds__rule">At least two highs, <span class="fact" data-fact="desk.rule.touch_apart">5</span> or more days apart, come within the tolerance of the level, and no close between the first day and the last goes further over it.</td>
+      <td class="num"><span class="fact" data-fact="desk.kind.resistance.stood">19</span></td>
+      <td class="num"><span class="fact" data-fact="desk.kind.resistance.struck">6</span></td>
+    </tr><tr>
+      <th scope="row">A break lower</th>
+      <td class="desk-kinds__rule">The day’s close is the first under the lowest low of the <span class="fact" data-fact="desk.rule.break_days">10</span> days before.</td>
+      <td class="num"><span class="fact" data-fact="desk.kind.break_down.stood">18</span></td>
+      <td class="num"><span class="fact" data-fact="desk.kind.break_down.struck">5</span></td>
+    </tr><tr>
+      <th scope="row">A break higher</th>
+      <td class="desk-kinds__rule">The day’s close is the first over the highest high of the <span class="fact" data-fact="desk.rule.break_days">10</span> days before.</td>
+      <td class="num"><span class="fact" data-fact="desk.kind.break_up.stood">7</span></td>
+      <td class="num"><span class="fact" data-fact="desk.kind.break_up.struck">1</span></td>
+    </tr><tr>
+      <th scope="row">A gap</th>
+      <td class="desk-kinds__rule">A hole in the chart: the day’s low is over the high of the day before, or its high is under the low of the day before.</td>
+      <td class="num"><span class="fact" data-fact="desk.kind.gap.stood">18</span></td>
+      <td class="num"><span class="fact" data-fact="desk.kind.gap.struck">2</span></td>
+    </tr><tr>
+      <th scope="row">A lower high</th>
+      <td class="desk-kinds__rule">Two highs, each the highest of the <span class="fact" data-fact="desk.rule.near">5</span> days before and after it, the second lower by more than the tolerance.</td>
+      <td class="num"><span class="fact" data-fact="desk.kind.lower_high.stood">15</span></td>
+      <td class="num"><span class="fact" data-fact="desk.kind.lower_high.struck">5</span></td>
+    </tr><tr>
+      <th scope="row">A higher low</th>
+      <td class="desk-kinds__rule">Two lows, each the lowest of the <span class="fact" data-fact="desk.rule.near">5</span> days before and after it, the second higher by more than the tolerance.</td>
+      <td class="num"><span class="fact" data-fact="desk.kind.higher_low.stood">9</span></td>
+      <td class="num"><span class="fact" data-fact="desk.kind.higher_low.struck">3</span></td>
+    </tr><tr>
+      <th scope="row">A move</th>
+      <td class="desk-kinds__rule">From the close of the first day to the close of the second, the change named is the real one within <span class="fact" data-fact="desk.rule.move_points">0.6</span> percentage points, and in the same direction.</td>
+      <td class="num"><span class="fact" data-fact="desk.kind.move.stood">50</span></td>
+      <td class="num"><span class="fact" data-fact="desk.kind.move.struck">0</span></td>
+    </tr><tr>
+      <th scope="row">A calm stretch</th>
+      <td class="desk-kinds__rule"><span class="fact" data-fact="desk.rule.calm_days">15</span> days or more in which the highest high is at most <span class="fact" data-fact="desk.rule.calm_height">4</span> normal days’ ranges over the lowest low, and from the first close to the last the price goes at most <span class="fact" data-fact="desk.rule.drift">two thirds</span> of that height.</td>
+      <td class="num"><span class="fact" data-fact="desk.kind.box.stood">15</span></td>
+      <td class="num"><span class="fact" data-fact="desk.kind.box.struck">2</span></td>
+    </tr><tr>
+      <th scope="row">A crossing of the line</th>
+      <td class="desk-kinds__rule">The day’s close goes through the <span class="nobr"><span class="fact" data-fact="desk.rule.line_days">200</span>-day line</span>.</td>
+      <td class="num"><span class="fact" data-fact="desk.kind.cross_line.stood">10</span></td>
+      <td class="num"><span class="fact" data-fact="desk.kind.cross_line.struck">0</span></td>
+    </tr></tbody>
+  <tfoot><tr><th scope="row" colspan="2">All kinds</th><td class="num"><span class="fact" data-fact="desk.rounds.stood">218</span></td><td class="num"><span class="fact" data-fact="desk.rounds.struck">55</span></td></tr></tfoot>
+</table></div>
+  <figcaption class="note chapter-figure__caption">A kind belongs to one seat, so no two models make the same kind of mark. The first rounds were recorded before that rule: <span class="fact" data-fact="desk.rounds.other_seat">7</span> of the <span class="fact" data-fact="desk.rounds.marks">273</span> marks came from a seat that does not own their kind today. The round above is checked again at every build of this page. The other rounds were made on markets whose prices belong to data vendors; this site holds none of those prices and counts those rounds as recorded.</figcaption>
+  <p class="note source-note">Source: <span class="fact fact--prose" data-fact="src.id.desk-rounds">Recorded rounds of the desk</span>, file <code><span class="fact" data-fact="src.hash.c8d30745">c8d30745</span></code>.</p>
+</figure>
+  </div>
+</section><section class="section section--band section--chapter-part" id="blind" aria-labelledby="blind-title" data-certainty="Recorded run">
+  <div class="grid">
+    <div class="col-prose">
+      <h2 class="title" id="blind-title">Do they beat simply staying in?</h2>
+      <p class="lede"><span class="fact" data-fact="desk.score.charts">599</span> charts with the names taken off, and one question for each: in or out for the next month? <span class="fact" data-fact="desk.score.models">4</span> of the <span class="fact" data-fact="desk.seats">9</span> models answered; the others were not asked. The plan named <span class="fact" data-fact="desk.score.planned">3</span> of them; <span class="fact" data-fact="desk.score.seat.asked_last">Gemini</span> was asked last, when their results were known.</p>
+      
+    </div>
+    
+    <figure class="chapter-figure col-full desk-figure" id="desk-blind" aria-labelledby="desk-blind-title">
+  <h3 class="frame__title" id="desk-blind-title">How often each was right about the next month, and what it earned</h3>
+  <p class="note frame__certainty" data-certainty="Recorded run"><strong>Recorded run, <span class="fact" data-fact="desk.score.date_long">29 December 2026</span>.</strong></p>
+  <div class="table-wrap desk-blind__wrap" tabindex="0" role="region" aria-label="How often each was right about the next month, and what it earned"><table class="table desk-blind">
+  <caption class="visually-hidden">How often each was right about the next month, and what it earned</caption>
+  <thead><tr><th scope="col">Who answered</th><th scope="col" class="desk-blind__bar">Of all charts</th><th scope="col" class="num">Right</th><th scope="col" class="num desk-blind__share">Share</th><th scope="col" class="num desk-blind__money">Return a chart</th><th scope="col" class="num desk-blind__same">Same answer as the line</th></tr></thead>
+  <tbody><tr class="desk-blind__row desk-blind__row--model">
+      <th scope="row"><span class="desk-blind__name">Fable</span><span class="desk-blind__sep">, </span><span class="desk-blind__kind">a language model; on the desk: the round in plain words</span></th>
+      <td class="desk-blind__bar"><svg class="desk-bar desk-bar--model" viewBox="0 0 599 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-bar__all" x="0" y="0" width="599" height="8"/><rect class="desk-bar__right" x="0" y="0" width="342" height="8"/></svg></td>
+      <td class="num"><span class="fact" data-fact="desk.score.seat.fable.right">342</span></td>
+      <td class="num desk-blind__share"><span class="fact" data-fact="desk.score.seat.fable.share">57.1%</span></td>
+      <td class="num desk-blind__money"><span class="fact" data-fact="desk.score.seat.fable.money">7.2%</span></td>
+      <td class="num desk-blind__same"><span class="fact" data-fact="desk.score.seat.fable.same">92%</span></td>
+    </tr><tr class="desk-blind__row desk-blind__row--rule">
+      <th scope="row"><span class="desk-blind__name">Always in</span><span class="desk-blind__sep">, </span><span class="desk-blind__kind">a plain rule</span></th>
+      <td class="desk-blind__bar"><svg class="desk-bar desk-bar--rule" viewBox="0 0 599 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-bar__all" x="0" y="0" width="599" height="8"/><rect class="desk-bar__right" x="0" y="0" width="338" height="8"/></svg></td>
+      <td class="num"><span class="fact" data-fact="desk.score.always_in.right">338</span></td>
+      <td class="num desk-blind__share"><span class="fact" data-fact="desk.score.always_in.share">56.4%</span></td>
+      <td class="num desk-blind__money"><span class="fact" data-fact="desk.score.always_in.money">7.5%</span></td>
+      <td class="num desk-blind__same"><span class="fact" data-fact="desk.score.always_in.same">63%</span></td>
+    </tr><tr class="desk-blind__row desk-blind__row--line">
+      <th scope="row"><span class="desk-blind__name">The <span class="nobr"><span class="fact" data-fact="desk.rule.line_days">200</span>-day line</span></span><span class="desk-blind__sep">, </span><span class="desk-blind__kind">a plain rule</span></th>
+      <td class="desk-blind__bar"><svg class="desk-bar desk-bar--line" viewBox="0 0 599 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-bar__all" x="0" y="0" width="599" height="8"/><rect class="desk-bar__right" x="0" y="0" width="332" height="8"/></svg></td>
+      <td class="num"><span class="fact" data-fact="desk.score.line.right">332</span></td>
+      <td class="num desk-blind__share"><span class="fact" data-fact="desk.score.line.share">55.4%</span></td>
+      <td class="num desk-blind__money"><span class="fact" data-fact="desk.score.line.money">4.7%</span></td>
+      <td class="num desk-blind__same"><span class="fact" data-fact="desk.score.line.same">100%</span></td>
+    </tr><tr class="desk-blind__row desk-blind__row--model">
+      <th scope="row"><span class="desk-blind__name">Opus</span><span class="desk-blind__sep">, </span><span class="desk-blind__kind">a language model; on the desk: the attack on the line, the day the close goes through it</span></th>
+      <td class="desk-blind__bar"><svg class="desk-bar desk-bar--model" viewBox="0 0 599 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-bar__all" x="0" y="0" width="599" height="8"/><rect class="desk-bar__right" x="0" y="0" width="332" height="8"/></svg></td>
+      <td class="num"><span class="fact" data-fact="desk.score.seat.opus.right">332</span></td>
+      <td class="num desk-blind__share"><span class="fact" data-fact="desk.score.seat.opus.share">55.4%</span></td>
+      <td class="num desk-blind__money"><span class="fact" data-fact="desk.score.seat.opus.money">6.1%</span></td>
+      <td class="num desk-blind__same"><span class="fact" data-fact="desk.score.seat.opus.same">87%</span></td>
+    </tr><tr class="desk-blind__row desk-blind__row--model">
+      <th scope="row"><span class="desk-blind__name">Gemini</span><span class="desk-blind__sep">, </span><span class="desk-blind__kind">a language model; on the desk: calm stretches</span></th>
+      <td class="desk-blind__bar"><svg class="desk-bar desk-bar--model" viewBox="0 0 599 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-bar__all" x="0" y="0" width="599" height="8"/><rect class="desk-bar__right" x="0" y="0" width="322" height="8"/></svg></td>
+      <td class="num"><span class="fact" data-fact="desk.score.seat.gemini.right">322</span></td>
+      <td class="num desk-blind__share"><span class="fact" data-fact="desk.score.seat.gemini.share">53.8%</span></td>
+      <td class="num desk-blind__money"><span class="fact" data-fact="desk.score.seat.gemini.money">5.6%</span></td>
+      <td class="num desk-blind__same"><span class="fact" data-fact="desk.score.seat.gemini.same">84%</span></td>
+    </tr><tr class="desk-blind__row desk-blind__row--model">
+      <th scope="row"><span class="desk-blind__name">Astra</span><span class="desk-blind__sep">, </span><span class="desk-blind__kind">a language model; on the desk: stretches of the past that look alike</span></th>
+      <td class="desk-blind__bar"><svg class="desk-bar desk-bar--model" viewBox="0 0 599 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-bar__all" x="0" y="0" width="599" height="8"/><rect class="desk-bar__right" x="0" y="0" width="318" height="8"/></svg></td>
+      <td class="num"><span class="fact" data-fact="desk.score.seat.astra.right">318</span></td>
+      <td class="num desk-blind__share"><span class="fact" data-fact="desk.score.seat.astra.share">53.1%</span></td>
+      <td class="num desk-blind__money"><span class="fact" data-fact="desk.score.seat.astra.money">4.0%</span></td>
+      <td class="num desk-blind__same"><span class="fact" data-fact="desk.score.seat.astra.same">86%</span></td>
+    </tr></tbody>
+</table></div>
+  <figcaption class="note chapter-figure__caption">Each bar is drawn from nought to the <span class="fact" data-fact="desk.score.charts">599</span> charts, so the bars differ as little as the counts do. Two plain rules stand among the models: always in, and the <span class="nobr"><span class="fact" data-fact="desk.rule.line_days">200</span>-day line</span>. Return is the next month’s change while in, after costs, as a share of the chart’s own usual monthly swing; a month out counts as nought.</figcaption>
+  <p class="note source-note">Source: <span class="fact" data-fact="src.id.desk-score">Blind test of the desk</span>, file <code><span class="fact" data-fact="src.hash.16673d49">16673d49</span></code>.</p>
+</figure>
+<div class="col-prose desk-said">
+  <p class="statement desk-verdict">None of them is clearly better than simply staying in, so none of them decides.</p>
+  <p class="text">The best of the models was right on <span class="fact" data-fact="desk.score.best.right">342</span> charts and always staying in on <span class="fact" data-fact="desk.score.always_in.right">338</span>, a lead of <span class="fact" data-fact="desk.score.best.lead">4</span> charts in <span class="fact" data-fact="desk.score.charts">599</span>. The others were right no more often than always staying in.</p><p class="text">Counted in return instead of in right answers, always staying in earned more than every model: <span class="fact" data-fact="desk.score.always_in.money">7.5%</span> of a usual monthly swing a chart, the models between <span class="fact" data-fact="desk.score.money.low">4.0%</span> and <span class="fact" data-fact="desk.score.money.high">7.2%</span>. Only one model’s lead over the line held when the charts were drawn again at random; that of always staying in did not.</p><p class="text">On most charts a model gave the answer the line gives: they mostly repeat it.</p>
+  <h3 class="frame__title desk-said__title" id="desk-blind-line">And the line?</h3>
+  <p class="text">It did no better. The line was right on <span class="fact" data-fact="desk.score.line.right">332</span> charts, fewer than always staying in, and it earned <span class="fact" data-fact="desk.score.line.money">4.7%</span> of a usual monthly swing a chart, less than always staying in.</p><p class="text">It decides all the same, and not because it won here. It is one fixed rule, known beforehand, that anybody can check and nobody can talk out of.</p>
+</div>
+  </div>
+</section><section class="section section--chapter-part" id="luck" aria-labelledby="luck-title" data-certainty="Backtest">
+  <div class="grid">
+    <div class="col-prose">
+      <h2 class="title" id="luck-title">What luck reaches</h2>
+      <p class="lede">One plain rule, in while a fast average of the closes is above a slow one, with <span class="fact" data-fact="desk.luck.settings">256</span> settings of its two averages, searched on two markets to the end of <span class="fact" data-fact="desk.luck.bitcoin.to_year">2022</span>.</p>
+      <p class="text section__more">A search always finds a best setting, on any prices. So the same search was run <span class="fact" data-fact="desk.luck.runs">6,000</span> times on the same days in random order, where no rule can know anything. In <span class="fact" data-fact="desk.luck.level_share">95%</span> of those runs its best setting stayed under one level: luck’s level. Every figure here is a return for each unit of risk, over a year, after costs.</p>
+    </div>
+    <aside class="margin-note col-note" aria-label="Limit">
+  <p><strong>Limit.</strong> A backtest view: one rule run over past prices, never traded. The search ends with <span class="fact" data-fact="desk.luck.bitcoin.to_year">2022</span>; the years after it stay closed.</p>
+</aside>
+    <figure class="chapter-figure col-full desk-figure" id="desk-luck" aria-labelledby="desk-luck-title">
+  <h3 class="frame__title" id="desk-luck-title">The <span class="fact" data-fact="desk.luck.settings">256</span> settings, a square each: filled where a setting stands above luck’s level</h3>
+  <p class="note frame__certainty"><strong>Backtest, to <span class="fact" data-fact="desk.luck.bitcoin.to_long">31 December 2022</span>.</strong></p>
+  <div class="chapter-figure__art desk-fields"><div class="desk-field">
+    <div class="desk-field__squares">
+      <h4 class="desk-field__name">A fund of Nasdaq companies</h4>
+      <p class="note desk-field__span"><span class="fact" data-fact="desk.luck.nasdaq_fund.from_long">1 January 2012</span> to <span class="fact" data-fact="desk.luck.nasdaq_fund.to_long">30 December 2022</span></p>
+      <div class="desk-field__art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" class="se-plate se-plate-plate-desk-luck-nasdaq-fund" role="img" aria-labelledby="plate_desk_luck_nasdaq_fund-title plate_desk_luck_nasdaq_fund-desc"><title id="plate_desk_luck_nasdaq_fund-title">The search on a fund of Nasdaq companies, a square a setting</title><desc id="plate_desk_luck_nasdaq_fund-desc">A filled square is a setting above the level that luck alone reaches; an empty one is at or under it.</desc>
+<rect x="1.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+</svg></div>
+      <p class="desk-field__count"><span class="fact" data-fact="desk.luck.nasdaq_fund.above">0</span> of <span class="fact" data-fact="desk.luck.settings">256</span> settings above luck’s level</p>
+      
+    </div>
+    <div class="desk-scale">
+    <p class="note desk-scale__title">On one scale</p>
+    <ul class="desk-scale__rows" role="list"><li class="desk-scale__row desk-scale__row--level">
+      <span class="desk-scale__name">Luck’s level for the best of <span class="fact" data-fact="desk.luck.settings">256</span></span>
+      <span class="desk-scale__figure num"><span class="fact" data-fact="desk.luck.nasdaq_fund.level">1.13</span></span>
+      <svg class="desk-scale__track" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-scale__rail" x="0" y="5.5" width="1000" height="1"/><rect class="desk-scale__level" x="908" y="0" width="2" height="12"/><rect class="desk-scale__mark" x="908" y="0" width="2" height="12"/></svg>
+    </li><li class="desk-scale__row desk-scale__row--alone">
+      <span class="desk-scale__name">Luck’s level for one rule alone</span>
+      <span class="desk-scale__figure num"><span class="fact" data-fact="desk.luck.nasdaq_fund.alone">0.91</span></span>
+      <svg class="desk-scale__track" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-scale__rail" x="0" y="5.5" width="1000" height="1"/><rect class="desk-scale__level" x="908" y="0" width="2" height="12"/><rect class="desk-scale__mark" x="728" y="0" width="2" height="12"/></svg>
+    </li><li class="desk-scale__row desk-scale__row--best">
+      <span class="desk-scale__name">The best of the <span class="fact" data-fact="desk.luck.settings">256</span> settings</span>
+      <span class="desk-scale__figure num"><span class="fact" data-fact="desk.luck.nasdaq_fund.best">0.98</span></span>
+      <svg class="desk-scale__track" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-scale__rail" x="0" y="5.5" width="1000" height="1"/><rect class="desk-scale__level" x="908" y="0" width="2" height="12"/><rect class="desk-scale__mark" x="778" y="1" width="12" height="10"/></svg>
+    </li><li class="desk-scale__row desk-scale__row--line">
+      <span class="desk-scale__name">The <span class="nobr"><span class="fact" data-fact="desk.rule.line_days">200</span>-day line</span></span>
+      <span class="desk-scale__figure num"><span class="fact" data-fact="desk.luck.nasdaq_fund.line">0.76</span></span>
+      <svg class="desk-scale__track" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-scale__rail" x="0" y="5.5" width="1000" height="1"/><rect class="desk-scale__level" x="908" y="0" width="2" height="12"/><rect class="desk-scale__mark" x="608" y="1" width="12" height="10"/></svg>
+    </li><li class="desk-scale__row desk-scale__row--held">
+      <span class="desk-scale__name">Simply holding</span>
+      <span class="desk-scale__figure num"><span class="fact" data-fact="desk.luck.nasdaq_fund.held">0.83</span></span>
+      <svg class="desk-scale__track" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-scale__rail" x="0" y="5.5" width="1000" height="1"/><rect class="desk-scale__level" x="908" y="0" width="2" height="12"/><rect class="desk-scale__mark" x="662" y="1" width="12" height="10"/></svg>
+    </li></ul>
+  </div>
+  </div><div class="desk-field">
+    <div class="desk-field__squares">
+      <h4 class="desk-field__name">Bitcoin</h4>
+      <p class="note desk-field__span"><span class="fact" data-fact="desk.luck.bitcoin.from_long">1 June 2015</span> to <span class="fact" data-fact="desk.luck.bitcoin.to_long">31 December 2022</span></p>
+      <div class="desk-field__art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" class="se-plate se-plate-plate-desk-luck-bitcoin" role="img" aria-labelledby="plate_desk_luck_bitcoin-title plate_desk_luck_bitcoin-desc"><title id="plate_desk_luck_bitcoin-title">The search on bitcoin, a square a setting</title><desc id="plate_desk_luck_bitcoin-desc">A filled square is a setting above the level that luck alone reaches; an empty one is at or under it.</desc>
+<rect x="1" y="1" width="8" height="8" class="se-plate-cell-on"/>
+<rect x="11.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31" y="1" width="8" height="8" class="se-plate-cell-on"/>
+<rect x="41.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="1.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="11.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="21.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="31.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="41.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="51.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="61.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="71.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="81.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="91.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="101.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="111.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="121.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="131.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="141.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="1.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="11.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="21.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="31.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="41.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="51.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="61.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="71.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="81.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="91.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="101.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="111.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="121.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="131.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="141.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+<rect x="151.5" y="151.5" width="7" height="7" class="se-plate-cell" stroke-width="1" fill="none"/>
+</svg></div>
+      <p class="desk-field__count"><span class="fact" data-fact="desk.luck.bitcoin.above">2</span> of <span class="fact" data-fact="desk.luck.settings">256</span> settings above luck’s level</p>
+      <p class="note desk-field__hits">Above it:</p><ul class="note desk-field__list" role="list"><li>fast <span class="fact" data-fact="desk.luck.bitcoin.hit.0.fast">5</span>, slow <span class="fact" data-fact="desk.luck.bitcoin.hit.0.slow">70</span></li><li>fast <span class="fact" data-fact="desk.luck.bitcoin.hit.1.fast">5</span>, slow <span class="fact" data-fact="desk.luck.bitcoin.hit.1.slow">100</span></li></ul>
+    </div>
+    <div class="desk-scale">
+    <p class="note desk-scale__title">On one scale</p>
+    <ul class="desk-scale__rows" role="list"><li class="desk-scale__row desk-scale__row--level">
+      <span class="desk-scale__name">Luck’s level for the best of <span class="fact" data-fact="desk.luck.settings">256</span></span>
+      <span class="desk-scale__figure num"><span class="fact" data-fact="desk.luck.bitcoin.level">1.47</span></span>
+      <svg class="desk-scale__track" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-scale__rail" x="0" y="5.5" width="1000" height="1"/><rect class="desk-scale__level" x="872" y="0" width="2" height="12"/><rect class="desk-scale__mark" x="872" y="0" width="2" height="12"/></svg>
+    </li><li class="desk-scale__row desk-scale__row--alone">
+      <span class="desk-scale__name">Luck’s level for one rule alone</span>
+      <span class="desk-scale__figure num"><span class="fact" data-fact="desk.luck.bitcoin.alone">1.22</span></span>
+      <svg class="desk-scale__track" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-scale__rail" x="0" y="5.5" width="1000" height="1"/><rect class="desk-scale__level" x="872" y="0" width="2" height="12"/><rect class="desk-scale__mark" x="721" y="0" width="2" height="12"/></svg>
+    </li><li class="desk-scale__row desk-scale__row--best">
+      <span class="desk-scale__name">The best of the <span class="fact" data-fact="desk.luck.settings">256</span> settings</span>
+      <span class="desk-scale__figure num"><span class="fact" data-fact="desk.luck.bitcoin.best">1.53</span></span>
+      <svg class="desk-scale__track" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-scale__rail" x="0" y="5.5" width="1000" height="1"/><rect class="desk-scale__level" x="872" y="0" width="2" height="12"/><rect class="desk-scale__mark" x="903" y="1" width="12" height="10"/></svg>
+    </li><li class="desk-scale__row desk-scale__row--line">
+      <span class="desk-scale__name">The <span class="nobr"><span class="fact" data-fact="desk.rule.line_days">200</span>-day line</span></span>
+      <span class="desk-scale__figure num"><span class="fact" data-fact="desk.luck.bitcoin.line">1.37</span></span>
+      <svg class="desk-scale__track" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-scale__rail" x="0" y="5.5" width="1000" height="1"/><rect class="desk-scale__level" x="872" y="0" width="2" height="12"/><rect class="desk-scale__mark" x="807" y="1" width="12" height="10"/></svg>
+    </li><li class="desk-scale__row desk-scale__row--held">
+      <span class="desk-scale__name">Simply holding</span>
+      <span class="desk-scale__figure num"><span class="fact" data-fact="desk.luck.bitcoin.held">1.14</span></span>
+      <svg class="desk-scale__track" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="desk-scale__rail" x="0" y="5.5" width="1000" height="1"/><rect class="desk-scale__level" x="872" y="0" width="2" height="12"/><rect class="desk-scale__mark" x="670" y="1" width="12" height="10"/></svg>
+    </li></ul>
+  </div>
+  </div></div>
+  <figcaption class="note chapter-figure__caption">In each field the fast average runs down, from <span class="fact" data-fact="plate.desk_luck.y.first">5</span> days in the first row to <span class="fact" data-fact="plate.desk_luck.y.last">65</span> in the last, and the slow one across, from <span class="fact" data-fact="plate.desk_luck.x.first">70</span> days in the first column to <span class="fact" data-fact="plate.desk_luck.x.last">250</span> in the last. Beside each field, the same search on one scale that begins at nought: a mark for each figure, and a hairline through every row at luck’s level.</figcaption>
+  <h4 class="frame__title desk-luck__table-title" id="desk-luck-table-title">The search in figures</h4>
+  <div class="table-wrap desk-luck__wrap" tabindex="0" role="region" aria-labelledby="desk-luck-table-title"><table class="table desk-luck-table">
+  <caption class="visually-hidden">For each market: how many settings stand above luck’s level, that level, the level one rule needs when it is judged alone, the best setting, the line itself, and simply holding.</caption>
+  <thead><tr><th scope="col">Figure</th><th scope="col" class="num">A fund of Nasdaq companies</th><th scope="col" class="num">Bitcoin</th></tr></thead>
+  <tbody><tr><th scope="row">Settings above luck’s level</th><td class="num"><span class="fact" data-fact="desk.luck.nasdaq_fund.above">0</span></td><td class="num"><span class="fact" data-fact="desk.luck.bitcoin.above">2</span></td></tr><tr><th scope="row">Luck’s level for the best of <span class="fact" data-fact="desk.luck.settings">256</span></th><td class="num"><span class="fact" data-fact="desk.luck.nasdaq_fund.level">1.13</span></td><td class="num"><span class="fact" data-fact="desk.luck.bitcoin.level">1.47</span></td></tr><tr><th scope="row">Luck’s level for one rule alone</th><td class="num"><span class="fact" data-fact="desk.luck.nasdaq_fund.alone">0.91</span></td><td class="num"><span class="fact" data-fact="desk.luck.bitcoin.alone">1.22</span></td></tr><tr><th scope="row">The best of the <span class="fact" data-fact="desk.luck.settings">256</span> settings</th><td class="num"><span class="fact" data-fact="desk.luck.nasdaq_fund.best">0.98</span></td><td class="num"><span class="fact" data-fact="desk.luck.bitcoin.best">1.53</span></td></tr><tr><th scope="row">The <span class="nobr"><span class="fact" data-fact="desk.rule.line_days">200</span>-day line</span></th><td class="num"><span class="fact" data-fact="desk.luck.nasdaq_fund.line">0.76</span></td><td class="num"><span class="fact" data-fact="desk.luck.bitcoin.line">1.37</span></td></tr><tr><th scope="row">Simply holding</th><td class="num"><span class="fact" data-fact="desk.luck.nasdaq_fund.held">0.83</span></td><td class="num"><span class="fact" data-fact="desk.luck.bitcoin.held">1.14</span></td></tr></tbody>
+</table></div>
+  <p class="note source-note">Source: <span class="fact" data-fact="src.id.desk-luck">Search against luck</span>, file <code><span class="fact" data-fact="src.hash.7ac3afc9">7ac3afc9</span></code>.</p>
+</figure>
+<div class="col-prose desk-said">
+  <p class="text">The <span class="nobr"><span class="fact" data-fact="desk.rule.line_days">200</span>-day line</span> is one such rule. Held to the level the best of <span class="fact" data-fact="desk.luck.settings">256</span> settings needs, it passes on neither market.</p>
+  <p class="text">On the fund of Nasdaq companies it reaches <span class="fact" data-fact="desk.luck.nasdaq_fund.line">0.76</span>: under the <span class="fact" data-fact="desk.luck.nasdaq_fund.level">1.13</span> that the best of <span class="fact" data-fact="desk.luck.settings">256</span> needs, and under the <span class="fact" data-fact="desk.luck.nasdaq_fund.alone">0.91</span> that one rule needs when it is judged alone. Simply holding the fund gave <span class="fact" data-fact="desk.luck.nasdaq_fund.held">0.83</span>.</p><p class="text">On bitcoin it reaches <span class="fact" data-fact="desk.luck.bitcoin.line">1.37</span>: under the <span class="fact" data-fact="desk.luck.bitcoin.level">1.47</span> that the best of <span class="fact" data-fact="desk.luck.settings">256</span> needs, and above the <span class="fact" data-fact="desk.luck.bitcoin.alone">1.22</span> that one rule needs when it is judged alone. Simply holding it gave <span class="fact" data-fact="desk.luck.bitcoin.held">1.14</span>.</p>
+</div>
+  </div>
+</section><section class="section section--band section--chapter-part" id="film" aria-labelledby="film-title" data-certainty="Recorded run">
+  <div class="grid">
+    <div class="col-prose">
+      <h2 class="title" id="film-title">The film</h2>
+      <p class="lede">The same round as a film of <span class="fact" data-fact="desk.film.seconds">46</span> seconds: the chart, the claims, the line, the search against luck and the blind test. The private desk is dark and has its own colours: in the film the <span class="nobr"><span class="fact" data-fact="desk.rule.line_days">200</span>-day line</span> is amber, on this page it is blue.</p>
+      
+    </div>
+    
+    <figure class="chapter-figure col-full desk-figure desk-film" id="desk-film" aria-labelledby="desk-film-title">
+  <h3 class="frame__title" id="desk-film-title">The round as a film</h3>
+  <p class="note frame__certainty" data-certainty="Recorded run"><strong>Recorded run, <span class="fact" data-fact="desk.film.made_long">30 December 2026</span>.</strong></p>
+  <div class="desk-film__screen desk-film__screen--wide">
+    <video class="desk-film__video" data-film controls preload="none" playsinline width="1280" height="720" poster="/signal-engine/assets/plate_desk_film_wide-hhmkkwlb.png" src="/signal-engine/assets/desk_wide-nljrelsc.mp4" aria-label="The film, wide cut" aria-describedby="desk-film-said-note"><track kind="captions" srclang="en" label="English captions" src="/signal-engine/assets/desk_film-bhdypqmz.vtt"></video>
+  </div><div class="desk-film__screen desk-film__screen--tall">
+    <video class="desk-film__video" data-film controls preload="none" playsinline width="720" height="1280" poster="/signal-engine/assets/plate_desk_film_tall-hjwxyynm.png" src="/signal-engine/assets/desk_tall-acawckkm.mp4" aria-label="The film, upright cut" aria-describedby="desk-film-said-note"><track kind="captions" srclang="en" label="English captions" src="/signal-engine/assets/desk_film-bhdypqmz.vtt"></video>
+  </div>
+  <figcaption class="note chapter-figure__caption">The models read one price a day; the film, like the chart above, draws one bar a week, in whole dollars a barrel. Prices in the film: <span class="fact fact--prose" data-fact="open.credit">U.S. Energy Information Administration (Dec 2026)</span>. Voice and music were made by machine. The desk’s own code drew every picture, frame by frame; the still before play is one frame of the film. Nothing of the film loads before play is pressed. The wide cut is <span class="fact" data-fact="desk.film.wide.megabytes">10.9</span> megabytes, the upright one <span class="fact" data-fact="desk.film.tall.megabytes">9.6</span>. Its words can be shown as captions.</figcaption>
+  <p class="note source-note">Source: <span class="fact" data-fact="src.id.desk-film">Record of the film</span>, file <code><span class="fact" data-fact="src.hash.8acb1f30">8acb1f30</span></code>.</p>
+</figure>
+<div class="col-prose desk-film__said">
+  <h3 class="frame__title" id="desk-film-said">What the film says</h3>
+  <p class="note" id="desk-film-said-note">The <span class="fact" data-fact="desk.film.lines">10</span> lines of the film, in order, as they are spoken.</p>
+  <ol class="desk-film__lines" role="list" aria-labelledby="desk-film-said" data-film-said><li class="text">One question. What does this chart say?</li><li class="text">Nine language models read one chart.</li><li class="text">Each of them has one job.</li><li class="text">Then plain code checks every mark they make.</li><li class="text">One line decides. Below it, the rule says: out.</li><li class="text">After enough tries, luck alone reaches the water.</li><li class="text">On the Nasdaq, nothing. On bitcoin, barely.</li><li class="text">Almost six hundred charts. How often were they right?</li><li class="text">None clearly beats simply staying in. So they don’t decide.</li><li class="text">Signal Desk. The line decides, the models help. No promises.</li></ol>
+  <p class="note desk-film__note">“The water” is the level that luck alone reaches: the search above.</p><p class="note desk-film__note">“The models help” means that they point at things to look at. The blind test above found no gain in it.</p>
+</div>
+  </div>
+</section><nav class="section page-links" aria-labelledby="desk-page-links">
+  <div class="grid">
+    <div class="col-prose"><h2 class="title" id="desk-page-links">Pages of the record</h2></div>
+    <ul class="page-links__list col-full" role="list"><li class="page-links__item"><a class="page-links__link" href="/signal-engine/">Today</a><p class="page-links__sentence">Today’s entry: what the rules decided at the latest run.</p></li><li class="page-links__item"><a class="page-links__link" href="/signal-engine/method/">Method</a><p class="page-links__sentence">How the rules decide.</p></li><li class="page-links__item"><a class="page-links__link" href="/signal-engine/evidence/">Evidence</a><p class="page-links__sentence">What the record shows, and the registered figures with their sources.</p></li><li class="page-links__item"><a class="page-links__link" href="/signal-engine/operations/">Operations</a><p class="page-links__sentence">The paper lanes, as they run.</p></li><li class="page-links__item"><a class="page-links__link" href="/signal-engine/proof/">How it is proved</a><p class="page-links__sentence">The path of one figure to the page, and what the gates print when somebody cheats.</p></li></ul>
+  </div>
+</nav>
+</div>
+</main>
+<footer class="colophon">
+  <div class="colophon__inner">
+    <p class="colophon__wordmark"><svg class="mark" viewBox="4 2 16 20" fill="currentColor" aria-hidden="true" focusable="false"><polygon points="4,2 20,2 20,7 10.5,7 10.5,14 4,14"/><polygon points="4,22 20,22 20,10 13.5,10 13.5,17 4,17"/></svg><span>Signal Engine</span></p>
+    <div class="colophon__lines">
+      <p class="colophon__line colophon__line--lead">The method follows a mentor’s trend-following curriculum.</p>
+      <p class="colophon__line colophon__line--lead">Paper accounts only. Not investment advice.</p>
+      <p class="colophon__line colophon__set">Set in <span class="fact" data-fact="brand.font.serif.name">Source Serif 4</span> and <span class="fact fact--prose" data-fact="brand.font.sans.name">Atkinson Hyperlegible Next</span>, built as static pages from the files the engine writes. Every figure here comes from a file or is worked out from one, and its note says which. This edition carries the entry of <span class="fact" data-fact="today.date_long">30 December 2026</span>.</p>
+    </div>
+    <nav class="colophon__nav" aria-label="Pages, again"><ul role="list"><li><a href="/signal-engine/">Today</a></li><li><a href="/signal-engine/method/">Method</a></li><li><a href="/signal-engine/evidence/">Evidence</a></li><li><a href="/signal-engine/operations/">Operations</a></li><li><a href="/signal-engine/desk/">Desk</a></li><li><a href="/signal-engine/proof/">Proof</a></li></ul><ul role="list" class="colophon__more"><li><a href="/signal-engine/licences/">Licences</a></li><li><a href="https://github.com/Ziyadahh/signal-engine" data-source-code>Open-source tools</a></li></ul></nav>
+  </div>
+</footer>
+<dialog class="lookup" id="lookup" aria-labelledby="lookup-title" aria-describedby="lookup-lede" data-lookup data-src="/signal-engine/facts.public.json" data-facts="register.n"
+  data-text-hint="Type a figure as a page shows it, or words from its name, such as deepest fall." data-text-loading="Reading the register." data-text-matches="Figures that match, closest first." data-text-none="Not among the 1,064 registered figures. Try fewer digits, or words from its name. The rows of a long table are not registered: they stand in the table alone." data-text-failed="The register could not be read on this page. It is also a table on the Evidence page." data-text-not-stated="Not stated" data-text-not-recorded="Not recorded">
+  <div class="lookup__bar">
+    <h2 class="lookup__title" id="lookup-title">Check a number</h2>
+    <button type="button" class="control control--quiet" data-lookup-close>Close</button>
+  </div>
+  <p class="lookup__lede" id="lookup-lede">Search the <span class="fact" data-fact="register.n">1,064</span> registered figures by value or by name. Each result names the source it was read from, its short hash, the window it covers and how certain it is.</p>
+  <form class="lookup__form" role="search" data-lookup-form>
+    <label class="lookup__label" for="lookup-q">Figure or name</label>
+    <input class="lookup__input" id="lookup-q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-lookup-input>
+  </form>
+  <p class="lookup__status" role="status" data-lookup-status>Type a figure as a page shows it, or words from its name, such as deepest fall.</p>
+  <ol class="lookup__results" role="list" data-lookup-results></ol>
+  <p class="lookup__more" hidden data-lookup-more>More figures match than are listed here. Add a digit or a word to narrow them.</p>
+  <p class="lookup__foot"><a href="/signal-engine/facts.public.json" download="signal-engine-facts.json">Download the registered figures as JSON</a><a href="/signal-engine/evidence/#check-a-number" data-lookup-table>The register, as a table</a></p>
+  <template data-lookup-item>
+    <li class="lookup__item">
+      <p class="lookup__head"><span class="lookup__name" data-k="label"></span><span class="lookup__value" data-k="value"></span></p>
+      <dl class="lookup__facts">
+        <div><dt>Certainty</dt><dd data-k="certainty"></dd></div>
+        <div><dt>Window</dt><dd data-k="window"></dd></div>
+        <div><dt>Source</dt><dd data-k="source"></dd></div>
+        <div><dt>Short hash</dt><dd><code data-k="hash"></code></dd></div>
+      </dl>
+    </li>
+  </template>
+</dialog>
+</body>
+</html>

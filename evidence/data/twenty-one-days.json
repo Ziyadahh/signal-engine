@@ -1,0 +1,43 @@
+{
+ "schema": "signal-engine.twenty-one-days/1",
+ "effect": "twenty-one-days",
+ "source": {
+  "offers": [
+   "month_days"
+  ],
+  "id": "month-days",
+  "short_hash": "b494e62f"
+ },
+ "days": 21,
+ "first": 1,
+ "books": [
+  "rules",
+  "plain",
+  "mix"
+ ],
+ "words": {
+  "valuetext": [
+   "First trading day. One dollar became 9.26 under the rules, 5.45 under the plain rule and 5.42 in the fixed mix.",
+   "Second trading day. One dollar became 10.02 under the rules, 5.35 under the plain rule and 5.52 in the fixed mix.",
+   "Third trading day. One dollar became 11.26 under the rules, 5.77 under the plain rule and 5.58 in the fixed mix.",
+   "Fourth trading day. One dollar became 8.53 under the rules, 5.24 under the plain rule and 5.67 in the fixed mix.",
+   "Fifth trading day. One dollar became 7.01 under the rules, 5.57 under the plain rule and 5.66 in the fixed mix.",
+   "Sixth trading day. One dollar became 4.08 under the rules, 5.09 under the plain rule and 5.70 in the fixed mix.",
+   "Seventh trading day. One dollar became 9.67 under the rules, 5.87 under the plain rule and 5.53 in the fixed mix.",
+   "Eighth trading day. One dollar became 8.73 under the rules, 5.07 under the plain rule and 5.55 in the fixed mix.",
+   "Ninth trading day. One dollar became 12.69 under the rules, 4.94 under the plain rule and 5.70 in the fixed mix.",
+   "Tenth trading day. One dollar became 14.03 under the rules, 5.49 under the plain rule and 5.74 in the fixed mix.",
+   "Eleventh trading day. One dollar became 12.62 under the rules, 5.24 under the plain rule and 5.80 in the fixed mix.",
+   "Twelfth trading day. One dollar became 11.12 under the rules, 5.06 under the plain rule and 5.94 in the fixed mix.",
+   "Thirteenth trading day. One dollar became 9.24 under the rules, 5.14 under the plain rule and 5.99 in the fixed mix.",
+   "Fourteenth trading day. One dollar became 8.35 under the rules, 5.31 under the plain rule and 6.04 in the fixed mix.",
+   "Fifteenth trading day. One dollar became 10.22 under the rules, 5.37 under the plain rule and 6.07 in the fixed mix.",
+   "Sixteenth trading day. One dollar became 11.70 under the rules, 4.92 under the plain rule and 5.87 in the fixed mix.",
+   "Seventeenth trading day. One dollar became 5.97 under the rules, 5.32 under the plain rule and 5.84 in the fixed mix.",
+   "Eighteenth trading day. One dollar became 7.21 under the rules, 5.43 under the plain rule and 5.62 in the fixed mix.",
+   "Nineteenth trading day. One dollar became 7.12 under the rules, 5.87 under the plain rule and 5.51 in the fixed mix.",
+   "Twentieth trading day. One dollar became 7.17 under the rules, 5.22 under the plain rule and 5.55 in the fixed mix.",
+   "Twenty-first trading day. One dollar became 8.18 under the rules, 5.00 under the plain rule and 5.53 in the fixed mix."
+  ]
+ }
+}

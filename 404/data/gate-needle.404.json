@@ -1,0 +1,7 @@
+{
+ "schema": "lab.pied-type/1",
+ "message": "No entry on this page",
+ "spill": "Spill the letters",
+ "back": "Put them back",
+ "hint": "Pick up a letter and throw it, or use the buttons."
+}

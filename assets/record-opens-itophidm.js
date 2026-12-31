@@ -1,0 +1,1 @@
+var e=`data-moment`;function t(t){let n=()=>t.el.setAttribute(e,`run`),r=()=>t.el.removeAttribute(e);return t.still||n(),{start:n,progress:()=>void 0,pause:n,reduce:r,dispose:r}}var n={mount:t};export{e as RUN_ATTR,n as default,t as mount};

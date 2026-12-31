@@ -1,0 +1,982 @@
+{
+ "schema": "signal-engine.rotation-ring/3",
+ "demo": false,
+ "verified": true,
+ "source": {
+  "id": "trend-matrix",
+  "short_hash": "f31e381a",
+  "rule_set": "Current rules",
+  "window_end": "2026-06-25",
+  "backtest_id": "backtest-current-rules",
+  "backtest_short_hash": "06e88f8f"
+ },
+ "facts": {
+  "bt.window_start_long": {
+   "display": "12 February 2018",
+   "certainty": "Backtest",
+   "label": "Start of the backtest window",
+   "source": {
+    "id": "backtest-current-rules",
+    "short_hash": "06e88f8f"
+   }
+  },
+  "bt.window_end_long": {
+   "display": "25 June 2026",
+   "certainty": "Backtest",
+   "label": "End of the backtest window",
+   "source": {
+    "id": "backtest-current-rules",
+    "short_hash": "06e88f8f"
+   }
+  },
+  "rules.universe_n": {
+   "display": "19",
+   "certainty": "Rule",
+   "label": "Assets in the universe of the current rules",
+   "source": {
+    "id": "backtest-current-rules",
+    "short_hash": "06e88f8f"
+   }
+  },
+  "rules.top_k": {
+   "display": "3",
+   "certainty": "Rule",
+   "label": "Assets held at most",
+   "source": {
+    "id": "backtest-current-rules",
+    "short_hash": "06e88f8f"
+   }
+  },
+  "rules.safe_haven": {
+   "display": "GLD",
+   "certainty": "Rule",
+   "label": "Safe haven",
+   "source": {
+    "id": "backtest-current-rules",
+    "short_hash": "06e88f8f"
+   }
+  },
+  "rules.gate_fraction": {
+   "display": "40%",
+   "certainty": "Rule",
+   "label": "Share of assets that must trend for the gate to open",
+   "source": {
+    "id": "rule-consensus-gate",
+    "short_hash": "ce2f1225"
+   }
+  },
+  "rules.gate_minimum": {
+   "display": "4",
+   "certainty": "Rule",
+   "label": "Fewest trending assets that can ever open the gate",
+   "source": {
+    "id": "rule-consensus-gate",
+    "short_hash": "ce2f1225"
+   }
+  },
+  "rr.trending": {
+   "value": 6,
+   "unit": "count",
+   "display": "6",
+   "certainty": "Backtest",
+   "label": "Assets trending on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.eligible": {
+   "value": 5,
+   "unit": "count",
+   "display": "5",
+   "certainty": "Backtest",
+   "label": "Assets strong enough on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.needed": {
+   "display": "8",
+   "certainty": "Rule",
+   "label": "Trending assets needed to open the gate, by the gate rules",
+   "source": {
+    "id": "rule-consensus-gate",
+    "short_hash": "ce2f1225"
+   }
+  },
+  "rr.last_rebalance_long": {
+   "value": "2026-06-01",
+   "unit": "date",
+   "display": "1 June 2026",
+   "certainty": "Backtest",
+   "label": "Last rebalance of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.haven_in_long": {
+   "value": "2026-04-01",
+   "unit": "date",
+   "display": "1 April 2026",
+   "certainty": "Backtest",
+   "label": "First rebalance of the safe haven's last stretch in the book",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.haven_out_long": {
+   "value": "2026-05-01",
+   "unit": "date",
+   "display": "1 May 2026",
+   "certainty": "Backtest",
+   "label": "Rebalance that ended the safe haven's last stretch in the book",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.matrix_hash": {
+   "display": "f31e381a",
+   "certainty": "Backtest",
+   "label": "Short hash of the backtest trend matrix",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.spark_start_long": {
+   "display": "1 April 2026",
+   "certainty": "Backtest",
+   "label": "First day of the front card's strip",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.AMD.rank": {
+   "value": 1,
+   "unit": "count",
+   "display": "1",
+   "certainty": "Backtest",
+   "label": "Rank of AMD by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.VRTX.rank": {
+   "value": 2,
+   "unit": "count",
+   "display": "2",
+   "certainty": "Backtest",
+   "label": "Rank of VRTX by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.TT.rank": {
+   "value": 3,
+   "unit": "count",
+   "display": "3",
+   "certainty": "Backtest",
+   "label": "Rank of TT by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.LLY.rank": {
+   "value": 4,
+   "unit": "count",
+   "display": "4",
+   "certainty": "Backtest",
+   "label": "Rank of LLY by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.AEP.rank": {
+   "value": 5,
+   "unit": "count",
+   "display": "5",
+   "certainty": "Backtest",
+   "label": "Rank of AEP by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.MLM.rank": {
+   "value": 6,
+   "unit": "count",
+   "display": "6",
+   "certainty": "Backtest",
+   "label": "Rank of MLM by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.XLK.rank": {
+   "value": 7,
+   "unit": "count",
+   "display": "7",
+   "certainty": "Backtest",
+   "label": "Rank of XLK by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.QQQ.rank": {
+   "value": 8,
+   "unit": "count",
+   "display": "8",
+   "certainty": "Backtest",
+   "label": "Rank of QQQ by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.VLO.rank": {
+   "value": 9,
+   "unit": "count",
+   "display": "9",
+   "certainty": "Backtest",
+   "label": "Rank of VLO by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.VGT.rank": {
+   "value": 10,
+   "unit": "count",
+   "display": "10",
+   "certainty": "Backtest",
+   "label": "Rank of VGT by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.SCHG.rank": {
+   "value": 11,
+   "unit": "count",
+   "display": "11",
+   "certainty": "Backtest",
+   "label": "Rank of SCHG by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.IWF.rank": {
+   "value": 12,
+   "unit": "count",
+   "display": "12",
+   "certainty": "Backtest",
+   "label": "Rank of IWF by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.TSLA.rank": {
+   "value": 13,
+   "unit": "count",
+   "display": "13",
+   "certainty": "Backtest",
+   "label": "Rank of TSLA by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.ORLY.rank": {
+   "value": 14,
+   "unit": "count",
+   "display": "14",
+   "certainty": "Backtest",
+   "label": "Rank of ORLY by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.AAPL.rank": {
+   "value": 15,
+   "unit": "count",
+   "display": "15",
+   "certainty": "Backtest",
+   "label": "Rank of AAPL by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.ISRG.rank": {
+   "value": 16,
+   "unit": "count",
+   "display": "16",
+   "certainty": "Backtest",
+   "label": "Rank of ISRG by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.CNQ.rank": {
+   "value": 17,
+   "unit": "count",
+   "display": "17",
+   "certainty": "Backtest",
+   "label": "Rank of CNQ by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.BTC-USD.rank": {
+   "value": 18,
+   "unit": "count",
+   "display": "18",
+   "certainty": "Backtest",
+   "label": "Rank of BTC-USD by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  },
+  "rr.ICE.rank": {
+   "value": 19,
+   "unit": "count",
+   "display": "19",
+   "certainty": "Backtest",
+   "label": "Rank of ICE by strength on the last day of the backtest window",
+   "source": {
+    "id": "trend-matrix",
+    "short_hash": "f31e381a"
+   }
+  }
+ },
+ "words": {
+  "label": "Backtest, to {{fact:bt.window_end_long}}",
+  "summary": "On the window's last day, {{fact:rr.trending}} of {{fact:rules.universe_n}} were trending and {{fact:rr.eligible}} strong enough. Book: AMD, XLK, VGT, set at the rebalance of {{fact:rr.last_rebalance_long}}.",
+  "threshold": "The ranking’s line",
+  "threshold_count": "{{fact:rr.eligible}} strong enough",
+  "rsi_label": "RSI",
+  "spark_label": "Since {{fact:rr.spark_start_long}}: thick blue, held; thin blue, trending and not held. Ticks: rebalances.",
+  "prev": "Previous card",
+  "next": "Next card",
+  "region": "Rotation ring, backtest",
+  "hint": "Drag, or use the arrow keys, to turn the ring."
+ },
+ "geometry": {
+  "slots": 22,
+  "threshold_after_slot": 4,
+  "spark": {
+   "width": 116,
+   "height": 18,
+   "ticks": [
+    0,
+    42,
+    82
+   ],
+   "band_top": 4,
+   "band_h": 10,
+   "thin_h": 3
+  }
+ },
+ "cards": [
+  {
+   "key": "AMD",
+   "slot": 0,
+   "kind": "asset",
+   "name": "AMD",
+   "rank": "Rank {{fact:rr.AMD.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.AMD.rank",
+   "eligible": true,
+   "top": true,
+   "shape": "long",
+   "state": "Held",
+   "lines": [
+    "Strong enough: eligible for a place.",
+    "In the book set at the rebalance of {{fact:rr.last_rebalance_long}}, and still trending."
+   ],
+   "spark": {
+    "runs": [
+     [
+      11.0,
+      41.0,
+      "trend"
+     ],
+     [
+      41.0,
+      116.0,
+      "held"
+     ]
+    ]
+   },
+   "button": "Bring AMD to the front of the ring"
+  },
+  {
+   "key": "VRTX",
+   "slot": 1,
+   "kind": "asset",
+   "name": "VRTX",
+   "rank": "Rank {{fact:rr.VRTX.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.VRTX.rank",
+   "eligible": true,
+   "top": true,
+   "shape": "trend",
+   "state": "Trending, not held",
+   "lines": [
+    "Strong enough: eligible for a place.",
+    "Its trend reading was on, but the book changes only at a rebalance."
+   ],
+   "spark": {
+    "runs": [
+     [
+      49.0,
+      116.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring VRTX to the front of the ring"
+  },
+  {
+   "key": "TT",
+   "slot": 2,
+   "kind": "asset",
+   "name": "TT",
+   "rank": "Rank {{fact:rr.TT.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.TT.rank",
+   "eligible": true,
+   "top": true,
+   "shape": "trend",
+   "state": "Trending, not held",
+   "lines": [
+    "Strong enough: eligible for a place.",
+    "Its trend reading was on, but the book changes only at a rebalance."
+   ],
+   "spark": {
+    "runs": [
+     [
+      3.0,
+      51.0,
+      "trend"
+     ],
+     [
+      95.0,
+      97.0,
+      "trend"
+     ],
+     [
+      99.0,
+      116.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring TT to the front of the ring"
+  },
+  {
+   "key": "LLY",
+   "slot": 3,
+   "kind": "asset",
+   "name": "LLY",
+   "rank": "Rank {{fact:rr.LLY.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.LLY.rank",
+   "eligible": true,
+   "top": false,
+   "shape": "flat",
+   "state": "Flat",
+   "lines": [
+    "Strong enough: eligible for a place.",
+    "Not in the book, and its trend reading was off."
+   ],
+   "spark": {
+    "runs": [
+     [
+      1.0,
+      109.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring LLY to the front of the ring"
+  },
+  {
+   "key": "AEP",
+   "slot": 4,
+   "kind": "asset",
+   "name": "AEP",
+   "rank": "Rank {{fact:rr.AEP.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.AEP.rank",
+   "eligible": true,
+   "top": false,
+   "shape": "trend",
+   "state": "Trending, not held",
+   "lines": [
+    "Strong enough: eligible for a place.",
+    "Its trend reading was on, but the book changes only at a rebalance."
+   ],
+   "spark": {
+    "runs": [
+     [
+      17.0,
+      31.0,
+      "trend"
+     ],
+     [
+      99.0,
+      116.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring AEP to the front of the ring"
+  },
+  {
+   "key": "MLM",
+   "slot": 5,
+   "kind": "asset",
+   "name": "MLM",
+   "rank": "Rank {{fact:rr.MLM.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.MLM.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "trend",
+   "state": "Trending, not held",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "Its trend reading was on, but the book changes only at a rebalance."
+   ],
+   "spark": {
+    "runs": [
+     [
+      9.0,
+      53.0,
+      "trend"
+     ],
+     [
+      103.0,
+      116.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring MLM to the front of the ring"
+  },
+  {
+   "key": "XLK",
+   "slot": 6,
+   "kind": "asset",
+   "name": "XLK",
+   "rank": "Rank {{fact:rr.XLK.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.XLK.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "held_flat",
+   "state": "Held, no longer trending",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "In the book set at the rebalance of {{fact:rr.last_rebalance_long}}; its trend reading has since turned off, and the exit waits for the next rebalance."
+   ],
+   "spark": {
+    "runs": [
+     [
+      5.0,
+      41.0,
+      "trend"
+     ],
+     [
+      41.0,
+      116.0,
+      "held"
+     ]
+    ]
+   },
+   "button": "Bring XLK to the front of the ring"
+  },
+  {
+   "key": "QQQ",
+   "slot": 7,
+   "kind": "asset",
+   "name": "QQQ",
+   "rank": "Rank {{fact:rr.QQQ.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.QQQ.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "flat",
+   "state": "Flat",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "Not in the book, and its trend reading was off."
+   ],
+   "spark": {
+    "runs": [
+     [
+      9.0,
+      41.0,
+      "trend"
+     ],
+     [
+      41.0,
+      81.0,
+      "held"
+     ],
+     [
+      81.0,
+      91.0,
+      "trend"
+     ],
+     [
+      103.0,
+      107.0,
+      "trend"
+     ],
+     [
+      109.0,
+      113.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring QQQ to the front of the ring"
+  },
+  {
+   "key": "VLO",
+   "slot": 8,
+   "kind": "asset",
+   "name": "VLO",
+   "rank": "Rank {{fact:rr.VLO.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.VLO.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "flat",
+   "state": "Flat",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "Not in the book, and its trend reading was off."
+   ],
+   "spark": {
+    "runs": [
+     [
+      39.0,
+      51.0,
+      "trend"
+     ],
+     [
+      63.0,
+      71.0,
+      "trend"
+     ],
+     [
+      85.0,
+      103.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring VLO to the front of the ring"
+  },
+  {
+   "key": "VGT",
+   "slot": 9,
+   "kind": "asset",
+   "name": "VGT",
+   "rank": "Rank {{fact:rr.VGT.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.VGT.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "long",
+   "state": "Held",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "In the book set at the rebalance of {{fact:rr.last_rebalance_long}}, and still trending."
+   ],
+   "spark": {
+    "runs": [
+     [
+      5.0,
+      81.0,
+      "trend"
+     ],
+     [
+      81.0,
+      116.0,
+      "held"
+     ]
+    ]
+   },
+   "button": "Bring VGT to the front of the ring"
+  },
+  {
+   "key": "SCHG",
+   "slot": 10,
+   "kind": "asset",
+   "name": "SCHG",
+   "rank": "Rank {{fact:rr.SCHG.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.SCHG.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "flat",
+   "state": "Flat",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "Not in the book, and its trend reading was off."
+   ],
+   "spark": {
+    "runs": [
+     [
+      19.0,
+      115.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring SCHG to the front of the ring"
+  },
+  {
+   "key": "IWF",
+   "slot": 11,
+   "kind": "asset",
+   "name": "IWF",
+   "rank": "Rank {{fact:rr.IWF.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.IWF.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "flat",
+   "state": "Flat",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "Not in the book, and its trend reading was off."
+   ],
+   "spark": {
+    "runs": [
+     [
+      41.0,
+      101.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring IWF to the front of the ring"
+  },
+  {
+   "key": "TSLA",
+   "slot": 12,
+   "kind": "asset",
+   "name": "TSLA",
+   "rank": "Rank {{fact:rr.TSLA.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.TSLA.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "flat",
+   "state": "Flat",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "Not in the book, and its trend reading was off."
+   ],
+   "spark": {
+    "runs": [
+     [
+      1.0,
+      65.0,
+      "trend"
+     ],
+     [
+      79.0,
+      85.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring TSLA to the front of the ring"
+  },
+  {
+   "key": "ORLY",
+   "slot": 13,
+   "kind": "asset",
+   "name": "ORLY",
+   "rank": "Rank {{fact:rr.ORLY.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.ORLY.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "flat",
+   "state": "Flat",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "Not in the book, and its trend reading was off."
+   ],
+   "spark": {
+    "runs": []
+   },
+   "button": "Bring ORLY to the front of the ring"
+  },
+  {
+   "key": "AAPL",
+   "slot": 14,
+   "kind": "asset",
+   "name": "AAPL",
+   "rank": "Rank {{fact:rr.AAPL.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.AAPL.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "flat",
+   "state": "Flat",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "Not in the book, and its trend reading was off."
+   ],
+   "spark": {
+    "runs": [
+     [
+      19.0,
+      113.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring AAPL to the front of the ring"
+  },
+  {
+   "key": "ISRG",
+   "slot": 15,
+   "kind": "asset",
+   "name": "ISRG",
+   "rank": "Rank {{fact:rr.ISRG.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.ISRG.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "flat",
+   "state": "Flat",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "Not in the book, and its trend reading was off."
+   ],
+   "spark": {
+    "runs": [
+     [
+      25.0,
+      55.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring ISRG to the front of the ring"
+  },
+  {
+   "key": "CNQ",
+   "slot": 16,
+   "kind": "asset",
+   "name": "CNQ",
+   "rank": "Rank {{fact:rr.CNQ.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.CNQ.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "flat",
+   "state": "Flat",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "Not in the book, and its trend reading was off."
+   ],
+   "spark": {
+    "runs": [
+     [
+      25.0,
+      43.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring CNQ to the front of the ring"
+  },
+  {
+   "key": "BTC-USD",
+   "slot": 17,
+   "kind": "asset",
+   "name": "BTC-USD",
+   "rank": "Rank {{fact:rr.BTC-USD.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.BTC-USD.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "flat",
+   "state": "Flat",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "Not in the book, and its trend reading was off."
+   ],
+   "spark": {
+    "runs": [
+     [
+      0.0,
+      73.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring BTC-USD to the front of the ring"
+  },
+  {
+   "key": "ICE",
+   "slot": 18,
+   "kind": "asset",
+   "name": "ICE",
+   "rank": "Rank {{fact:rr.ICE.rank}} of {{fact:rules.universe_n}}",
+   "rank_fact": "rr.ICE.rank",
+   "eligible": false,
+   "top": false,
+   "shape": "flat",
+   "state": "Flat",
+   "lines": [
+    "Not strong enough: not eligible for a place.",
+    "Not in the book, and its trend reading was off."
+   ],
+   "spark": {
+    "runs": [
+     [
+      3.0,
+      27.0,
+      "trend"
+     ]
+    ]
+   },
+   "button": "Bring ICE to the front of the ring"
+  },
+  {
+   "key": "GLD",
+   "slot": 20,
+   "kind": "haven",
+   "name": "GLD",
+   "rank": "Not ranked",
+   "shape": "haven",
+   "state": "Not held on this day",
+   "role": "Safe haven",
+   "lines": [
+    "Last in the book from the rebalance of {{fact:rr.haven_in_long}} to that of {{fact:rr.haven_out_long}}.",
+    "At a rebalance it takes each of the {{fact:rules.top_k}} places that no trending asset that is strong enough fills, and the whole book when fewer than {{fact:rr.needed}} of {{fact:rules.universe_n}} are trending."
+   ],
+   "spark": {
+    "runs": [
+     [
+      0.0,
+      41.0,
+      "haven"
+     ]
+    ]
+   },
+   "spark_label": "Since {{fact:rr.spark_start_long}}: gilt, in the book. Ticks: rebalances.",
+   "button": "Bring GLD to the front of the ring"
+  }
+ ]
+}

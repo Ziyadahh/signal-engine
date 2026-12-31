@@ -1,0 +1,496 @@
+{
+ "schema": "signal-engine.yearly-sheets/1",
+ "demo": false,
+ "certainty": "Backtest",
+ "rule_set": "Current rules",
+ "words": {
+  "certainty": "Backtest",
+  "rule_set": "current rules",
+  "return": "Return",
+  "fall": "Deepest fall",
+  "year": "Year",
+  "note": "Note",
+  "full_year": "Full year",
+  "index": "Years on the desk",
+  "label": "The backtest, year by year",
+  "skip": "Skip the sheets: go to the year table",
+  "table_caption": "The backtest year by year, current rules: each calendar year's return, its deepest fall, and a note.",
+  "key_return": "Return, this sheet's year",
+  "key_fall": "Deepest fall, this sheet's year",
+  "key_other": "The other years"
+ },
+ "certainty_html": "<strong>Backtest</strong>, to <span class=\"fact\" data-fact=\"bt.window_end_long\">25 June 2026</span>",
+ "window": {
+  "start": {
+   "fact": "bt.window_start_long",
+   "display": "12 February 2018",
+   "known": true
+  },
+  "end": {
+   "fact": "bt.window_end_long",
+   "display": "25 June 2026",
+   "known": true
+  }
+ },
+ "years_count": {
+  "fact": "bt.years",
+  "display": "9",
+  "known": true
+ },
+ "scale": {
+  "width": 528,
+  "height": 96,
+  "zero_y": 76.4,
+  "note": "Geometry only: user units of the drawing, on one shared scale. Never printed."
+ },
+ "sheets": [
+  {
+   "id": "ys-2018",
+   "row_id": "ys-row-2018",
+   "year": {
+    "fact": "bt.year.2018.label",
+    "display": "2018",
+    "known": true
+   },
+   "return": {
+    "fact": "bt.year.2018.return",
+    "display": "+9.2%",
+    "known": true
+   },
+   "fall": {
+    "fact": "bt.year.2018.max_drawdown",
+    "display": "−16.9%",
+    "known": true
+   },
+   "part": {
+    "text": "Part year: from 12 Feb",
+    "html": "Part year: from <span class=\"fact\" data-fact=\"bt.window_start_short\">12 Feb</span>",
+    "full": false
+   },
+   "note": {
+    "html": "<span class=\"ys__note-part\">Part year: from <span class=\"fact\" data-fact=\"bt.window_start_short\">12 Feb</span>.</span>",
+    "facts": [
+     "bt.window_start_short"
+    ],
+    "words": []
+   },
+   "bars": {
+    "return": {
+     "x": 6.8,
+     "y": 69.9,
+     "w": 17.6,
+     "h": 6.5
+    },
+    "fall": {
+     "x": 34.2,
+     "y": 76.4,
+     "w": 17.6,
+     "h": 12.0
+    }
+   }
+  },
+  {
+   "id": "ys-2019",
+   "row_id": "ys-row-2019",
+   "year": {
+    "fact": "bt.year.2019.label",
+    "display": "2019",
+    "known": true
+   },
+   "return": {
+    "fact": "bt.year.2019.return",
+    "display": "+35.2%",
+    "known": true
+   },
+   "fall": {
+    "fact": "bt.year.2019.max_drawdown",
+    "display": "−8.4%",
+    "known": true
+   },
+   "part": {
+    "text": "Full year",
+    "html": "Full year",
+    "full": true
+   },
+   "note": {
+    "html": "<span class=\"ys__note-part\">Full year.</span> <span class=\"ys__note-more\">The shallowest fall of the <span class=\"fact\" data-fact=\"bt.years\">9</span> years.</span>",
+    "facts": [
+     "bt.years"
+    ],
+    "words": [
+     "shallowest_fall"
+    ]
+   },
+   "bars": {
+    "return": {
+     "x": 65.5,
+     "y": 51.4,
+     "w": 17.6,
+     "h": 24.9
+    },
+    "fall": {
+     "x": 92.9,
+     "y": 76.4,
+     "w": 17.6,
+     "h": 5.9
+    }
+   }
+  },
+  {
+   "id": "ys-2020",
+   "row_id": "ys-row-2020",
+   "year": {
+    "fact": "bt.year.2020.label",
+    "display": "2020",
+    "known": true
+   },
+   "return": {
+    "fact": "bt.year.2020.return",
+    "display": "+102.2%",
+    "known": true
+   },
+   "fall": {
+    "fact": "bt.year.2020.max_drawdown",
+    "display": "−18.4%",
+    "known": true
+   },
+   "part": {
+    "text": "Full year",
+    "html": "Full year",
+    "full": true
+   },
+   "note": {
+    "html": "<span class=\"ys__note-part\">Full year.</span> <span class=\"ys__note-more\">The largest return of the <span class=\"fact\" data-fact=\"bt.years\">9</span> years.</span>",
+    "facts": [
+     "bt.years"
+    ],
+    "words": [
+     "largest_return"
+    ]
+   },
+   "bars": {
+    "return": {
+     "x": 124.2,
+     "y": 4.0,
+     "w": 17.6,
+     "h": 72.4
+    },
+    "fall": {
+     "x": 151.6,
+     "y": 76.4,
+     "w": 17.6,
+     "h": 13.0
+    }
+   }
+  },
+  {
+   "id": "ys-2021",
+   "row_id": "ys-row-2021",
+   "year": {
+    "fact": "bt.year.2021.label",
+    "display": "2021",
+    "known": true
+   },
+   "return": {
+    "fact": "bt.year.2021.return",
+    "display": "+13.8%",
+    "known": true
+   },
+   "fall": {
+    "fact": "bt.year.2021.max_drawdown",
+    "display": "−15.6%",
+    "known": true
+   },
+   "part": {
+    "text": "Full year",
+    "html": "Full year",
+    "full": true
+   },
+   "note": {
+    "html": "<span class=\"ys__note-part\">Full year.</span>",
+    "facts": [],
+    "words": []
+   },
+   "bars": {
+    "return": {
+     "x": 182.8,
+     "y": 66.6,
+     "w": 17.6,
+     "h": 9.7
+    },
+    "fall": {
+     "x": 210.2,
+     "y": 76.4,
+     "w": 17.6,
+     "h": 11.0
+    }
+   }
+  },
+  {
+   "id": "ys-2022",
+   "row_id": "ys-row-2022",
+   "year": {
+    "fact": "bt.year.2022.label",
+    "display": "2022",
+    "known": true
+   },
+   "return": {
+    "fact": "bt.year.2022.return",
+    "display": "−14.6%",
+    "known": true
+   },
+   "fall": {
+    "fact": "bt.year.2022.max_drawdown",
+    "display": "−22.1%",
+    "known": true
+   },
+   "part": {
+    "text": "Full year",
+    "html": "Full year",
+    "full": true
+   },
+   "note": {
+    "html": "<span class=\"ys__note-part\">Full year.</span> <span class=\"ys__note-more\">The only year with a loss. The deepest fall of the <span class=\"fact\" data-fact=\"bt.years\">9</span> years.</span>",
+    "facts": [
+     "bt.years"
+    ],
+    "words": [
+     "only_loss",
+     "deepest_fall"
+    ]
+   },
+   "bars": {
+    "return": {
+     "x": 241.5,
+     "y": 76.4,
+     "w": 17.6,
+     "h": 10.3
+    },
+    "fall": {
+     "x": 268.9,
+     "y": 76.4,
+     "w": 17.6,
+     "h": 15.6
+    }
+   }
+  },
+  {
+   "id": "ys-2023",
+   "row_id": "ys-row-2023",
+   "year": {
+    "fact": "bt.year.2023.label",
+    "display": "2023",
+    "known": true
+   },
+   "return": {
+    "fact": "bt.year.2023.return",
+    "display": "+34.9%",
+    "known": true
+   },
+   "fall": {
+    "fact": "bt.year.2023.max_drawdown",
+    "display": "−10.4%",
+    "known": true
+   },
+   "part": {
+    "text": "Full year",
+    "html": "Full year",
+    "full": true
+   },
+   "note": {
+    "html": "<span class=\"ys__note-part\">Full year.</span>",
+    "facts": [],
+    "words": []
+   },
+   "bars": {
+    "return": {
+     "x": 300.2,
+     "y": 51.6,
+     "w": 17.6,
+     "h": 24.7
+    },
+    "fall": {
+     "x": 327.6,
+     "y": 76.4,
+     "w": 17.6,
+     "h": 7.4
+    }
+   }
+  },
+  {
+   "id": "ys-2024",
+   "row_id": "ys-row-2024",
+   "year": {
+    "fact": "bt.year.2024.label",
+    "display": "2024",
+    "known": true
+   },
+   "return": {
+    "fact": "bt.year.2024.return",
+    "display": "+15.2%",
+    "known": true
+   },
+   "fall": {
+    "fact": "bt.year.2024.max_drawdown",
+    "display": "−10.7%",
+    "known": true
+   },
+   "part": {
+    "text": "Full year",
+    "html": "Full year",
+    "full": true
+   },
+   "note": {
+    "html": "<span class=\"ys__note-part\">Full year.</span>",
+    "facts": [],
+    "words": []
+   },
+   "bars": {
+    "return": {
+     "x": 358.8,
+     "y": 65.6,
+     "w": 17.6,
+     "h": 10.8
+    },
+    "fall": {
+     "x": 386.2,
+     "y": 76.4,
+     "w": 17.6,
+     "h": 7.5
+    }
+   }
+  },
+  {
+   "id": "ys-2025",
+   "row_id": "ys-row-2025",
+   "year": {
+    "fact": "bt.year.2025.label",
+    "display": "2025",
+    "known": true
+   },
+   "return": {
+    "fact": "bt.year.2025.return",
+    "display": "+46.4%",
+    "known": true
+   },
+   "fall": {
+    "fact": "bt.year.2025.max_drawdown",
+    "display": "−8.8%",
+    "known": true
+   },
+   "part": {
+    "text": "Full year",
+    "html": "Full year",
+    "full": true
+   },
+   "note": {
+    "html": "<span class=\"ys__note-part\">Full year.</span>",
+    "facts": [],
+    "words": []
+   },
+   "bars": {
+    "return": {
+     "x": 417.5,
+     "y": 43.5,
+     "w": 17.6,
+     "h": 32.9
+    },
+    "fall": {
+     "x": 444.9,
+     "y": 76.4,
+     "w": 17.6,
+     "h": 6.2
+    }
+   }
+  },
+  {
+   "id": "ys-2026",
+   "row_id": "ys-row-2026",
+   "year": {
+    "fact": "bt.year.2026.label",
+    "display": "2026",
+    "known": true
+   },
+   "return": {
+    "fact": "bt.year.2026.return",
+    "display": "+50.2%",
+    "known": true
+   },
+   "fall": {
+    "fact": "bt.year.2026.max_drawdown",
+    "display": "−13.9%",
+    "known": true
+   },
+   "part": {
+    "text": "Part year: to 25 Jun",
+    "html": "Part year: to <span class=\"fact\" data-fact=\"bt.window_end_short\">25 Jun</span>",
+    "full": false
+   },
+   "note": {
+    "html": "<span class=\"ys__note-part\">Part year: to <span class=\"fact\" data-fact=\"bt.window_end_short\">25 Jun</span>.</span> <span class=\"ys__note-more\">The paper record that follows the backtest is on Home and Operations.</span>",
+    "facts": [
+     "bt.window_end_short"
+    ],
+    "words": [
+     "paper_after"
+    ]
+   },
+   "bars": {
+    "return": {
+     "x": 476.2,
+     "y": 40.8,
+     "w": 17.6,
+     "h": 35.6
+    },
+    "fall": {
+     "x": 503.6,
+     "y": 76.4,
+     "w": 17.6,
+     "h": 9.8
+    }
+   }
+  }
+ ],
+ "caption_html": "Backtest, current rules, <span class=\"fact\" data-fact=\"bt.window_start_long\">12 February 2018</span> to <span class=\"fact\" data-fact=\"bt.window_end_long\">25 June 2026</span>, <span class=\"fact\" data-fact=\"bt.years\">9</span> calendar years. For each year: its return and its deepest fall, the largest drop from a high point to a later low within that year, at the same size. Read from the current-rules portfolio backtest (file <span class=\"fact\" data-fact-source=\"bt.year.2018.return\">06e88f8f</span>), run on <span class=\"fact\" data-fact=\"bt.as_of_long\">8 December 2026</span>.",
+ "source": {
+  "id": "backtest-current-rules",
+  "short_hash": "06e88f8f",
+  "rule_set": "Current rules",
+  "written_at": "2026-12-08T20:37:48Z"
+ },
+ "facts_used": [
+  "bt.as_of_long",
+  "bt.window_end_long",
+  "bt.window_end_short",
+  "bt.window_start_long",
+  "bt.window_start_short",
+  "bt.year.2018.label",
+  "bt.year.2018.max_drawdown",
+  "bt.year.2018.return",
+  "bt.year.2019.label",
+  "bt.year.2019.max_drawdown",
+  "bt.year.2019.return",
+  "bt.year.2020.label",
+  "bt.year.2020.max_drawdown",
+  "bt.year.2020.return",
+  "bt.year.2021.label",
+  "bt.year.2021.max_drawdown",
+  "bt.year.2021.return",
+  "bt.year.2022.label",
+  "bt.year.2022.max_drawdown",
+  "bt.year.2022.return",
+  "bt.year.2023.label",
+  "bt.year.2023.max_drawdown",
+  "bt.year.2023.return",
+  "bt.year.2024.label",
+  "bt.year.2024.max_drawdown",
+  "bt.year.2024.return",
+  "bt.year.2025.label",
+  "bt.year.2025.max_drawdown",
+  "bt.year.2025.return",
+  "bt.year.2026.label",
+  "bt.year.2026.max_drawdown",
+  "bt.year.2026.return",
+  "bt.years"
+ ]
+}

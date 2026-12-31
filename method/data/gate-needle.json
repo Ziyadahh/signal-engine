@@ -1,0 +1,814 @@
+{
+ "schema": "signal-engine.gate-needle/2",
+ "dataset": "live",
+ "demo": false,
+ "verified": true,
+ "demo_note": null,
+ "geometry": {
+  "total": 19,
+  "needed": 8,
+  "trending": 10,
+  "book_open": 3
+ },
+ "label": "Assets trending",
+ "today_tag": "Today",
+ "hint": "Drag the needle, or focus it and use the arrow keys, to ask what another count would mean. It returns to today's count when you let go, press Escape or move on.",
+ "hint_id": "gate-needle-hint",
+ "min_now": "0",
+ "max_now": "19",
+ "positions": [
+  {
+   "count": "0",
+   "now": "0",
+   "state": "closed",
+   "today": false,
+   "verdict": "Gate would close",
+   "valuetext": "0 trending, hypothetical: gate would close",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "0"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the whole book would go to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "1",
+   "now": "1",
+   "state": "closed",
+   "today": false,
+   "verdict": "Gate would close",
+   "valuetext": "1 trending, hypothetical: gate would close",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "1"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the whole book would go to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "2",
+   "now": "2",
+   "state": "closed",
+   "today": false,
+   "verdict": "Gate would close",
+   "valuetext": "2 trending, hypothetical: gate would close",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "2"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the whole book would go to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "3",
+   "now": "3",
+   "state": "closed",
+   "today": false,
+   "verdict": "Gate would close",
+   "valuetext": "3 trending, hypothetical: gate would close",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "3"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the whole book would go to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "4",
+   "now": "4",
+   "state": "closed",
+   "today": false,
+   "verdict": "Gate would close",
+   "valuetext": "4 trending, hypothetical: gate would close",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "4"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the whole book would go to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "5",
+   "now": "5",
+   "state": "closed",
+   "today": false,
+   "verdict": "Gate would close",
+   "valuetext": "5 trending, hypothetical: gate would close",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "5"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the whole book would go to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "6",
+   "now": "6",
+   "state": "closed",
+   "today": false,
+   "verdict": "Gate would close",
+   "valuetext": "6 trending, hypothetical: gate would close",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "6"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the whole book would go to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "7",
+   "now": "7",
+   "state": "closed",
+   "today": false,
+   "verdict": "Gate would close",
+   "valuetext": "7 trending, hypothetical: gate would close",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "7"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the whole book would go to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "8",
+   "now": "8",
+   "state": "open",
+   "today": false,
+   "verdict": "Gate would stay open",
+   "valuetext": "8 trending, hypothetical: gate would stay open",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "8"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the book would take up to "
+    },
+    {
+     "t": "3",
+     "f": "rules.top_k"
+    },
+    {
+     "t": " assets, the strongest of all by RSI, and any of them not trending would hand its place to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "9",
+   "now": "9",
+   "state": "open",
+   "today": false,
+   "verdict": "Gate would stay open",
+   "valuetext": "9 trending, hypothetical: gate would stay open",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "9"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the book would take up to "
+    },
+    {
+     "t": "3",
+     "f": "rules.top_k"
+    },
+    {
+     "t": " assets, the strongest of all by RSI, and any of them not trending would hand its place to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "10",
+   "now": "10",
+   "state": "open",
+   "today": true,
+   "verdict": "Gate open",
+   "valuetext": "10 trending, today's count: gate open",
+   "sentence": [
+    {
+     "t": "At the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance the book takes up to "
+    },
+    {
+     "t": "3",
+     "f": "rules.top_k"
+    },
+    {
+     "t": " assets, the strongest of all by RSI, and any of them that is not trending hands its place to the safe haven. Safe haven only since "
+    },
+    {
+     "t": "2 November 2026",
+     "f": "haven.only_since_long"
+    },
+    {
+     "t": "; in the book since "
+    },
+    {
+     "t": "1 October 2026",
+     "f": "haven.since_long"
+    },
+    {
+     "t": "."
+    }
+   ]
+  },
+  {
+   "count": "11",
+   "now": "11",
+   "state": "open",
+   "today": false,
+   "verdict": "Gate would stay open",
+   "valuetext": "11 trending, hypothetical: gate would stay open",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "11"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the book would take up to "
+    },
+    {
+     "t": "3",
+     "f": "rules.top_k"
+    },
+    {
+     "t": " assets, the strongest of all by RSI, and any of them not trending would hand its place to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "12",
+   "now": "12",
+   "state": "open",
+   "today": false,
+   "verdict": "Gate would stay open",
+   "valuetext": "12 trending, hypothetical: gate would stay open",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "12"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the book would take up to "
+    },
+    {
+     "t": "3",
+     "f": "rules.top_k"
+    },
+    {
+     "t": " assets, the strongest of all by RSI, and any of them not trending would hand its place to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "13",
+   "now": "13",
+   "state": "open",
+   "today": false,
+   "verdict": "Gate would stay open",
+   "valuetext": "13 trending, hypothetical: gate would stay open",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "13"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the book would take up to "
+    },
+    {
+     "t": "3",
+     "f": "rules.top_k"
+    },
+    {
+     "t": " assets, the strongest of all by RSI, and any of them not trending would hand its place to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "14",
+   "now": "14",
+   "state": "open",
+   "today": false,
+   "verdict": "Gate would stay open",
+   "valuetext": "14 trending, hypothetical: gate would stay open",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "14"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the book would take up to "
+    },
+    {
+     "t": "3",
+     "f": "rules.top_k"
+    },
+    {
+     "t": " assets, the strongest of all by RSI, and any of them not trending would hand its place to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "15",
+   "now": "15",
+   "state": "open",
+   "today": false,
+   "verdict": "Gate would stay open",
+   "valuetext": "15 trending, hypothetical: gate would stay open",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "15"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the book would take up to "
+    },
+    {
+     "t": "3",
+     "f": "rules.top_k"
+    },
+    {
+     "t": " assets, the strongest of all by RSI, and any of them not trending would hand its place to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "16",
+   "now": "16",
+   "state": "open",
+   "today": false,
+   "verdict": "Gate would stay open",
+   "valuetext": "16 trending, hypothetical: gate would stay open",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "16"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the book would take up to "
+    },
+    {
+     "t": "3",
+     "f": "rules.top_k"
+    },
+    {
+     "t": " assets, the strongest of all by RSI, and any of them not trending would hand its place to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "17",
+   "now": "17",
+   "state": "open",
+   "today": false,
+   "verdict": "Gate would stay open",
+   "valuetext": "17 trending, hypothetical: gate would stay open",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "17"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the book would take up to "
+    },
+    {
+     "t": "3",
+     "f": "rules.top_k"
+    },
+    {
+     "t": " assets, the strongest of all by RSI, and any of them not trending would hand its place to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "18",
+   "now": "18",
+   "state": "open",
+   "today": false,
+   "verdict": "Gate would stay open",
+   "valuetext": "18 trending, hypothetical: gate would stay open",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "18"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the book would take up to "
+    },
+    {
+     "t": "3",
+     "f": "rules.top_k"
+    },
+    {
+     "t": " assets, the strongest of all by RSI, and any of them not trending would hand its place to the safe haven."
+    }
+   ]
+  },
+  {
+   "count": "19",
+   "now": "19",
+   "state": "open",
+   "today": false,
+   "verdict": "Gate would stay open",
+   "valuetext": "19 trending, hypothetical: gate would stay open",
+   "sentence": [
+    {
+     "t": "Hypothetical: if "
+    },
+    {
+     "n": "19"
+    },
+    {
+     "t": " were trending at the "
+    },
+    {
+     "t": "monthly",
+     "f": "rules.rebalance_frequency"
+    },
+    {
+     "t": " rebalance, the book would take up to "
+    },
+    {
+     "t": "3",
+     "f": "rules.top_k"
+    },
+    {
+     "t": " assets, the strongest of all by RSI, and any of them not trending would hand its place to the safe haven."
+    }
+   ]
+  }
+ ],
+ "returned": [
+  {
+   "t": "Returned to today's count: "
+  },
+  {
+   "t": "10",
+   "f": "gate.trending"
+  },
+  {
+   "t": " of "
+  },
+  {
+   "t": "19",
+   "f": "gate.total"
+  },
+  {
+   "t": " trending, gate "
+  },
+  {
+   "t": "open",
+   "f": "gate.state"
+  },
+  {
+   "t": "."
+  }
+ ],
+ "facts": {
+  "gate.needed": {
+   "value": 8,
+   "display": "8",
+   "unit": "count",
+   "certainty": "Paper",
+   "label": "Trending assets needed to open the gate",
+   "unknown_reason": null,
+   "source": {
+    "id": "state-pull",
+    "short_hash": "69966776"
+   }
+  },
+  "gate.state": {
+   "value": "open",
+   "display": "open",
+   "unit": "text",
+   "certainty": "Paper",
+   "label": "The gate at the latest entry",
+   "unknown_reason": null,
+   "source": {
+    "id": "state-pull",
+    "short_hash": "69966776"
+   }
+  },
+  "gate.total": {
+   "value": 19,
+   "display": "19",
+   "unit": "count",
+   "certainty": "Paper",
+   "label": "Assets in the universe",
+   "unknown_reason": null,
+   "source": {
+    "id": "state-pull",
+    "short_hash": "69966776"
+   }
+  },
+  "gate.trending": {
+   "value": 10,
+   "display": "10",
+   "unit": "count",
+   "certainty": "Paper",
+   "label": "Assets trending",
+   "unknown_reason": null,
+   "source": {
+    "id": "state-pull",
+    "short_hash": "69966776"
+   }
+  },
+  "haven.only_since_long": {
+   "value": "2026-11-02",
+   "display": "2 November 2026",
+   "unit": "date",
+   "certainty": "Paper",
+   "label": "First day of the current run with only the safe haven held",
+   "unknown_reason": null,
+   "source": {
+    "id": "state-pull",
+    "short_hash": "69966776"
+   }
+  },
+  "haven.since_long": {
+   "value": "2026-10-01",
+   "display": "1 October 2026",
+   "unit": "date",
+   "certainty": "Paper",
+   "label": "First day of the current run with the safe haven in the book",
+   "unknown_reason": null,
+   "source": {
+    "id": "state-pull",
+    "short_hash": "69966776"
+   }
+  },
+  "rules.gate_fraction": {
+   "value": 0.4,
+   "display": "40%",
+   "unit": "percent",
+   "certainty": "Rule",
+   "label": "Share of assets that must trend for the gate to open",
+   "unknown_reason": null,
+   "source": {
+    "id": "rule-consensus-gate",
+    "short_hash": "ce2f1225"
+   }
+  },
+  "rules.gate_minimum": {
+   "value": 4,
+   "display": "4",
+   "unit": "count",
+   "certainty": "Rule",
+   "label": "Fewest trending assets that can ever open the gate",
+   "unknown_reason": null,
+   "source": {
+    "id": "rule-consensus-gate",
+    "short_hash": "ce2f1225"
+   }
+  },
+  "rules.rebalance_frequency": {
+   "value": "monthly",
+   "display": "monthly",
+   "unit": "text",
+   "certainty": "Rule",
+   "label": "Rebalance frequency",
+   "unknown_reason": null,
+   "source": {
+    "id": "backtest-current-rules",
+    "short_hash": "06e88f8f"
+   }
+  },
+  "rules.top_k": {
+   "value": 3,
+   "display": "3",
+   "unit": "count",
+   "certainty": "Rule",
+   "label": "Assets held at most",
+   "unknown_reason": null,
+   "source": {
+    "id": "backtest-current-rules",
+    "short_hash": "06e88f8f"
+   }
+  },
+  "today.date_long": {
+   "value": "2026-12-30",
+   "display": "30 December 2026",
+   "unit": "date",
+   "certainty": "Paper",
+   "label": "Signal day of the latest entry",
+   "unknown_reason": null,
+   "source": {
+    "id": "state-pull",
+    "short_hash": "69966776"
+   }
+  }
+ },
+ "source": {
+  "dataset": "live",
+  "offers": [
+   "gate_today",
+   "book",
+   "rules"
+  ],
+  "fact_ids": [
+   "gate.needed",
+   "gate.state",
+   "gate.total",
+   "gate.trending",
+   "haven.only_since_long",
+   "haven.since_long",
+   "rules.gate_fraction",
+   "rules.gate_minimum",
+   "rules.rebalance_frequency",
+   "rules.top_k",
+   "today.date_long"
+  ]
+ }
+}

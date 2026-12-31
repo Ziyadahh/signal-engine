@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="no-js" data-theme="day" data-surface="site" data-page="proof">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39; &#39;sha256-QXeEiMkprXNBMYC4k2lbLS1MgIHhka8RrnLfVpUn4XM=&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; media-src &#39;self&#39;; connect-src &#39;self&#39;; manifest-src &#39;self&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;; object-src &#39;none&#39;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>How it is proved, Signal Engine</title>
+<meta name="description" content="The path of one figure from its file to the page, what each gate printed when a fault was planted, what is still open, and what the record does not hold.">
+<link rel="canonical" href="https://ziyadahh.github.io/signal-engine/proof/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Engine">
+<meta property="og:title" content="How it is proved, Signal Engine">
+<meta property="og:description" content="The path of one figure from its file to the page, what each gate printed when a fault was planted, what is still open, and what the record does not hold.">
+<meta property="og:url" content="https://ziyadahh.github.io/signal-engine/proof/">
+<meta property="og:image" content="https://ziyadahh.github.io/signal-engine/share/twenty-one-days.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One dollar in three books, each set on every one of 21 trading days of a month. By the engine’s rules it became 4.08 to 14.03, by the plainest rule 4.92 to 5.87, in a fixed mix 5.42 to 6.07. The 19 names were chosen later, and for each unit of risk the rules were behind the fixed mix on 16 of those days." data-facts="days.n days.rules.low.dollar days.rules.high.dollar days.plain.low.dollar days.plain.high.dollar days.mix.low.dollar days.mix.high.dollar days.names days.ahead.mix_rules.sharpe">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var d=document.documentElement,p=false,r=false;d.classList.remove('no-js');d.classList.add('js');try{var t=localStorage.getItem('se-theme');if(t==='day'||t==='night')d.setAttribute('data-theme',t);p=localStorage.getItem('se-motion')==='paused';}catch(e){}if(p)d.setAttribute('data-motion','paused');r=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);if(!p&&!r){d.classList.add('entrance');try{if(d.getAttribute('data-page')==='home'&&!sessionStorage.getItem('se-set')){d.classList.add('set-entry');sessionStorage.setItem('se-set','1');}}catch(e){}}})();</script>
+<link rel="icon" href="/signal-engine/icon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="/signal-engine/assets/main-kfzcqvku.js"></script>
+  <link rel="stylesheet" crossorigin href="/signal-engine/assets/main-kuznnkzt.css">
+  <link rel="preload" as="font" type="font/woff2" href="/signal-engine/assets/source-serif-4-latin-opsz-normal-ghncpnzz.woff2" crossorigin="">
+  <link rel="preload" as="font" type="font/woff2" href="/signal-engine/assets/atkinson-hyperlegible-next-latin-wght-normal-fqkivngj.woff2" crossorigin="">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="wordmark" href="/signal-engine/"><svg class="mark" viewBox="4 2 16 20" fill="currentColor" aria-hidden="true" focusable="false"><polygon points="4,2 20,2 20,7 10.5,7 10.5,14 4,14"/><polygon points="4,22 20,22 20,10 13.5,10 13.5,17 4,17"/></svg><span class="wordmark__name">Signal Engine</span></a>
+    <nav class="masthead__nav" aria-label="Pages"><ul class="masthead__links" role="list"><li><a href="/signal-engine/">Today</a></li><li><a href="/signal-engine/method/">Method</a></li><li><a href="/signal-engine/evidence/">Evidence</a></li><li><a href="/signal-engine/operations/">Operations</a></li><li><a href="/signal-engine/desk/">Desk</a></li><li><a href="/signal-engine/proof/" aria-current="page">Proof</a></li></ul></nav>
+    <a class="button masthead__check" href="/signal-engine/evidence/#check-a-number" data-lookup-open>Check a number</a>
+    <div class="masthead__controls needs-js" role="group" aria-label="Display"><button type="button" class="control control--pref" data-theme-toggle title="Reading room: switches the page to the night theme" data-name-other="Day" data-hint-other="Switches the page back to the day theme">Night</button><button type="button" class="control control--pref" data-motion-toggle title="Stops every moving figure on the site" data-name-other="Resume motion" data-hint-other="Lets the figures on the site move again">Pause motion</button></div>
+    <details class="masthead__more needs-js"><summary>Display</summary><div class="masthead__more-body" role="group" aria-label="Display"><button type="button" class="control control--pref" data-theme-toggle title="Reading room: switches the page to the night theme" data-name-other="Day" data-hint-other="Switches the page back to the day theme">Night</button><button type="button" class="control control--pref" data-motion-toggle title="Stops every moving figure on the site" data-name-other="Resume motion" data-hint-other="Lets the figures on the site move again">Pause motion</button></div></details>
+  </div>
+</header>
+<div class="status-line" role="region" aria-label="Status">
+  <p class="status-line__text wrap"><span class="status-line__item status-line__item--paper"><strong>Paper accounts only.</strong></span><span class="status-line__item status-line__item--entry">Entry of <span class="fact" data-fact="today.date_full">Wednesday 30 December 2026</span>, set from the <span class="fact" data-fact="today.run_slot_et">17:00</span> ET run.</span><span class="status-line__item status-line__item--gate">Gate open: <span class="nobr"><span class="fact" data-fact="gate.trending">10</span> of <span class="fact" data-fact="gate.total">19</span></span> trending, <span class="nobr"><span class="fact" data-fact="gate.needed">8</span> needed</span>.</span><span class="status-line__item status-line__item--outage"><span class="visually-hidden">Fault: </span><span class="nobr"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg>IBKR</span> paper lane of <span class="fact" data-fact="names.p1">P1 (Momentum)</span> stopped since <span class="fact" data-fact="lane.p1-ibkr.since_short">28 Oct</span>.</span></p>
+</div>
+<main id="content" tabindex="-1">
+<div class="page page--chapter page--proof">
+<section class="section section--intro section--chapter" aria-labelledby="chapter-title">
+  <div class="grid">
+    <div class="col-prose">
+      <h1 class="display chapter__title" id="chapter-title">No figure here is typed.</h1>
+      <p class="statement chapter__standfirst">A program reads every figure on this site from a file, or works it out from one. Gates read every built page, and the one command that makes the folder for publishing makes none when a gate refuses. This page walks the path of one figure, shows what the gates say when somebody cheats, and lists what is still open.</p>
+      <p class="text chapter__text">For readers who build things themselves.</p>
+    </div>
+    <aside class="proof-hero" aria-label="One planted fault, and what the gate printed" data-certainty="Recorded run">
+  <p class="proof-hero__title">A digit typed by hand</p>
+  <p class="note proof-hero__planted">In a copy of the built site, the last digit of the deepest fall on Home was typed one higher. The digit audit read the copy and printed:</p>
+  <p class="proof-hero__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.digits.said">index.html: data-fact=&quot;bt.max_drawdown&quot; shows &quot;−22.3%&quot; but the fact reads &quot;−22.2%&quot;</span></code></p>
+  <p class="note proof-hero__more"><strong>Recorded run, <span class="fact" data-fact="proof.faults.date_long">31 December 2026</span>.</strong> <a href="#gates">Every gate, with its planted fault</a>.</p>
+</aside><nav class="contents col-note" aria-labelledby="proof-contents-title">
+  <h2 class="contents__title" id="proof-contents-title">On this page</h2>
+  <ul class="contents__list" role="list"><li><a href="#path">The path of one number</a></li><li><a href="#typed">A digit typed by hand</a></li><li><a href="#gates">Every gate, and what it refuses</a></li><li><a href="#seal">The last seal</a></li><li><a href="#readers">What language models found</a></li><li><a href="#engine">And the engine itself?</a></li><li><a href="#not-held">What this record does not hold yet</a></li></ul>
+</nav><div class="col-prose"><p class="note chapter__link proof-source"><a href="https://github.com/Ziyadahh/signal-engine" data-source-code>Open-source tools</a> from the same system are tested the same way, with faults planted on purpose.</p></div>
+  </div>
+</section>
+<section class="section section--band section--chapter-part" id="path" aria-labelledby="path-title" data-certainty="Backtest">
+  <div class="grid">
+    <div class="col-prose">
+      <h2 class="title" id="path-title">The path of one number</h2>
+      <p class="lede">The deepest fall of the backtest, <span class="fact" data-fact="bt.max_drawdown">−22.2%</span>, as Home prints it. Six stations lie between the file and the page.</p>
+      
+    </div>
+    <aside class="margin-note col-note" aria-label="What to look for">
+  <p><strong>What to look for.</strong> No station holds a figure of its own. Each takes the one before it, and the last is the text a reader sees.</p>
+</aside>
+    <figure class="chapter-figure col-full proof-figure proof-path" id="proof-path" aria-labelledby="proof-path-title">
+  <h3 class="frame__title" id="proof-path-title">From the file to the page</h3>
+  <p class="note frame__certainty"><strong>Backtest, to <span class="fact" data-fact="bt.window_end_long">25 June 2026</span>.</strong></p>
+  <ol class="proof-path__list" role="list">
+    <li class="proof-path__station">
+      <p class="proof-path__label">The file</p>
+      <p class="proof-path__value"><span class="fact fact--prose" data-fact="src.id.backtest-current-rules">Backtest of the current rules</span>, file <code><span class="fact" data-fact="src.hash.06e88f8f">06e88f8f</span></code></p>
+      <p class="note proof-path__note">A page names a source by a plain name and the short hash of its bytes, never by a path.</p>
+    </li>
+    <li class="proof-path__station">
+      <p class="proof-path__label">The place in the file</p>
+      <p class="proof-path__value"><code>/metrics/max_drawdown</code></p>
+      <p class="note proof-path__note">A pointer into the file’s own structure.</p>
+    </li>
+    <li class="proof-path__station">
+      <p class="proof-path__label">As the file holds it</p>
+      <p class="proof-path__value"><code><span class="fact" data-fact="proof.path.raw">0.22234175243180337</span></code></p>
+      <p class="note proof-path__note">Every digit the file wrote, before any rule.</p>
+    </li>
+    <li class="proof-path__station">
+      <p class="proof-path__label">The rule that turns it into text</p>
+      <p class="proof-path__value">Written as a fall: whatever its sign in the file, it is made negative. Set as a percentage with one decimal and its sign.</p>
+      <p class="note proof-path__note">One closed list of such rules; a figure that needs another stops the build.</p>
+    </li>
+    <li class="proof-path__station">
+      <p class="proof-path__label">The text</p>
+      <p class="proof-path__value"><span class="figure proof-path__figure"><span class="fact" data-fact="bt.max_drawdown">−22.2%</span></span></p>
+      <p class="note proof-path__note">This text, and no other, may stand wherever a page names this figure.</p>
+    </li>
+    <li class="proof-path__station proof-path__station--last">
+      <p class="proof-path__label">Where it stands</p>
+      <p class="proof-path__value"><a href="/signal-engine/#records">Home, in the row of the backtest, under “Deepest fall”</a>; in the register, under the name <code>bt.max_drawdown</code>: <a href="/signal-engine/evidence/#check-a-number" data-lookup-open data-lookup-query="bt.max_drawdown">Check a number</a>.</p>
+      <p class="note proof-path__note">The same figure, by the same name, in the register every reader can download.</p>
+    </li>
+  </ol>
+  <figcaption class="note chapter-figure__caption">Each time the pipeline writes the figures, it reads every one of them from its file again, by its pointer and its rule, and stops when one differs from what it wrote. The command that makes a release runs the pipeline first; the digit audit then holds every built page to those figures.</figcaption>
+  <p class="note source-note">Source: <span class="fact fact--prose" data-fact="src.id.backtest-current-rules">Backtest of the current rules</span>, file <code><span class="fact" data-fact="src.hash.06e88f8f">06e88f8f</span></code>.</p>
+</figure>
+  </div>
+</section><section class="section section--chapter-part" id="typed" aria-labelledby="typed-title" data-certainty="Recorded run">
+  <div class="grid">
+    <div class="col-prose">
+      <h2 class="title" id="typed-title">A digit typed by hand</h2>
+      <p class="lede">Twice, each time in a scratch copy: once into a sentence of the site’s own words, once into a page that was already built.</p>
+      
+    </div>
+    <aside class="margin-note col-note" aria-label="What the squares are">
+  <p><strong>What the squares are.</strong> This page passes the same gates. Where a gate repeats a word the site never prints, a square stands for each of its letters.</p>
+  <p>A gate marks a line of failure with a word of its own, set in capitals. Here the red diamond stands in that place.</p>
+</aside>
+    <div class="col-full proof-pair proof-pair--wide">
+<figure class="chapter-figure proof-figure" id="proof-typed-words" aria-labelledby="proof-typed-words-title">
+  <h3 class="frame__title" id="proof-typed-words-title">Typed into the words: what the build printed</h3>
+  <p class="note frame__certainty" data-certainty="Recorded run"><strong>Recorded run, <span class="fact" data-fact="proof.faults.date_long">31 December 2026</span>.</strong></p>
+  <p class="note proof-planted">In a copy of the sources, “every weekday” in Home’s opening sentence was retyped as a count of days with a digit. The build was run over the copy.</p>
+  <dl class="proof-out">
+    <div class="proof-out__row proof-out__row--fault"><dt class="proof-out__when">The build</dt><dd class="proof-out__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.typed.said">home deck 0.entry.standfirst: digit outside a placeholder in &quot;Signal Engine is a rule-based engine paper-traded in separate sleeves, each with rules of its own. One of them, {{fact:names.p1}}, follows the trend across {{fact:rules.universe_n}} assets and runs on paper 5 days a week. Every figure here comes from a file or is worked out from one, and its note says which.&quot;. Numbers and dates must arrive as facts, {{fact:id}}.</span></code></dd></div>
+  </dl>
+  <p class="note source-note">Source: <span class="fact fact--prose" data-fact="src.id.proof-faults">Recorded run of the planted faults</span>, file <code><span class="fact" data-fact="src.hash.eb6e7f91">eb6e7f91</span></code>.</p>
+</figure>
+<div class="proof-prose proof-pair__side"><p class="text">A sentence may hold a figure only as the name of a fact. The build read the sentence, found a digit that was no such name, and stopped: no page was made.</p></div>
+</div>
+<div class="col-full proof-pair proof-pair--wide">
+<figure class="chapter-figure proof-figure" id="proof-typed" aria-labelledby="proof-typed-title">
+  <h3 class="frame__title" id="proof-typed-title">Typed into a built page: what the digit audit printed</h3>
+  <p class="note frame__certainty" data-certainty="Recorded run"><strong>Recorded run, <span class="fact" data-fact="proof.faults.date_long">31 December 2026</span>.</strong></p>
+  <p class="note proof-planted">In a copy of the built site, the last digit of the deepest fall on Home was typed one higher. The digit audit read the copy.</p>
+  <dl class="proof-out">
+    <div class="proof-out__row"><dt class="proof-out__when">Untouched copy</dt><dd class="proof-out__line"><code class="proof-said"><span class="fact" data-fact="proof.fault.digits.clean">digit audit: ok</span></code></dd></div>
+    <div class="proof-out__row proof-out__row--fault"><dt class="proof-out__when">Planted fault</dt><dd class="proof-out__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.digits.said">index.html: data-fact=&quot;bt.max_drawdown&quot; shows &quot;−22.3%&quot; but the fact reads &quot;−22.2%&quot;</span></code></dd></div>
+  </dl>
+  <p class="note source-note">Source: <span class="fact fact--prose" data-fact="src.id.proof-faults">Recorded run of the planted faults</span>, file <code><span class="fact" data-fact="src.hash.eb6e7f91">eb6e7f91</span></code>.</p>
+</figure>
+<div class="proof-prose proof-pair__side"><p class="text">The audit holds every digit a reader can see or hear to the fact it is printed from: text, titles and labels read aloud, what a search answers, what a slider says, the value of a field, the number a list starts at, a sign that stands for a number, such as a half or a raised two, and a digit a style sheet writes. The figure on the page and the figure in the register differed, so the check failed. The command that makes a release runs this check and stops at the first gate that fails: no release folder is made from such a copy.</p><p class="text">What the audit does not read: the scripts of a page, and a number written as a word. A figure typed into a script passes it, and so does a sentence that spells a count out in letters: no program knows a number by its word.</p></div>
+</div>
+  </div>
+</section><section class="section section--band section--chapter-part" id="gates" aria-labelledby="gates-title" data-certainty="Recorded run">
+  <div class="grid">
+    <div class="col-prose">
+      <h2 class="title" id="gates-title">Every gate, and what it refuses</h2>
+      <p class="lede"><span class="fact" data-fact="proof.gates.n">11</span> gates read a build, in this order. Each was handed one planted fault in a scratch copy of the sample site, and each refused it.</p>
+      
+    </div>
+    
+    <figure class="chapter-figure col-full proof-figure proof-ledger" id="proof-gates" aria-labelledby="proof-gates-title">
+  <h3 class="frame__title" id="proof-gates-title">One planted fault a gate, and the line it printed</h3>
+  <p class="note frame__certainty" data-certainty="Recorded run"><strong>Recorded run, <span class="fact" data-fact="proof.faults.date_long">31 December 2026</span>.</strong></p>
+  <p class="note proof-ledger__head">The faults were planted in the build of the sample data, which the programs call demo. Where a gate repeats a word the site never prints, a square stands for each of its letters.</p>
+  <ol class="proof-ledger__list" role="list"><li class="proof-gate" id="gate-tokens">
+      <h4 class="proof-gate__name">Tokens and contrast</h4>
+      <dl class="proof-gate__words">
+        <div><dt>Refuses</dt><dd>A style sheet that is not the one the brand’s tokens generate, and a pair of text and ground under its stated contrast.</dd></div>
+        <div><dt>Planted</dt><dd>One text colour made paler in a copy of the tokens, and the style sheet made from them again.</dd></div>
+      </dl>
+      <dl class="proof-out">
+    <div class="proof-out__row"><dt class="proof-out__when">Untouched copy</dt><dd class="proof-out__line"><code class="proof-said"><span class="fact" data-fact="proof.fault.tokens.clean">tokens: ok</span></code></dd></div>
+    <div class="proof-out__row proof-out__row--fault"><dt class="proof-out__when">Planted fault</dt><dd class="proof-out__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.tokens.said">day text-3 on ground: 1.49 is under the minimum 4.5</span></code> <span class="proof-out__more">The first of <span class="fact" data-fact="proof.fault.tokens.lines">6</span> lines.</span></dd></div>
+  </dl>
+    </li><li class="proof-gate" id="gate-fonts">
+      <h4 class="proof-gate__name">Typefaces</h4>
+      <dl class="proof-gate__words">
+        <div><dt>Refuses</dt><dd>A file of the sans face that holds the digits without figures of equal width, a build with no such file, and fallback faces measured for another font.</dd></div>
+        <div><dt>Planted</dt><dd>The files of the sans face that hold the digits, taken out of the folder.</dd></div>
+      </dl>
+      <dl class="proof-out">
+    <div class="proof-out__row"><dt class="proof-out__when">Untouched copy</dt><dd class="proof-out__line"><code class="proof-said"><span class="fact" data-fact="proof.fault.fonts.clean">fonts: ok</span></code></dd></div>
+    <div class="proof-out__row proof-out__row--fault"><dt class="proof-out__when">Planted fault</dt><dd class="proof-out__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.fonts.said">no shipped Atkinson file maps the digits</span></code></dd></div>
+  </dl>
+    </li><li class="proof-gate" id="gate-head">
+      <h4 class="proof-gate__name">Head and policy</h4>
+      <dl class="proof-gate__words">
+        <div><dt>Refuses</dt><dd>A page whose line for search engines is not the one the owner’s switch asks for, or a page for wrong addresses that lets itself be listed; a page without a strict content policy, with an inline style or handler, or with a script its policy does not admit by hash; and a page that leaves out what a shared link shows: its own address, its title, its words and the site’s one picture.</dd></div>
+        <div><dt>Planted</dt><dd>That line, taken out of Home.</dd></div>
+      </dl>
+      <dl class="proof-out">
+    <div class="proof-out__row"><dt class="proof-out__when">Untouched copy</dt><dd class="proof-out__line"><code class="proof-said"><span class="fact" data-fact="proof.fault.head.clean">head and policy: ok</span></code></dd></div>
+    <div class="proof-out__row proof-out__row--fault"><dt class="proof-out__when">Planted fault</dt><dd class="proof-out__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.head.said">index.html: missing &lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;</span></code></dd></div>
+  </dl>
+    </li><li class="proof-gate" id="gate-digits">
+      <h4 class="proof-gate__name">Digit audit</h4>
+      <dl class="proof-gate__words">
+        <div><dt>Refuses</dt><dd>A digit a reader can see or hear that does not stand inside a fact, a fact shown with another text than its own, a digit written by a style sheet, a picture typed into an address, and a register for download that says something else than the build’s own, or holds another number of figures than the pages say. It does not read scripts.</dd></div>
+        <div><dt>Planted</dt><dd>The last digit of the deepest fall on Home, typed one higher.</dd></div>
+      </dl>
+      <p class="note proof-gate__above">Its line stands above, under <a href="#proof-typed">Typed into a built page: what the digit audit printed</a>.</p>
+    </li><li class="proof-gate" id="gate-words">
+      <h4 class="proof-gate__name">Words and identifiers</h4>
+      <dl class="proof-gate__words">
+        <div><dt>Refuses</dt><dd>A word this site never uses, a host name, an address, a number shaped like an account, a capital word off its short list, and the symbol of an asset outside a backtest or a rule: on every page, in every file that reads as text, in every file’s name and in the whole of every script.</dd></div>
+        <div><dt>Planted</dt><dd>One such word, added to Home’s footer.</dd></div>
+      </dl>
+      <dl class="proof-out">
+    <div class="proof-out__row"><dt class="proof-out__when">Untouched copy</dt><dd class="proof-out__line"><code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.words.clean">words and identifiers: ok</span></code></dd></div>
+    <div class="proof-out__row proof-out__row--fault"><dt class="proof-out__when">Planted fault</dt><dd class="proof-out__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.words.said">index.html text: banned &quot;<span class="proof-mask" role="img" aria-label="a word the gates refuse"><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span></span>&quot; (the paper record is never called <span class="proof-mask" role="img" aria-label="a word the gates refuse"><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span></span>) in &quot;Paper accounts only. Not investment advice. <span class="proof-mask" role="img" aria-label="a word the gates refuse"><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span></span>.&quot;</span></code></dd></div>
+  </dl>
+    </li><li class="proof-gate" id="gate-links">
+      <h4 class="proof-gate__name">Links and origins</h4>
+      <dl class="proof-gate__words">
+        <div><dt>Refuses</dt><dd>A link to no built page or to no heading on it, an id used twice on a page, a reference by id that points at nothing, a script that names a file the build does not hold, and anything loaded from another origin.</dd></div>
+        <div><dt>Planted</dt><dd>One link on Home, pointed at a page that does not exist.</dd></div>
+      </dl>
+      <dl class="proof-out">
+    <div class="proof-out__row"><dt class="proof-out__when">Untouched copy</dt><dd class="proof-out__line"><code class="proof-said"><span class="fact" data-fact="proof.fault.links.clean">links and origins: ok</span></code></dd></div>
+    <div class="proof-out__row proof-out__row--fault"><dt class="proof-out__when">Planted fault</dt><dd class="proof-out__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.links.said">index.html: &lt;a href=&quot;/methods/&quot;&gt; does not resolve to a built file</span></code></dd></div>
+  </dl>
+    </li><li class="proof-gate" id="gate-floor">
+      <h4 class="proof-gate__name">Private data floor</h4>
+      <dl class="proof-gate__words">
+        <div><dt>Refuses</dt><dd>Any symbol of the owner’s private file in any text file of the build; a picture or a film the pipeline’s lists do not name, and a film whose list does not say whose prices it shows; a level of a data vendor at any step, a day’s, a week’s or a month’s, written, drawn or told as changes; five words in a row that a language model of the desk wrote; the readings of a paper account, or a line of one drawn on more days than one a week and that of its deepest reading, or finer than in whole percent; a path of a computer; packed text that no rule can read; and the two settings of the ranking that are not shown, together with any curve of an asset’s strength and the height of the ranking’s line in a drawing. It says where, never which.</dd></div>
+        <div><dt>Planted</dt><dd>A symbol of a planted owner file, written into Home.</dd></div>
+      </dl>
+      <dl class="proof-out">
+    <div class="proof-out__row"><dt class="proof-out__when">Untouched copy</dt><dd class="proof-out__line"><code class="proof-said"><span class="fact" data-fact="proof.fault.floor.clean">floor: ok</span></code></dd></div>
+    <div class="proof-out__row proof-out__row--fault"><dt class="proof-out__when">Planted fault</dt><dd class="proof-out__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.floor.said">index.html: names a symbol from the private snapshot</span></code></dd></div>
+  </dl>
+    </li><li class="proof-gate" id="gate-deploy">
+      <h4 class="proof-gate__name">Deploy folder</h4>
+      <dl class="proof-gate__words">
+        <div><dt>Refuses</dt><dd>A file that names source paths, such as a build manifest or a source map; a file of a kind no page loads, and a hidden file; data published for a page that does not show it; and a table file that no page names.</dd></div>
+        <div><dt>Planted</dt><dd>A source map, left in the folder.</dd></div>
+      </dl>
+      <dl class="proof-out">
+    <div class="proof-out__row"><dt class="proof-out__when">Untouched copy</dt><dd class="proof-out__line"><code class="proof-said"><span class="fact" data-fact="proof.fault.deploy.clean">deploy folder: ok</span></code></dd></div>
+    <div class="proof-out__row proof-out__row--fault"><dt class="proof-out__when">Planted fault</dt><dd class="proof-out__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.deploy.said">assets/main.js.map: a source map in the deployable folder (it names source paths)</span></code></dd></div>
+  </dl>
+    </li><li class="proof-gate" id="gate-size">
+      <h4 class="proof-gate__name">Size budgets</h4>
+      <dl class="proof-gate__words">
+        <div><dt>Refuses</dt><dd>A page whose script or first load is over its budget, a drawing library over its own, and that library in any page’s first load.</dd></div>
+        <div><dt>Planted</dt><dd>The drawing library, put into Home’s first load.</dd></div>
+      </dl>
+      <dl class="proof-out">
+    <div class="proof-out__row"><dt class="proof-out__when">Untouched copy</dt><dd class="proof-out__line"><code class="proof-said"><span class="fact" data-fact="proof.fault.size.clean">size budgets: ok</span></code></dd></div>
+    <div class="proof-out__row proof-out__row--fault"><dt class="proof-out__when">Planted fault</dt><dd class="proof-out__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.size.said">index.html: the 3D chunk assets/three-parts-bfusmcqx.js is in the page&#39;s first load</span></code></dd></div>
+  </dl>
+    </li><li class="proof-gate" id="gate-film">
+      <h4 class="proof-gate__name">Film</h4>
+      <dl class="proof-gate__words">
+        <div><dt>Refuses</dt><dd>A film the pipeline’s list does not name, or whose list does not say whose prices it shows; one that starts by itself, loops, loads before play is pressed, or stands without controls, without its still, without its captions or without its words as page text; captions that say something else than those words; a script that loads a film, or starts one without a press; a film named by anything but its own player; and words in the film’s own file that the gate does not know.</dd></div>
+        <div><dt>Planted</dt><dd>The film on the desk page, told to start by itself.</dd></div>
+      </dl>
+      <dl class="proof-out">
+    <div class="proof-out__row"><dt class="proof-out__when">Untouched copy</dt><dd class="proof-out__line"><code class="proof-said"><span class="fact" data-fact="proof.fault.film.clean">film: ok</span></code></dd></div>
+    <div class="proof-out__row proof-out__row--fault"><dt class="proof-out__when">Planted fault</dt><dd class="proof-out__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.film.said">desk/index.html: &lt;video src=&quot;/assets/desk_wide-nljrelsc.mp4&quot;&gt; has autoplay</span></code></dd></div>
+  </dl>
+    </li><li class="proof-gate" id="gate-effects">
+      <h4 class="proof-gate__name">Effects</h4>
+      <dl class="proof-gate__words">
+        <div><dt>Refuses</dt><dd>A moving figure whose folder lacks its still view, its test or its notes, and a drawing in the repository that is not what the pipeline writes today.</dd></div>
+        <div><dt>Planted</dt><dd>One word, changed in a still view the pipeline wrote.</dd></div>
+      </dl>
+      <dl class="proof-out">
+    <div class="proof-out__row"><dt class="proof-out__when">Untouched copy</dt><dd class="proof-out__line"><code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.effects.clean">effect twenty-one-days (demo): ok</span></code></dd></div>
+    <div class="proof-out__row proof-out__row--fault"><dt class="proof-out__when">Planted fault</dt><dd class="proof-out__line"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.fault.effects.said">not what this program writes now: fallback.html</span></code> <span class="proof-out__more">The first of <span class="fact" data-fact="proof.fault.effects.lines">2</span> lines.</span></dd></div>
+  </dl>
+    </li></ol>
+  <p class="note source-note">Source: <span class="fact fact--prose" data-fact="src.id.proof-faults">Recorded run of the planted faults</span>, file <code><span class="fact" data-fact="src.hash.eb6e7f91">eb6e7f91</span></code>.</p>
+</figure>
+<figure class="chapter-figure col-full proof-figure proof-own" id="proof-own-tests" aria-labelledby="proof-own-tests-title">
+  <h3 class="frame__title" id="proof-own-tests-title">One figure, and its own tests</h3>
+  <p class="note frame__certainty" data-certainty="Recorded run"><strong>Recorded run, <span class="fact" data-fact="proof.faults.date_long">31 December 2026</span>.</strong></p>
+  <p class="note proof-ledger__head">A gate reads what was built. Whether a drawing says what its file says, only its own tests can tell. The newest figure of this site, <a href="/signal-engine/evidence/#days">the twenty-one histories on Evidence</a>, has <span class="fact" data-fact="proof.figure.tests">37</span> of them. <span class="fact" data-fact="proof.figure.n">5</span> faults were planted in a copy of its programs, one at a time. The digit audit and the gates of words and effects passed every one. The figure’s own tests passed none: beside each fault stands the title of the one that was written for it.</p>
+  <ol class="proof-own__list" role="list"><li class="proof-own__item">
+      <p class="proof-own__planted">The program that draws it put every history a little higher than its file says.</p>
+      <p class="proof-own__said"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.figure.history.noticed">draws every history where its file puts it</span></code> <span class="proof-out__more">Failed: <span class="fact" data-fact="proof.figure.history.failed">1</span> of <span class="fact" data-fact="proof.figure.tests">37</span> tests.</span></p>
+    </li><li class="proof-own__item">
+      <p class="proof-own__planted">The program gave the two narrow fans a scale of their own, so that they looked wider.</p>
+      <p class="proof-own__said"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.figure.scale.noticed">gives the three panels one scale, one time and one order of figures, so only the width of a fan differs</span></code> <span class="proof-out__more">Failed: <span class="fact" data-fact="proof.figure.scale.failed">1</span> of <span class="fact" data-fact="proof.figure.tests">37</span> tests.</span></p>
+    </li><li class="proof-own__item">
+      <p class="proof-own__planted">The program printed in every row of the tables the deepest fall of the day after.</p>
+      <p class="proof-own__said"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.figure.table.noticed">prints for every day of every book what the file says of it</span></code> <span class="proof-out__more">Failed, this one among them: <span class="fact" data-fact="proof.figure.table.failed">2</span> of <span class="fact" data-fact="proof.figure.tests">37</span> tests.</span></p>
+    </li><li class="proof-own__item">
+      <p class="proof-own__planted">The script showed the day before the one that was chosen.</p>
+      <p class="proof-own__said"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.figure.script.noticed">shows for every day that day’s own line, marks and figures, in all three panels</span></code> <span class="proof-out__more">Failed, this one among them: <span class="fact" data-fact="proof.figure.script.failed">9</span> of <span class="fact" data-fact="proof.figure.tests">37</span> tests.</span></p>
+    </li><li class="proof-own__item">
+      <p class="proof-own__planted">The run through all the days started by itself.</p>
+      <p class="proof-own__said"><span class="proof-fault"><svg class="shape shape--critical" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1L15 8L8 15L1 8Z" fill="currentColor"/></svg><span class="proof-fault__word">Fault</span></span> <code class="proof-said"><span class="fact fact--prose" data-fact="proof.figure.start.noticed">changes nothing a reader sees when it mounts, but shows the control: day one stays chosen</span></code> <span class="proof-out__more">Failed, this one among them: <span class="fact" data-fact="proof.figure.start.failed">4</span> of <span class="fact" data-fact="proof.figure.tests">37</span> tests.</span></p>
+    </li></ol>
+  <p class="note source-note">Source: <span class="fact fact--prose" data-fact="src.id.proof-faults">Recorded run of the planted faults</span>, file <code><span class="fact" data-fact="src.hash.eb6e7f91">eb6e7f91</span></code>.</p>
+</figure>
+  </div>
+</section><section class="section section--chapter-part" id="seal" aria-labelledby="seal-title" data-certainty="Recorded run">
+  <div class="grid">
+    <div class="col-prose">
+      <h2 class="title" id="seal-title">The last seal</h2>
+      <p class="lede">Before the site is handed on, one command runs every check over the working copy and records what passed.</p>
+      
+    </div>
+    
+    <div class="col-full proof-pair">
+<div class="proof-pair__main">
+<figure class="chapter-figure proof-figure" id="proof-seal" aria-labelledby="proof-seal-title">
+  <h3 class="frame__title" id="proof-seal-title">What the last seal counted</h3>
+  <p class="note frame__certainty" data-certainty="Recorded run"><strong>Recorded run, <span class="fact" data-fact="proof.seal.date_long">31 December 2026</span>.</strong></p>
+  <dl class="proof-counts">
+    <div class="proof-count"><dd class="figure proof-count__n"><span class="fact" data-fact="proof.seal.site_tests">2,002</span></dd><dt class="proof-count__what">tests of the site</dt></div>
+    <div class="proof-count"><dd class="figure proof-count__n"><span class="fact" data-fact="proof.seal.pipeline_tests">636</span></dd><dt class="proof-count__what">tests of the pipeline</dt></div>
+    <div class="proof-count"><dd class="figure proof-count__n"><span class="fact" data-fact="proof.seal.gates">11</span></dd><dt class="proof-count__what">gates</dt></div>
+    <div class="proof-count"><dd class="figure proof-count__n"><span class="fact" data-fact="proof.seal.files">493</span></dd><dt class="proof-count__what">source files under the seal</dt></div>
+  </dl>
+  <p class="note source-note">Source: <span class="fact" data-fact="src.id.proof-seal">The last seal</span>, file <code><span class="fact" data-fact="src.hash.1d4a0130">1d4a0130</span></code>.</p>
+</figure>
+<div class="proof-prose">
+  <p class="text">A page cannot hold the seal it is part of: these are the counts of the last seal before this edition was built.</p>
+  
+</div>
+</div>
+<div class="proof-release proof-pair__side" id="release">
+  <h3 class="frame__title" id="proof-release-title">The release</h3>
+  <p class="text">One command makes the folder that is published. It publishes nothing itself, and it refuses.</p>
+  <ol class="proof-release__steps" role="list" aria-labelledby="proof-release-title"><li class="proof-release__step">While one of the owner’s two switches is off (the link to the public code, the way for search engines), it asks whether that is still meant.</li><li class="proof-release__step">It asks for the seal: green, of this very working copy and of the public snapshot that lies in place.</li><li class="proof-release__step">It runs the pipeline, which reads every figure from its file again.</li><li class="proof-release__step">It holds the copies this site prints of the desk and of this page to their sources.</li><li class="proof-release__step">It builds the site from the live day.</li><li class="proof-release__step">It runs every gate over what it built.</li><li class="proof-release__step">It plants one fault for every gate again and compares what each gate says with the lines printed above.</li><li class="proof-release__step">It asks for the seal once more: nothing may have changed on the way.</li></ol>
+  <p class="text">It stops at the first step that does not pass, and then there is no folder: what an earlier run made is taken away first, and the folder gets its name last, by one move. A notice that a private file to compare with is missing stops it like a failure. It does not run the tests again: the seal ran them, on this same copy.</p>
+</div>
+</div>
+  </div>
+</section><section class="section section--band section--chapter-part" id="readers" aria-labelledby="readers-title" data-certainty="Recorded run">
+  <div class="grid">
+    <div class="col-prose">
+      <h2 class="title" id="readers-title">What language models found</h2>
+      <p class="lede">Language models that had built nothing here went through every page, in pictures and rule by rule. They left <span class="fact" data-fact="proof.readers.items">158</span> findings.</p>
+      <p class="text section__more">This site and its checks, too, were written with the help of language models, under one person’s direction.</p>
+    </div>
+    
+    <div class="col-full proof-pair">
+<figure class="chapter-figure proof-figure proof-pair__main" id="proof-readers" aria-labelledby="proof-readers-title">
+  <h3 class="frame__title" id="proof-readers-title">The <span class="fact" data-fact="proof.readers.items">158</span> findings, a square each</h3>
+  <p class="note frame__certainty" data-certainty="Recorded run"><strong>Recorded run, <span class="fact" data-fact="proof.readers.date_long">24 December 2026</span>.</strong></p>
+  <div class="proof-field" role="img" aria-label="A field of squares, one a finding: filled where it is closed, marked with a stroke where it was ruled on, empty where it is open in small part."><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--closed"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--ruled"></span><span class="proof-sq proof-sq--open"></span><span class="proof-sq proof-sq--open"></span><span class="proof-sq proof-sq--open"></span><span class="proof-sq proof-sq--open"></span><span class="proof-sq proof-sq--open"></span><span class="proof-sq proof-sq--open"></span><span class="proof-sq proof-sq--open"></span><span class="proof-sq proof-sq--open"></span><span class="proof-sq proof-sq--open"></span><span class="proof-sq proof-sq--open"></span></div>
+  <ul class="proof-key" role="list"><li class="proof-key__item"><span class="proof-sq proof-sq--closed" aria-hidden="true"></span><span><span class="fact" data-fact="proof.readers.closed">132</span> closed</span></li><li class="proof-key__item"><span class="proof-sq proof-sq--ruled" aria-hidden="true"></span><span><span class="fact" data-fact="proof.readers.ruled">16</span> ruled on: declined, or decided another way</span></li><li class="proof-key__item"><span class="proof-sq proof-sq--open" aria-hidden="true"></span><span><span class="fact" data-fact="proof.readers.open">10</span> open in small part</span></li></ul>
+  <p class="note source-note">Source: <span class="fact fact--prose" data-fact="src.id.proof-quality">Language models’ findings on this site</span>, file <code><span class="fact" data-fact="src.hash.93a12928">93a12928</span></code>.</p>
+</figure>
+<div class="proof-open proof-pair__side">
+  <h3 class="frame__title" id="proof-open-title">Open in small part, by where it lies</h3>
+  <table class="table proof-open__table" aria-labelledby="proof-open-title">
+    <thead><tr><th scope="col">Where</th><th scope="col" class="num">Findings</th></tr></thead>
+    <tbody><tr><th scope="row">Terms on Home that stand without a gloss</th><td class="num"><span class="fact" data-fact="proof.readers.area.jargon-glosses">1</span></td></tr><tr><th scope="row">How Home’s plate draws a gap while it is magnified</th><td class="num"><span class="fact" data-fact="proof.readers.area.plate-keys-gap-label">1</span></td></tr><tr><th scope="row">A detail of Home’s plate in forced colours</th><td class="num"><span class="fact" data-fact="proof.readers.area.forced-colours-fixes">1</span></td></tr><tr><th scope="row">Rows of the register on Evidence that add nothing</th><td class="num"><span class="fact" data-fact="proof.readers.area.evidence-register">3</span></td></tr><tr><th scope="row">The frame rate of the journal walk on Operations</th><td class="num"><span class="fact" data-fact="proof.readers.area.journal-walk-cuts-and-stage">1</span></td></tr><tr><th scope="row">Two link styles in one row of the header on narrow screens</th><td class="num"><span class="fact" data-fact="proof.readers.area.masthead-narrow">1</span></td></tr><tr><th scope="row">Clear space around a specimen on the internal style page</th><td class="num"><span class="fact" data-fact="proof.readers.area.colophon-clearspace">1</span></td></tr><tr><th scope="row">The name one source carries in the notes</th><td class="num"><span class="fact" data-fact="proof.readers.area.notes-windows-certainty">1</span></td></tr></tbody>
+  </table>
+  <p class="text">One of these is more than minor: the frame rate of the journal walk has not yet been measured on a quiet machine.</p>
+  <p class="text proof-left-out">Not counted in the field: <span class="fact" data-fact="proof.readers.after">34</span> findings of the models’ last look at the pictures, <span class="fact" data-fact="proof.readers.after_serious">3</span> of them serious and none still standing; and <span class="fact" data-fact="proof.readers.known">3</span> known small faults (<span class="fact" data-fact="proof.readers.repaired">1</span> was repaired since: tables that made two pages wider than a narrow phone).</p>
+</div>
+</div>
+<div class="col-full proof-later" id="later-finds">
+  <div class="proof-later__head"><h3 class="frame__title">The two worst came later</h3><p class="text">Both were found after that count, and before anything of this site was online.</p></div>
+  <ul class="proof-later__list" role="list"><li class="proof-later__item"><p class="text">A closed table printed the days of a paper account that the page had said it does not publish.</p><p class="note">Now two tests refuse it: one reads the table under every drawing, open or closed, and one reads every page for a run of an account’s readings.</p></li><li class="proof-later__item"><p class="text">The data of a small drawing said more than its page.</p><p class="note">Now the private data floor reads every file of the build, not only the pages, for the things listed beside its name above, and refuses one in which one of them stands.</p></li></ul>
+</div>
+  </div>
+</section><section class="section section--chapter-part" id="engine" aria-labelledby="engine-title">
+  <div class="grid">
+    <div class="col-prose">
+      <h2 class="title" id="engine-title">And the engine itself?</h2>
+      <p class="lede">This page proves how the site handles a figure. It does not prove that the engine is right. What is known of that stands here, with the way to the rest.</p>
+      
+    </div>
+    
+    <ul class="col-full proof-engine" role="list">
+    <li class="proof-engine__item" id="engine-tests">
+      <h3 class="frame__title">The engine’s own tests</h3>
+      <p class="text"><span class="fact" data-fact="own.tests.passed">9,435</span> tests passed on <span class="fact" data-fact="own.tests.day_long">30 December 2026</span>, on GitHub’s machines. <span class="fact" data-fact="own.tests.skipped">47</span> were skipped, and <span class="fact" data-fact="own.tests.expected_failures">2</span> were expected to fail and did. They ran on the next version of the engine, which waits to be installed.</p>
+      
+      <p class="note source-note">Source: <span class="fact" data-fact="src.id.own-record">The project’s own record</span>, file <code><span class="fact" data-fact="src.hash.602479fc">602479fc</span></code>.</p>
+    </li>
+    <li class="proof-engine__item" id="engine-ideas">
+      <h3 class="frame__title">Ideas tested and kept off</h3>
+      <p class="text">About seventy ideas were tested and rejected, and the public list tells <span class="fact" data-fact="own.ideas.listed">39</span> of them. Four of them, and one that is still open, stand with their figures on Evidence under <a href="/signal-engine/evidence/#negative">Negative results</a>.</p>
+      <p class="text"><a href="https://github.com/Ziyadahh/signal-engine/blob/main/docs/rejected.md">The whole list, with the marks an idea has to pass</a></p>
+      <p class="note source-note">Source: <span class="fact" data-fact="src.id.own-record">The project’s own record</span>, file <code><span class="fact" data-fact="src.hash.602479fc">602479fc</span></code>.</p>
+    </li>
+    <li class="proof-engine__item" id="engine-older">
+      <h3 class="frame__title">Checks on data the rules were not fitted to</h3>
+      <p class="text">In two older windows a plainer rule did better than the engine’s: the better Sharpe ratio on <span class="fact" data-fact="days.w2007.ahead.plain_rules.sharpe">18</span> of <span class="fact" data-fact="days.n">21</span> days, and a smaller deepest fall on every one. Both stand on Evidence under <a href="/signal-engine/evidence/#limit-folds">Limits</a>.</p>
+      
+      <p class="note source-note">Source: <span class="fact fact--prose" data-fact="src.id.month-days">The same rules on every trading day of a month</span>, file <code><span class="fact" data-fact="src.hash.b494e62f">b494e62f</span></code>.</p>
+    </li>
+    </ul>
+  </div>
+</section><section class="section section--band section--chapter-part" id="not-held" aria-labelledby="not-held-title">
+  <div class="grid">
+    <div class="col-prose">
+      <h2 class="title" id="not-held-title">What this record does not hold yet</h2>
+      <p class="lede">What a page would show if a public file held it. Each stands here once, and the pages link to this list.</p>
+      
+    </div>
+    
+    <ul class="col-prose proof-missing" role="list"><li class="proof-missing__item" data-not-held-item="clean-days"><h3 class="frame__title">Clean days in all</h3><p class="text">The clocks on Operations count the clean days in a row. No file counts them all.</p><p class="text record-missing">Not in the public record yet.</p></li><li class="proof-missing__item" data-not-held-item="account-return"><h3 class="frame__title">What a paper account gained or lost</h3><p class="text">The paper lanes say how far each stands below its own peak. The return of an account is not yet reconciled.</p><p class="text record-missing">Not in the public record yet.</p></li></ul>
+  </div>
+</section><nav class="section page-links" aria-labelledby="proof-page-links">
+  <div class="grid">
+    <div class="col-prose"><h2 class="title" id="proof-page-links">Pages of the record</h2></div>
+    <ul class="page-links__list col-full" role="list"><li class="page-links__item"><a class="page-links__link" href="/signal-engine/">Today</a><p class="page-links__sentence">Today’s entry: what the rules decided at the latest run.</p></li><li class="page-links__item"><a class="page-links__link" href="/signal-engine/method/">Method</a><p class="page-links__sentence">How the rules decide.</p></li><li class="page-links__item"><a class="page-links__link" href="/signal-engine/evidence/">Evidence</a><p class="page-links__sentence">What the record shows, and the registered figures with their sources.</p></li><li class="page-links__item"><a class="page-links__link" href="/signal-engine/operations/">Operations</a><p class="page-links__sentence">The paper lanes, as they run.</p></li><li class="page-links__item"><a class="page-links__link" href="/signal-engine/desk/">The desk</a><p class="page-links__sentence">A study beside the engine: language models read one chart, code checks every mark, one line decides.</p></li></ul>
+  </div>
+</nav>
+</div>
+</main>
+<footer class="colophon">
+  <div class="colophon__inner">
+    <p class="colophon__wordmark"><svg class="mark" viewBox="4 2 16 20" fill="currentColor" aria-hidden="true" focusable="false"><polygon points="4,2 20,2 20,7 10.5,7 10.5,14 4,14"/><polygon points="4,22 20,22 20,10 13.5,10 13.5,17 4,17"/></svg><span>Signal Engine</span></p>
+    <div class="colophon__lines">
+      <p class="colophon__line colophon__line--lead">The method follows a mentor’s trend-following curriculum.</p>
+      <p class="colophon__line colophon__line--lead">Paper accounts only. Not investment advice.</p>
+      <p class="colophon__line colophon__set">Set in <span class="fact" data-fact="brand.font.serif.name">Source Serif 4</span> and <span class="fact fact--prose" data-fact="brand.font.sans.name">Atkinson Hyperlegible Next</span>, built as static pages from the files the engine writes. Every figure here comes from a file or is worked out from one, and its note says which. This edition carries the entry of <span class="fact" data-fact="today.date_long">30 December 2026</span>.</p>
+    </div>
+    <nav class="colophon__nav" aria-label="Pages, again"><ul role="list"><li><a href="/signal-engine/">Today</a></li><li><a href="/signal-engine/method/">Method</a></li><li><a href="/signal-engine/evidence/">Evidence</a></li><li><a href="/signal-engine/operations/">Operations</a></li><li><a href="/signal-engine/desk/">Desk</a></li><li><a href="/signal-engine/proof/">Proof</a></li></ul><ul role="list" class="colophon__more"><li><a href="/signal-engine/licences/">Licences</a></li><li><a href="https://github.com/Ziyadahh/signal-engine" data-source-code>Open-source tools</a></li></ul></nav>
+  </div>
+</footer>
+<dialog class="lookup" id="lookup" aria-labelledby="lookup-title" aria-describedby="lookup-lede" data-lookup data-src="/signal-engine/facts.public.json" data-facts="register.n"
+  data-text-hint="Type a figure as a page shows it, or words from its name, such as deepest fall." data-text-loading="Reading the register." data-text-matches="Figures that match, closest first." data-text-none="Not among the 1,064 registered figures. Try fewer digits, or words from its name. The rows of a long table are not registered: they stand in the table alone." data-text-failed="The register could not be read on this page. It is also a table on the Evidence page." data-text-not-stated="Not stated" data-text-not-recorded="Not recorded">
+  <div class="lookup__bar">
+    <h2 class="lookup__title" id="lookup-title">Check a number</h2>
+    <button type="button" class="control control--quiet" data-lookup-close>Close</button>
+  </div>
+  <p class="lookup__lede" id="lookup-lede">Search the <span class="fact" data-fact="register.n">1,064</span> registered figures by value or by name. Each result names the source it was read from, its short hash, the window it covers and how certain it is.</p>
+  <form class="lookup__form" role="search" data-lookup-form>
+    <label class="lookup__label" for="lookup-q">Figure or name</label>
+    <input class="lookup__input" id="lookup-q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-lookup-input>
+  </form>
+  <p class="lookup__status" role="status" data-lookup-status>Type a figure as a page shows it, or words from its name, such as deepest fall.</p>
+  <ol class="lookup__results" role="list" data-lookup-results></ol>
+  <p class="lookup__more" hidden data-lookup-more>More figures match than are listed here. Add a digit or a word to narrow them.</p>
+  <p class="lookup__foot"><a href="/signal-engine/facts.public.json" download="signal-engine-facts.json">Download the registered figures as JSON</a><a href="/signal-engine/evidence/#check-a-number" data-lookup-table>The register, as a table</a></p>
+  <template data-lookup-item>
+    <li class="lookup__item">
+      <p class="lookup__head"><span class="lookup__name" data-k="label"></span><span class="lookup__value" data-k="value"></span></p>
+      <dl class="lookup__facts">
+        <div><dt>Certainty</dt><dd data-k="certainty"></dd></div>
+        <div><dt>Window</dt><dd data-k="window"></dd></div>
+        <div><dt>Source</dt><dd data-k="source"></dd></div>
+        <div><dt>Short hash</dt><dd><code data-k="hash"></code></dd></div>
+      </dl>
+    </li>
+  </template>
+</dialog>
+</body>
+</html>
