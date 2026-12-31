@@ -1,7 +1,7 @@
 # Signal Engine
 
 Small Python modules from a paper-trading system: a look-ahead detector for any pandas function,
-an order ledger that never sends twice, an emergency stop, and tests that tell skill from luck.
+an order ledger against double orders, an emergency stop, and a comparison with random trades.
 
 [![checks](https://github.com/Ziyadahh/signal-engine/actions/workflows/checks.yml/badge.svg)](https://github.com/Ziyadahh/signal-engine/actions/workflows/checks.yml)
 [![planted faults](https://github.com/Ziyadahh/signal-engine/actions/workflows/planted-faults.yml/badge.svg)](https://github.com/Ziyadahh/signal-engine/actions/workflows/planted-faults.yml)

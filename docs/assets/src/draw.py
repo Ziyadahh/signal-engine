@@ -195,8 +195,8 @@ def social(story: Story) -> str:
     frame = Frame(left=72, top=336, right=1000, bottom=560, story=story)
     sentence = [
         "Small Python modules from a paper-trading system: a look-ahead",
-        "detector for any pandas function, an order ledger that never sends",
-        "twice, an emergency stop, and tests that tell skill from luck.",
+        "detector for any pandas function, an order ledger against double",
+        "orders, an emergency stop, and a comparison with random trades.",
     ]
     return _svg(
         *SOCIAL_SIZE,
