@@ -25,7 +25,6 @@ import numpy as np
 import pandas as pd
 from pandas.api.types import is_bool_dtype, is_numeric_dtype
 
-from signal_engine.causality.dates import date_columns
 from signal_engine.causality.report import Change, RareDay
 
 # What the prices are multiplied by, how many standard deviations other numbers move, and for
@@ -37,9 +36,8 @@ _RARE_DAYS: dict[RareDay, tuple[float, float, int | None]] = {
 }
 
 
-def number_columns(table: pd.DataFrame) -> list[Any]:
+def number_columns(table: pd.DataFrame, dates: Sequence[Any]) -> list[Any]:
     """Return the names of the columns that hold numbers, and not only yes or no, or dates."""
-    dates = date_columns(table)
     return [
         name
         for name, kind in table.dtypes.items()
@@ -47,7 +45,7 @@ def number_columns(table: pd.DataFrame) -> list[Any]:
     ]
 
 
-def other_futures(table: pd.DataFrame, dates: Sequence[Any] = ()) -> dict[Change, pd.DataFrame]:
+def other_futures(table: pd.DataFrame, dates: Sequence[Any]) -> dict[Change, pd.DataFrame]:
     """Return three other tables of the same shape, from which the later rows are taken.
 
     The third one takes whole rows from elsewhere, at random and always in the same way. A fixed
@@ -58,28 +56,32 @@ def other_futures(table: pd.DataFrame, dates: Sequence[Any] = ()) -> dict[Change
     swapped = table.take(elsewhere).set_axis(table.index)
     swapped[list(dates)] = table[list(dates)]
     return {
-        Change.RAISED: _moved(table, factor=1.25, spreads=1),
-        Change.LOWERED: _moved(table, factor=0.8, spreads=-1),
+        Change.RAISED: _moved(table, dates, factor=1.25, spreads=1),
+        Change.LOWERED: _moved(table, dates, factor=0.8, spreads=-1),
         Change.SWAPPED: swapped,
     }
 
 
-def with_rare_day(table: pd.DataFrame, day: RareDay, row: int) -> pd.DataFrame:
-    """Return the table with a rare day that begins at this row."""
+def with_rare_day(
+    table: pd.DataFrame, day: RareDay, row: int, dates: Sequence[Any]
+) -> pd.DataFrame:
+    """Return the table with a rare day that begins at this row. The dates stay as they are."""
     factor, spreads, rows = _RARE_DAYS[day]
     end = len(table) if rows is None else row + rows
-    moved = _moved(table, factor=factor, spreads=spreads)
+    moved = _moved(table, dates, factor=factor, spreads=spreads)
     return pd.concat([table.iloc[:row], moved.iloc[row:end], table.iloc[end:]])
 
 
-def _moved(table: pd.DataFrame, *, factor: float, spreads: float) -> pd.DataFrame:
+def _moved(
+    table: pd.DataFrame, dates: Sequence[Any], *, factor: float, spreads: float
+) -> pd.DataFrame:
     """Return the table with all its numbers raised or lowered.
 
     A column without negative numbers (prices, volume) is multiplied, so that a high stays above
     its low. Other columns are moved by some standard deviations, because 0 times 3 is still 0.
     """
     moved = table.copy()
-    for name in number_columns(table):
+    for name in number_columns(table, dates):
         column = table[name]
         if (column.dropna() >= 0).all():
             moved[name] = column * factor

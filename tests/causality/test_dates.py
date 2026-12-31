@@ -112,6 +112,66 @@ def test_an_honest_function_passes_when_date_and_time_are_two_columns(clock: str
         assert_causal(one_bar_early(average_of_two_hours), bars)
 
 
+@pytest.mark.parametrize("place", ["index", "column"])
+@pytest.mark.parametrize("write", [str, time.fromisoformat], ids=["text", "times"])
+def test_a_time_of_the_day_in_a_daily_table_is_something_that_happened(
+    write: Callable[[str], Any], place: str
+) -> None:
+    """In the morning nobody knows at what time the high of the day will come.
+
+    Where a day has several rows, such a column says when a row was, and it stays in its place.
+    While it stayed there in every table, this leak passed.
+    """
+    times = [write(f"{10 + 7 * row % 6}:30") for row in range(len(BARS))]
+    bars = BARS.assign(high_at=times)
+    if place == "index":
+        bars = bars.set_index("date")
+
+    def held_when_the_high_comes_late(table: pd.DataFrame) -> Any:
+        return table["close"].shift(1).where(table["high_at"].astype(str) > "13")
+
+    def held_after_a_late_high(table: pd.DataFrame) -> Any:
+        return held_when_the_high_comes_late(table.assign(high_at=table["high_at"].shift(1)))
+
+    report = find_leaks(held_when_the_high_comes_late, bars, lag=1)
+    assert {leak.change for leak in report.leaks} == {Change.SWAPPED}
+    assert_causal(held_after_a_late_high, bars, lag=1)
+
+
+@pytest.mark.parametrize("place", ["index", "column"])
+def test_a_position_may_use_the_time_of_its_own_row_when_a_day_has_several(place: str) -> None:
+    """Everybody knows at half past nine that it is half past nine."""
+    hours = pd.date_range("2031-01-06", periods=20 * 24, freq="h")
+    hours = hours[hours.hour.isin(range(10, 16))]
+    bars = made_up_bars(len(hours)).reset_index(drop=True)
+    bars = bars.assign(at=hours, time=hours.strftime("%H:%M"))
+    if place == "index":
+        bars = bars.set_index("at")
+
+    def held_in_the_last_hour(table: pd.DataFrame) -> Any:
+        return table["close"].shift(1).where(table["time"] == "15:00")
+
+    report = find_leaks(held_in_the_last_hour, bars, lag=1)
+    assert report.ok
+    assert len(report.not_tested) == 1  # and no doubt about what a position could know
+
+
+def test_dates_as_text_are_not_read_again_for_every_change(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """With 50,000 rows the check took twelve seconds, and nearly all of it was reading dates."""
+    bars, read = BARS.assign(date=BARS["date"].dt.strftime("%Y-%m-%d")), pd.to_datetime
+    readings = []
+
+    def count(*arguments: Any, **options: Any) -> Any:
+        readings.append(options)
+        return read(*arguments, **options)
+
+    monkeypatch.setattr(pd, "to_datetime", count)
+    assert_causal(lambda table: table["close"].rolling(5).mean(), bars)
+    assert 1 <= len(readings) <= 2
+
+
 def test_seconds_since_1970_get_the_hint_to_turn_them_into_dates() -> None:
     """The check lowers them like prices, and pandas says no more than "must be monotonic"."""
     seconds = (BARS["date"] - pd.Timestamp("1970-01-01")) // pd.Timedelta(seconds=1)
@@ -172,7 +232,7 @@ def test_a_merge_with_a_week_that_is_not_over_is_caught() -> None:
 def test_no_change_of_the_data_moves_a_date(form: str) -> None:
     bars = BARS.assign(date=FORMS[form][0](BARS["date"]))
     changed = list(other_futures(bars, date_columns(bars)).values())
-    changed += [with_rare_day(bars, day, 50) for day in RareDay]
+    changed += [with_rare_day(bars, day, 50, date_columns(bars)) for day in RareDay]
     for table in changed:
         assert not table["close"].equals(bars["close"])
         pd.testing.assert_series_equal(table["date"], bars["date"])
@@ -244,6 +304,25 @@ def test_a_date_of_the_own_row_stays_unseen_and_the_report_says_it() -> None:
     line = "other dates in 'date': they say when a row was, so they stay as they are"
     assert report.not_tested == (line,)
     assert f"  not tested   {line}\n" in str(report)
+
+
+@pytest.mark.parametrize("place", ["index", "column"])
+def test_a_second_date_of_the_own_row_gets_a_line_in_the_report(place: str) -> None:
+    """An expiry is known before, the moment of the day's high is not. Both are dates in order."""
+    moments = BARS["date"] + pd.to_timedelta([10 + 7 * row % 6 for row in range(60)], unit="h")
+    bars = BARS.assign(high_at=moments)
+    if place == "index":
+        bars = bars.set_index("date")
+
+    def held_when_the_high_comes_late(table: pd.DataFrame) -> Any:
+        return table["close"].shift(1).where(table["high_at"].dt.hour > 13)
+
+    line = "whether a position could know every date of its own row: the moment of a high comes "
+    line += "later"
+    report = find_leaks(held_when_the_high_comes_late, bars, lag=1)
+    assert report.ok
+    assert report.not_tested[-1] == line
+    assert line not in find_leaks(lambda table: table["close"], bars).not_tested
 
 
 def test_a_later_row_of_a_second_table_stays_unseen() -> None:
@@ -377,11 +456,9 @@ def test_other_dates_may_run_backwards_when_the_rows_are_in_order(place: str) ->
     [
         ["2031-01-31"] * 60,
         ["31.01.2031"] * 30 + ["01.02.2031"] * 30,
-        ["16:00"] * 30 + ["09:30"] * 30,
-        [time(16)] * 30 + [time(9, 30)] * 30,
         [date(2031, 6, 20), date(2031, 3, 21)] * 30,
     ],
-    ids=["one day", "end of a month", "times as text", "times", "up and down"],
+    ids=["one day", "end of a month", "up and down"],
 )
 def test_a_column_that_only_seems_to_run_backwards_is_accepted(column: list[Any]) -> None:
     """Read with the month first, "01.02.2031" would come before "31.01.2031"."""

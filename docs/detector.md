@@ -56,9 +56,10 @@ A function whose result never changes with the data is refused as well: nothing 
 
 Dates never change, neither in the index nor in a column, because many functions need them in
 order. Texts such as `2031-01-03` and numbers such as 20310103 count as dates too, as long as all
-of them are dates and stand in order. A clean report names the columns that it left alone. A table
-whose dates go back is refused, because its later rows could be the past. That is so when the
-newest row comes first, and when several assets stand under each other, one asset after the other.
+of them are dates and stand in order. A time of the day counts only where a day has several rows. A
+clean report names the columns that it left alone. A table whose dates go back is refused, because
+its later rows could be the past. That is so when the newest row comes first, and when several
+assets stand under each other, one asset after the other.
 
 This is about four runs for each row and about 130 for the rare days, so a few hundred rows are
 enough. For long data name the rows to check with `rows=`. The report then says that a leak on the
@@ -105,6 +106,9 @@ report: ask it for `.ok`, or print it.
   `PLANTED_LEAKS` holds common leaks to put into your own function, so that you see whether your
   data would show them. [A sample](samples.md#does-an-indicator-use-data-from-the-future) does it.
 - **A position that was checked with `lag=0`.** It may use the close of its own day then.
+- **A date of the own row that nobody knew before.** Dates never change, so a position may use the
+  date of its own row, and for the day itself that is right. The moment of the day's high is a date
+  as well, and it comes later. The report has a line about it when a row has a second date.
 - **A value in the very last row.** No later row is there to move it. An average of 200 rows has its
   only value there when the data has 200 rows. So give clearly more rows than your longest average
   needs.
@@ -149,7 +153,9 @@ assert_causal(the_same_rule, moved, lag=1)  # passes
 ```
 
 By moving it you promise that the open is known before the order leaves. The check cannot see at
-which price you buy: who waits for the open buys a moment later, and often at another price.
+which price you buy: who waits for the open buys a moment later, and often at another price. Do the
+same with everything else in a row that is known in the morning, such as the closing time of a
+short day.
 
 **Several assets under each other.** The next row can then be another asset on the same day, so a
 rank among the assets of one day looks like a leak. Put each asset into a column, for example with

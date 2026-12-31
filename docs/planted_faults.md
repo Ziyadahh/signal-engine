@@ -39,11 +39,14 @@ file the name begins with `test_` and has underscores.
 | a price that is still text is taken for a date | [texts that can be mistaken for dates are still swapped](../tests/causality/test_dates.py) |
 | a table of two assets, one under the other, is checked although its dates start again | [a table whose dates start again with each asset is refused](../tests/causality/test_dates.py) |
 | a table in order is refused, because another date in it runs backwards | [other dates may run backwards when the rows are in order](../tests/causality/test_dates.py) |
+| the time of the day's high stays as it is, so a position may know it in the morning | [a time of the day in a daily table is something that happened](../tests/causality/test_dates.py) |
+| the times of a day with several rows are swapped, and an honest function fails | [an honest function passes when date and time are two columns](../tests/causality/test_dates.py) |
 
 ## [causality/replay.py](../src/signal_engine/causality/replay.py)
 
 | With this fault | this test fails |
 | --- | --- |
+| a clean report is silent about a second date that a position could not know | [a second date of the own row gets a line in the report](../tests/causality/test_dates.py) |
 | a position may use the close of its own day | [a position that uses its own close is caught as a position](../tests/causality/test_replay.py) |
 | an error of the function is kept quiet | [an error on short data is reported with the way out](../tests/causality/test_replay.py) |
 | a result that does not fit short data ends the check without a report | [a window that is longer than the data is reported with the way out](../tests/causality/test_replay.py) |

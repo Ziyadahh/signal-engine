@@ -37,7 +37,12 @@ import pandas as pd
 
 from signal_engine.causality.changes import number_columns, other_futures, with_rare_day
 from signal_engine.causality.compare import Difference, as_frame, first_difference, rows_up_to
-from signal_engine.causality.dates import date_columns, out_of_order, share_a_date
+from signal_engine.causality.dates import (
+    date_columns,
+    has_a_second_date,
+    out_of_order,
+    share_a_date,
+)
 from signal_engine.causality.report import (
     Change,
     Failure,
@@ -136,8 +141,7 @@ def find_leaks(
     if lag < 0:
         raise ValueError("lag must be 0 or more")
     given = _read(data)
-    table = given.table
-    dates = date_columns(table)
+    table, dates = given.table, given.dates
     replay = _Replay(function, given.hand_over, dates, lag, rtol, atol)
     full = replay.run(table)
     if replay.difference(full, replay.run(table)) is not None:
@@ -166,7 +170,12 @@ def find_leaks(
         not_tested.append(
             f"other dates in {names}: they say when a row was, so they stay as they are"
         )
-    hints = [_ASSETS_UNDER_EACH_OTHER] if share_a_date(table) else []
+    if lag > 0 and has_a_second_date(table, dates):
+        not_tested.append(
+            "whether a position could know every date of its own row: the moment of a high comes "
+            "later"
+        )
+    hints = [_ASSETS_UNDER_EACH_OTHER] if share_a_date(table, dates) else []
     return Report(
         rows_checked=len(checked),
         rows_possible=last - first + 1,
@@ -238,7 +247,7 @@ class _Replay:
         not_tested: list[str] = []
         around = [row + step for step in _ROWS_AROUND if row + step >= first]
         for day in RareDay:
-            planted = with_rare_day(table, day, row)
+            planted = with_rare_day(table, day, row, self.dates)
             try:
                 found = self.check(planted, self.run(planted), around)
             except Exception as error:  # noqa: BLE001 - not every function accepts such data
@@ -285,6 +294,7 @@ class _Given:
 
     table: pd.DataFrame
     hand_over: Callable[[pd.DataFrame], Any]
+    dates: list[Any] = field(default_factory=list)
 
 
 def _read(data: Any) -> _Given:
@@ -318,7 +328,9 @@ def _read(data: Any) -> _Given:
             "data[::-1].reset_index(drop=True). If there are several assets under each other, sort "
             "them by date, or put each asset into a column"
         )
-    return _Given(table.astype(dict.fromkeys(number_columns(table), float)), given.hand_over)
+    dates = date_columns(table)
+    numbers = table.astype(dict.fromkeys(number_columns(table, dates), float))
+    return replace(given, table=numbers, dates=dates)
 
 
 def _rows_to_check(rows: Iterable[int] | None, first: int, last: int) -> list[int]:

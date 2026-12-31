@@ -99,8 +99,8 @@ new = 'if False:'
 [[fault]]
 module = "causality/dates.py"
 what = "a volume of 20 million is taken for a date"
-old = 'return [days] if days.notna().all() else []'
-new = 'return [days]'
+old = 'if days.notna().all():'
+new = 'if True:'
 
 [[fault]]
 module = "causality/dates.py"
@@ -111,13 +111,32 @@ new = ''
 [[fault]]
 module = "causality/dates.py"
 what = "a table of two assets, one under the other, is checked although its dates start again"
-old = 'if readings:'
-new = 'if any(dates.is_monotonic_decreasing for dates in readings):'
+old = 'goes_back = True'
+new = 'goes_back = dates.is_monotonic_decreasing'
 
 [[fault]]
 module = "causality/dates.py"
 what = "a table in order is refused, because another date in it runs backwards"
-old = 'if any(dates.is_monotonic_increasing for dates in readings):'
+old = 'if dates.is_monotonic_increasing:'
+new = 'if False:'
+
+[[fault]]
+module = "causality/dates.py"
+what = "the time of the day's high stays as it is, so a position may know it in the morning"
+old = 'if clocks and _has_one_row_a_day(table):'
+new = 'if False:'
+
+[[fault]]
+module = "causality/dates.py"
+what = "the times of a day with several rows are swapped, and an honest function fails"
+old = 'if clocks and _has_one_row_a_day(table):'
+new = 'if clocks:'
+
+[[fault]]
+module = "causality/replay.py"
+tests = "tests/causality/test_dates.py"
+what = "a clean report is silent about a second date that a position could not know"
+old = 'if lag > 0 and has_a_second_date(table, dates):'
 new = 'if False:'
 
 [[fault]]
@@ -180,7 +199,7 @@ new = 'for name in ():'
 module = "causality/replay.py"
 tests = "tests/causality/test_dates.py"
 what = "an honest rank among assets is called a leak, and nothing points to the table"
-old = 'if share_a_date(table) else'
+old = 'if share_a_date(table, dates) else'
 new = 'if False else'
 
 [[fault]]

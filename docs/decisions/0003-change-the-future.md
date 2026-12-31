@@ -24,12 +24,15 @@ an old one. That makes it a metamorphic test, an idea of
 The swap exists because raising and lowering keep the shape of a bar, and a leak of the kind
 "high minus low, divided by close" survives both.
 
-What says when a row was stays in its place. That is the index, and also a column of dates or
-times, the way `pandas.read_csv` returns them. The swap used to take such a column along, and
-then honest functions failed, because pandas wants dates in order. Texts, and numbers such as
-20310103, count as dates when all of them can be read as dates and stand in order. Seconds since
-1970 do not count: turn them into dates first. A table whose dates go back is refused, because its
-later rows can be the past.
+What says when a row was stays in its place. That is the index, and also a column of dates, the
+way `pandas.read_csv` returns them. The swap used to take such a column along, and then honest
+functions failed, because pandas wants dates in order. Texts, and numbers such as 20310103, count
+as dates when all of them can be read as dates and stand in order. Seconds since 1970 do not
+count: turn them into dates first. A column of times stays in its place where a day has several
+rows. With one row for each day it is something that happened, such as the time of the high, and
+it is swapped like all the rest.
+
+A table whose dates go back is refused, because its later rows can be the past.
 
 When no value moved, the same is done around three rare days that are planted into the data: a
 gap, a wrong price and a crash. Not every function accepts such data. An error there is no
@@ -48,9 +51,9 @@ another result each time, and for one whose result never changes with the data.
 - Some honest functions look like leaks: the last trading day of the month, when it is read from
   the rows, a purchase at today's open, and a comparison of assets that stand under each other.
   [The page about the detector](../detector.md#when-it-accuses-an-honest-function) says what to do.
-- Dates never change. So a position that uses the date of its own row passes, and a look at the
-  date of a later row shows only when the rows are cut off. A clean report names the columns
-  that were left alone.
+- Dates never change. So a position that uses a date of its own row passes, also when nobody could
+  know it before, and a look at the date of a later row shows only when the rows are cut off. A
+  clean report names the columns that were left alone.
 - Out of reach: what was fitted outside the function, such as a scaler or the best window, and a
   leak through a second table, a file, a clock, or a list of names that was made later.
 

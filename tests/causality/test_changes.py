@@ -91,16 +91,16 @@ def test_each_rare_day_is_what_its_name_says() -> None:
     table = pd.DataFrame({"price": [10.0] * 8, "return": [0.5, -0.5] * 4, "mood": list("abcdefgh")})
     spread = table["return"].std()
 
-    gap = with_rare_day(table, RareDay.GAP, 2)
+    gap = with_rare_day(table, RareDay.GAP, 2, [])
     assert gap["price"].isna().tolist() == [False, False, True, True, True, False, False, False]
     assert gap["return"].isna().sum() == 3
     assert gap["mood"].tolist() == table["mood"].tolist()
 
-    wrong = with_rare_day(table, RareDay.WRONG_PRICE, 2)
+    wrong = with_rare_day(table, RareDay.WRONG_PRICE, 2, [])
     assert wrong["price"].tolist() == [10, 10, 30, 10, 10, 10, 10, 10]
     assert wrong["return"].tolist() == [0.5, -0.5, 0.5 + 30 * spread, -0.5, 0.5, -0.5, 0.5, -0.5]
 
-    crash = with_rare_day(table, RareDay.CRASH, 2)
+    crash = with_rare_day(table, RareDay.CRASH, 2, [])
     assert crash["price"].tolist() == [10, 10, 4, 4, 4, 4, 4, 4]
     np.testing.assert_allclose(crash["return"][2:], table["return"][2:] - 3 * spread)
 
