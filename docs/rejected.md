@@ -64,7 +64,7 @@ numbers with their own code and tried to break the verdict. Several verdicts cha
 | **Rank each kind of asset in its own list**<br>Wild assets no longer crowd out calm ones | *Against one list, with our models and with the plain rule*<br>Better in one book, worse in another. Where it helped, the plain rule with the same split fell less |
 | **More places in the book, or fewer**<br>A smaller fall, or a stronger pick | *Every possible day*<br>More places: under the noise mark. Fewer places: worse since 2018, with a deeper fall |
 | **Change the names every week or every two weeks**<br>A faster answer to a turn | *Every possible day, against the monthly change*<br>No win. The weekly change was better than the middle day since 2018, worse before. The day of the month mattered more than how often |
-| **Cut the money into four parts, a week apart**<br>Less luck of the day | *Old and recent years, one real and two made-up crashes*<br>The unluckiest version fell 29 of 100, not 41. It earned no more, and missed two of six marks. A question of safety only |
+| **Cut the money into four parts, a week apart**<br>Less luck of the day | *Old and recent years, one real and two made-up crashes*<br>The unluckiest version fell 29 of 100, not 41. It earned no more, and missed two of six marks. As a question of safety it is still open |
 | **Keep one of several funds that hold much the same shares**<br>Less of one bet counted several times | *With and without the others*<br>No difference |
 | **A list that renews itself every year by a fixed rule**<br>Names chosen without knowing the future | *Older and recent years, both had to pass*<br>Passed in the recent years, failed in the older ones. With today's list both looked far better. That gap is hindsight |
 
@@ -137,7 +137,10 @@ has to be right about first ([decision 5](decisions/0005-a-coin-first.md)).
   last four years its lead in those years was smaller, and chance alone could make it. In the
   older years it was level with the plain rule on one list of names and behind it on the others.
   In a made-up crash it lost far more than the plain rule and the book with the ranking. In the
-  real crash of 2000 the three were close. So the choice is still open.
+  real crash of 2000 the middle of the 21 days was close for all three: 3 to 10 of 100 lost. Single
+  days were not. The plain rule ended between 14 lost and level, the book without its ranking
+  between 23 and 1 lost, and the book with it between 46 lost and 35 gained. On the day of the
+  month in use they lost 9, 11 and 23. So the choice is still open.
 - **The lead over the plain rule.** Once both sides keep their idle money in the same safe
   asset, the book and the plain rule are level in the years since 2018. Most of the lead had been
   the refuge. In the years before, the plain rule was ahead.
