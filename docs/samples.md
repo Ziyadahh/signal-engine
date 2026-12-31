@@ -118,8 +118,8 @@ The key has to be the same, because the program looks for nothing else. If your 
 to the broker as your own id of the order, you find it there again.
 
 Do the same when you repair a damaged ledger, and when two ledgers have to become one. An editor
-does not help there. The lines have numbers, so the ledger refuses lines that were put below it. And
-when they are taken out again, their orders are missing.
+does not help there: the lines have numbers, so the ledger refuses lines that come from another
+file. And when you take them out again, their orders are missing.
 
 Tested: [who does this sends nothing twice](../tests/orders/test_processes.py).
 
