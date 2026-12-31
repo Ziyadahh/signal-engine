@@ -109,8 +109,8 @@ def find_leaks(
     lowered and swapped. When several old values move at once, the report names the earliest.
 
     ``data``: a Series, a DataFrame or an array with one row per point in time, oldest first. A
-    few hundred rows are enough. The dates may be the index or a column. They stay as they are,
-    so turn a date that is written as a number (20310103) into a date first.
+    few hundred rows are enough. The dates may be the index or a column, and they stay as they
+    are. Seconds since 1970 are numbers like any other here, so turn them into dates first.
 
     ``lag``: how many rows must pass before a value may be used. 0 is for an indicator: its
     value may use its own row. 1 is for a position that is held during a row: it may only use

@@ -26,9 +26,10 @@ The swap exists because raising and lowering keep the shape of a bar, and a leak
 
 What says when a row was stays in its place. That is the index, and also a column of dates or
 times, the way `pandas.read_csv` returns them. The swap used to take such a column along, and
-then honest functions failed, because pandas wants dates in order. Dates that are still text
-count when all of them can be read as dates and stand in order. Numbers never count: a date that
-is written as 20310103 has to be turned into a date first.
+then honest functions failed, because pandas wants dates in order. Texts, and numbers such as
+20310103, count as dates when all of them can be read as dates and stand in order. Seconds since
+1970 do not count: turn them into dates first. A table whose dates go back is refused, because its
+later rows can be the past.
 
 When no value moved, the same is done around three rare days that are planted into the data: a
 gap, a wrong price and a crash. Not every function accepts such data. An error there is no

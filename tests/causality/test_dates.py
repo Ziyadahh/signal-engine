@@ -52,6 +52,10 @@ FORMS: dict[str, tuple[Callable[[Any], Any], Callable[[Any], Any]]] = {
         lambda days: days.dt.strftime("%Y-%m-%d").astype("category"),
         lambda column: pd.to_datetime(column.astype(str)),
     ),
+    "a number": (
+        lambda days: days.dt.strftime("%Y%m%d").astype(int),
+        lambda column: pd.to_datetime(column.astype(str), format="%Y%m%d"),
+    ),
 }
 
 
@@ -179,6 +183,32 @@ def test_texts_that_can_be_mistaken_for_dates_are_still_swapped(texts: list[str]
     assert_causal(lambda table: table["mood"].shift(1), bars, lag=1)
     with pytest.raises(LookAheadError):
         assert_causal(lambda table: table["mood"], bars, lag=1)
+
+
+@pytest.mark.parametrize(
+    "numbers",
+    [
+        [20_310_228] * 40 + [20_310_230] * 20,
+        [20_310_103.0] * 40 + [20_310_104.5] * 20,
+        [20_310_104, 20_310_103] * 30,
+        [16_991_230] * 40 + [16_991_231] * 20,
+        [2e21] * 40 + [3e21] * 20,
+    ],
+    ids=["no such day", "not whole", "up and down", "very old", "very big"],
+)
+def test_numbers_that_can_be_mistaken_for_dates_still_change(numbers: list[float]) -> None:
+    """A volume of 20 million has eight digits as well, but it is not a day in every row."""
+    bars = BARS.assign(volume=numbers, nothing=float("nan"))
+    assert date_columns(bars) == ["date"]
+    assert_causal(lambda table: table["volume"].shift(1), bars, lag=1)
+    report = find_leaks(lambda table: table["volume"], bars, lag=1)
+    assert Change.RAISED in {leak.change for leak in report.leaks}
+
+
+def test_a_volume_that_is_a_day_in_most_rows_does_not_put_the_table_out_of_order() -> None:
+    """There is no 30th of February, so these are no dates, and nothing goes back."""
+    bars = BARS.drop(columns="date").assign(volume=[20_310_228, 20_310_227, 20_310_230] * 20)
+    assert_causal(lambda table: table["volume"].rolling(5).mean(), bars)
 
 
 def test_dates_are_swapped_when_there_is_nothing_else() -> None:

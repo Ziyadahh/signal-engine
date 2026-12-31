@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 from pandas.api.types import is_bool_dtype, is_numeric_dtype
 
+from signal_engine.causality.dates import date_columns
 from signal_engine.causality.report import Change, RareDay
 
 # What the prices are multiplied by, how many standard deviations other numbers move, and for
@@ -37,11 +38,12 @@ _RARE_DAYS: dict[RareDay, tuple[float, float, int | None]] = {
 
 
 def number_columns(table: pd.DataFrame) -> list[Any]:
-    """Return the names of the columns that hold numbers and not only yes or no."""
+    """Return the names of the columns that hold numbers, and not only yes or no, or dates."""
+    dates = date_columns(table)
     return [
         name
         for name, kind in table.dtypes.items()
-        if is_numeric_dtype(kind) and not is_bool_dtype(kind)
+        if is_numeric_dtype(kind) and not is_bool_dtype(kind) and name not in dates
     ]
 
 

@@ -87,8 +87,20 @@ new = 'int(places[-1])'
 [[fault]]
 module = "causality/dates.py"
 what = "a date that is still text is taken for a word"
-old = 'or any(dates.is_monotonic_increasing for dates in _as_dates(column))'
-new = ''
+old = 'return any(dates.is_monotonic_increasing for dates in _as_dates(column))'
+new = 'return False'
+
+[[fault]]
+module = "causality/dates.py"
+what = "a date that is written as a number is raised like a price"
+old = 'if kind in {"integer", "floating"}:'
+new = 'if False:'
+
+[[fault]]
+module = "causality/dates.py"
+what = "a volume of 20 million is taken for a date"
+old = 'return [days] if days.notna().all() else []'
+new = 'return [days]'
 
 [[fault]]
 module = "causality/dates.py"

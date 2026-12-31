@@ -11,10 +11,10 @@ as many websites give it, passed with an average of the days that come next. So 
 assets, one under the other, when the second one knew what the first one costs tomorrow. Now both
 are refused, as an index that goes back always was.
 
-Limits: a date that is written as a number (20310103, or the seconds since 1970) or in words that
-pandas does not know is not found: turn it into a date before the check. Texts count only when
-all of them can be read as dates and stand in order, because some words and prices can be read as
-dates as well.
+Limits: seconds since 1970, a year, a month and a day in three columns, and words that pandas does
+not know are not found: turn them into dates before the check. Texts and numbers such as 20310103
+count only when all of them can be read as dates and stand in order, because some words and prices
+can be read as dates as well.
 """
 
 from __future__ import annotations
@@ -64,9 +64,9 @@ def share_a_date(table: pd.DataFrame) -> bool:
 
 def _says_when(column: pd.Series) -> bool:
     kind = infer_dtype(column.astype(object))
-    if kind != "string":
-        return kind in _DATES or kind == "time"
-    return _is_clock(column) or any(dates.is_monotonic_increasing for dates in _as_dates(column))
+    if kind in _DATES or kind == "time" or (kind == "string" and _is_clock(column)):
+        return True
+    return any(dates.is_monotonic_increasing for dates in _as_dates(column))
 
 
 def _is_clock(texts: pd.Series) -> bool:
@@ -84,6 +84,8 @@ def _as_dates(column: pd.Series) -> list[pd.Series]:
     kind = infer_dtype(column.astype(object))
     if kind in _DATES:
         return [column.dropna()]
+    if kind in {"integer", "floating"}:
+        return _from_numbers(column.dropna().astype(float))
     if kind != "string" or _is_clock(column):
         return []
     texts = column.dropna().astype(str)
@@ -100,3 +102,11 @@ def _as_dates(column: pd.Series) -> list[pd.Series]:
         and dates.nunique() == texts.nunique()
         and dates.min().year >= _FIRST_YEAR
     ]
+
+
+def _from_numbers(numbers: pd.Series) -> list[pd.Series]:
+    """Read 20310103 as the third of January. A volume is not a day in every row."""
+    if not numbers.min() >= _FIRST_YEAR * 10_000:  # also when the column is empty
+        return []
+    days = pd.to_datetime(numbers.astype(str), format="%Y%m%d.0", errors="coerce")
+    return [days] if days.notna().all() else []

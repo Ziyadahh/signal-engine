@@ -34,6 +34,8 @@ file the name begins with `test_` and has underscores.
 | With this fault | this test fails |
 | --- | --- |
 | a date that is still text is taken for a word | [an honest function passes with every form of a date](../tests/causality/test_dates.py) |
+| a date that is written as a number is raised like a price | [an honest function passes with every form of a date](../tests/causality/test_dates.py) |
+| a volume of 20 million is taken for a date | [a volume that is a day in most rows does not put the table out of order](../tests/causality/test_dates.py) |
 | a price that is still text is taken for a date | [texts that can be mistaken for dates are still swapped](../tests/causality/test_dates.py) |
 | a table of two assets, one under the other, is checked although its dates start again | [a table whose dates start again with each asset is refused](../tests/causality/test_dates.py) |
 | a table in order is refused, because another date in it runs backwards | [other dates may run backwards when the rows are in order](../tests/causality/test_dates.py) |

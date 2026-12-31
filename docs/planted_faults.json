@@ -56,6 +56,16 @@
   },
   {
     "module": "causality/dates.py",
+    "fault": "a date that is written as a number is raised like a price",
+    "noticed_by": "tests/causality/test_dates.py::test_an_honest_function_passes_with_every_form_of_a_date"
+  },
+  {
+    "module": "causality/dates.py",
+    "fault": "a volume of 20 million is taken for a date",
+    "noticed_by": "tests/causality/test_dates.py::test_a_volume_that_is_a_day_in_most_rows_does_not_put_the_table_out_of_order"
+  },
+  {
+    "module": "causality/dates.py",
     "fault": "a price that is still text is taken for a date",
     "noticed_by": "tests/causality/test_dates.py::test_texts_that_can_be_mistaken_for_dates_are_still_swapped"
   },
