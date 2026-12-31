@@ -468,8 +468,8 @@ new = '''
 module = "orders/ledger.py"
 tests = "tests/orders/test_processes.py"
 what = "the advice about a changed link names the directory for the old file, and not its new name"
-old = 'or move the old file to {now} and'
-new = 'or move the old file to {now.parent} and'
+old = 'f"file to {now} and its .sending'
+new = 'f"file to {now.parent} and its .sending'
 
 [[fault]]
 module = "orders/ledger.py"
@@ -621,6 +621,24 @@ tests = "tests/orders/test_processes.py"
 what = "who looks for a lost ledger is not told that an old copy sends orders again"
 old = 'Look for the lost file first. {_AN_OLD_COPY}. Only a new "'
 new = 'Look for the lost file first. Only a new "'
+
+[[fault]]
+module = "orders/ledger.py"
+tests = "tests/orders/test_processes.py"
+what = "who notes an order in an old copy is not told that it needs its old key"
+old = 'answer(), under the same key, before'
+new = 'answer(), before'
+
+[[fault]]
+module = "orders/ledger.py"
+tests = "tests/orders/test_submit.py"
+what = "who asks the broker is not told that a no can come too early"
+old = '''
+If it says no, ask again "
+            "a little later, because the order can still be on its way. Then note'''
+new = '''
+Then "
+            "note'''
 
 [[fault]]
 module = "orders/ledger.py"

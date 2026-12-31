@@ -426,6 +426,16 @@
   },
   {
     "module": "orders/ledger.py",
+    "fault": "who notes an order in an old copy is not told that it needs its old key",
+    "noticed_by": "tests/orders/test_processes.py::test_who_puts_back_an_old_copy_as_the_text_says_sends_nothing_twice"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "who asks the broker is not told that a no can come too early",
+    "noticed_by": "tests/orders/test_submit.py::test_the_text_says_that_a_no_of_the_broker_can_come_too_early"
+  },
+  {
+    "module": "orders/ledger.py",
     "fault": "a ledger can be swapped for an older copy while it is in use",
     "noticed_by": "tests/orders/test_ledger.py::test_a_second_lock_that_was_replaced_meanwhile_does_not_count"
   },

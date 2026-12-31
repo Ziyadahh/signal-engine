@@ -94,6 +94,31 @@ it always fits, and the half share that is missing here is never noticed.
 Tested: [real processes are killed in the middle of an order, and two race for the same
 one](../tests/orders/test_processes.py).
 
+### Note an order by hand
+
+An old copy of the ledger lacks the newest orders, and a program that starts with it sends them
+again. If you have nothing else, stop every program first. Then note each order that the broker has
+and the copy does not have:
+
+```python
+from pathlib import Path
+from tempfile import mkdtemp
+
+from signal_engine.orders import ClaimLedger, Outcome
+
+copy = ClaimLedger.create(Path(mkdtemp()) / "orders.ledger")  # stands for the old one
+
+key = "2031-03-18 trend buy ABC"  # the key that your program gave to this order
+copy.claim(key, {"symbol": "ABC", "side": "buy", "quantity": "10"})
+copy.answer(key, Outcome.SENT, "the broker calls it B-7")
+assert key in copy.claims()  # so no program sends it again
+```
+
+The key has to be the same, because the program looks for nothing else. If your `send` hands the key
+to the broker as your own id of the order, you find it there again.
+
+Tested: [who does this sends nothing twice](../tests/orders/test_processes.py).
+
 ## Stop trading, and let every doubt mean "stopped"
 
 ```python

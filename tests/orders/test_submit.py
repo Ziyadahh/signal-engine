@@ -157,6 +157,20 @@ def test_an_unclear_end_leaves_the_claim_open(
     assert broker.received() == []
 
 
+def test_the_text_says_that_a_no_of_the_broker_can_come_too_early(ledger: ClaimLedger) -> None:
+    """The reply is lost, and the order arrives a moment after somebody has asked for it.
+
+    An earlier text did not say so. Who noted the first "no" and tried again bought twice.
+    """
+    with pytest.raises(AskTheBrokerError) as caught:
+        send_once(ledger, ORDER, ends_with(TimeoutError()))
+    assert str(caught.value) == (
+        f"Sending ended with TimeoutError. Ask the broker whether it has the order "
+        f"{caught.value.claim}. If it says no, ask again a little later, because the order can "
+        "still be on its way. Then note the answer in the ledger. Do not send it again."
+    )
+
+
 def test_a_person_who_stops_the_program_leaves_the_claim_open(ledger: ClaimLedger) -> None:
     with pytest.raises(KeyboardInterrupt):
         send_once(ledger, ORDER, ends_with(KeyboardInterrupt()))

@@ -59,8 +59,9 @@ again. A broker may not offer that, so here a second request is not sent at all.
   stops when it sees the change, but in the middle of an order only after the order has left. A
   program that starts in between finds no claim, and nothing here can keep it from sending again.
 - An old copy of the ledger lacks the newest orders. When nothing else is left, a person has to
-  note them in it before any program starts. Only a program that still runs notices such a copy,
-  because it remembers which orders it has seen.
+  [note them in it](../samples.md#note-an-order-by-hand), under the same keys, before any program
+  starts. Only a program that still runs notices such a copy, because it remembers which orders it
+  has seen.
 - The ledger knows which orders left, not which were filled.
 
 ## What would change our mind

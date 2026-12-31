@@ -21,9 +21,11 @@ The code was on GitHub for some hours before this version got its tag. Whoever t
 take it again. These faults are repaired:
 
 - The ledger: when a link to it had been changed, the error gave advice that led to a second order.
-  Now it says what prevents one, and names the places. A program that opens the ledger again for
-  each order keeps to the file that it found first. A link that changes while a claim is stored
-  stops the order before it leaves. And a program that still runs notices an old copy of the file.
+  Now it says what prevents one, and names the places and the keys. A program that opens the ledger
+  again for each order keeps to the file that it found first. A link that changes while a claim is
+  stored stops the order before it leaves. And a program that still runs notices an old copy of the
+  file.
+- The ledger: after a lost reply the error says that a "no" of the broker can come too early.
 - The detector: dates in a column stay as they are. Functions that need them in order, such as
   `rolling("30D", on="date")` and `merge_asof`, were accused although they were honest.
 - The detector: a table whose dates go back is refused. With the newest row first, or with one asset

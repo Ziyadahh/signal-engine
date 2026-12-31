@@ -199,8 +199,8 @@ def do_what_the_text_says(text: str, way: str, link: Path, broker: MadeUpBroker)
     found = re.search(
         r"leads to (\S+), but when this program started it led to (\S+)\. Stop every program and "
         r"start none yet: an order that is noted only in the old file would be sent again\. If the "
-        r"new file has orders of its own, note them in the old one as well\. Then "
-        r"(let the link lead back), or "
+        r"new file has orders of its own, note them in the old one as well, under the same keys\. "
+        r"Then (let the link lead back), or "
         r"(move the old file) to (\S+) and its \.sending file to (\S+), "
         r"and start every program again$",
         text,
@@ -311,7 +311,7 @@ def test_who_moved_the_old_file_away_is_told_what_to_do_as_well(
         "that file is not there any more. Stop every program and start none yet: an order that is "
         "noted only in the old file would be sent again. Look whether the new file has every order "
         "of the old one, also the newest. If not, find the old file, note in it what only the new "
-        f"one has, and move it to {new}. Then start every program again"
+        f"one has, under the same keys, and move it to {new}. Then start every program again"
     )
     if place == "an archive":
         note_the_orders_of(new, archive, MadeUpBroker(book))
@@ -329,7 +329,11 @@ def note_what_the_broker_has(path: Path, broker: MadeUpBroker) -> None:
 
 
 def test_who_puts_back_an_old_copy_as_the_text_says_sends_nothing_twice(tmp_path: Path) -> None:
-    """The ledger is lost, and the copy of last night does not know the order of Monday."""
+    """The ledger is lost, and the copy of last night does not know the order of Monday.
+
+    An earlier text said only "note them in it". Who noted the order in words of his own, and not
+    under its key, sent it twice.
+    """
     path, copy, book = (tmp_path / name for name in ("ledger", "copy", "book"))
     ClaimLedger.create(path)
     shutil.copy(path, copy)
@@ -338,8 +342,8 @@ def test_who_puts_back_an_old_copy_as_the_text_says_sends_nothing_twice(tmp_path
     (text,) = run_to_its_end(path, book, "monday")
     assert text.startswith(
         f"LedgerError: {path} is missing. Look for the lost file first. An old copy of the ledger "
-        "lacks the newest orders, and they would be sent again: note them in it before any program "
-        "starts. "
+        "lacks the newest orders, and they would be sent again: note each of them in it with "
+        "claim() and answer(), under the same key, before any program starts. "
     )
 
     shutil.copy(copy, path)
@@ -365,8 +369,8 @@ def test_an_old_copy_that_came_back_without_its_second_file_is_named_too(tmp_pat
     assert text == (
         f"LedgerError: {second_file} is missing, so it is unknown whether a program is sending "
         "just now. Make sure that none is, and put an empty file there. An old copy of the ledger "
-        "lacks the newest orders, and they would be sent again: note them in it before any program "
-        "starts"
+        "lacks the newest orders, and they would be sent again: note each of them in it with "
+        "claim() and answer(), under the same key, before any program starts"
     )
 
     second_file.touch()
@@ -418,8 +422,8 @@ def test_a_program_that_runs_notices_that_an_old_copy_was_put_back(
     turn.wait(timeout=60)
     assert listen.recv() == (
         f"LedgerError: {path} lacks the order 'monday', and this program has seen it there. An old "
-        "copy of the ledger lacks the newest orders, and they would be sent again: note them in it "
-        "before any program starts"
+        "copy of the ledger lacks the newest orders, and they would be sent again: note each of "
+        "them in it with claim() and answer(), under the same key, before any program starts"
     )
     program.join(timeout=60)
     assert MadeUpBroker(book).received() == ["monday"]

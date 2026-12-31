@@ -81,8 +81,8 @@ _FOUND_FIRST: dict[Path, Path] = {}
 _SEEN: dict[Path, dict[str, Claim]] = {}
 
 _AN_OLD_COPY = (
-    "An old copy of the ledger lacks the newest orders, and they would be sent again: note them in "
-    "it before any program starts"
+    "An old copy of the ledger lacks the newest orders, and they would be sent again: note each of "
+    "them in it with claim() and answer(), under the same key, before any program starts"
 )
 _START_NONE_YET = (
     "Stop every program and start none yet: an order that is noted only in the old file would be "
@@ -154,8 +154,9 @@ class AskTheBrokerError(Exception):
 
     def __init__(self, claim: Claim, reason: str, receipt: Receipt | None = None) -> None:
         super().__init__(
-            f"{reason}. Ask the broker whether it has the order {claim} and note the answer in the "
-            "ledger. Do not send it again."
+            f"{reason}. Ask the broker whether it has the order {claim}. If it says no, ask again "
+            "a little later, because the order can still be on its way. Then note the answer in "
+            "the ledger. Do not send it again."
         )
         self.claim = claim
         self.receipt = receipt
@@ -352,13 +353,14 @@ class ClaimLedger:
             raise LedgerError(
                 f"{change}, and that file is not there any more. {_START_NONE_YET}. Look whether "
                 "the new file has every order of the old one, also the newest. If not, find the "
-                "old file, note in it what only the new one has, and move it to "
-                f"{now}. Then start every program again"
+                "old file, note in it what only the new one has, under the same keys, and move it "
+                f"to {now}. Then start every program again"
             )
         raise LedgerError(
             f"{change}. {_START_NONE_YET}. If the new file has orders of its own, note them in the "
-            f"old one as well. Then let the link lead back, or move the old file to {now} and its "
-            f".sending file to {_second_lock(now)}, and start every program again"
+            "old one as well, under the same keys. Then let the link lead back, or move the old "
+            f"file to {now} and its .sending file to {_second_lock(now)}, and start every program "
+            "again"
         )
 
     def _unusable(self, error: OSError) -> LedgerError:

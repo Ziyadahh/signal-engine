@@ -143,6 +143,8 @@ file the name begins with `test_` and has underscores.
 | a line that was deleted is not missed | [a damaged ledger is refused and left alone](../tests/orders/test_ledger.py) |
 | a claim is written but not stored before the order leaves | [the claim is stored before the order leaves](../tests/orders/test_submit.py) |
 | who looks for a lost ledger is not told that an old copy sends orders again | [who puts back an old copy as the text says sends nothing twice](../tests/orders/test_processes.py) |
+| who notes an order in an old copy is not told that it needs its old key | [who puts back an old copy as the text says sends nothing twice](../tests/orders/test_processes.py) |
+| who asks the broker is not told that a no can come too early | [the text says that a no of the broker can come too early](../tests/orders/test_submit.py) |
 | a ledger can be swapped for an older copy while it is in use | [a second lock that was replaced meanwhile does not count](../tests/orders/test_ledger.py) |
 
 ## [orders/order.py](../src/signal_engine/orders/order.py)
