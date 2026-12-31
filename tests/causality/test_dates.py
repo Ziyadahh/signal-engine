@@ -112,6 +112,21 @@ def test_an_honest_function_passes_when_date_and_time_are_two_columns(clock: str
         assert_causal(one_bar_early(average_of_two_hours), bars)
 
 
+def test_seconds_since_1970_get_the_hint_to_turn_them_into_dates() -> None:
+    """The check lowers them like prices, and pandas says no more than "must be monotonic"."""
+    seconds = (BARS["date"] - pd.Timestamp("1970-01-01")) // pd.Timedelta(seconds=1)
+
+    def average(bars: pd.DataFrame) -> Any:
+        return average_of_a_month(bars.assign(date=pd.to_datetime(bars["date"], unit="s")))
+
+    report = find_leaks(average, BARS.assign(date=seconds))
+    assert (
+        "  a hint       it failed when every number was raised or lowered; if one of them is a "
+        "time, such as seconds since 1970, turn it into a date before the check\n"
+    ) in str(report)
+    assert_causal(average, BARS)
+
+
 def test_a_result_with_the_dates_as_its_labels_is_refused_with_two_ways_out() -> None:
     """The labels of the data are numbers here, so the rows of the two do not fit together."""
 

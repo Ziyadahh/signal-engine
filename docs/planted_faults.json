@@ -175,6 +175,11 @@
     "noticed_by": "tests/causality/test_report.py::test_the_longest_distance_is_the_one_that_counts"
   },
   {
+    "module": "causality/report.py",
+    "fault": "a function that reads seconds since 1970 fails, and nothing points to them",
+    "noticed_by": "tests/causality/test_dates.py::test_seconds_since_1970_get_the_hint_to_turn_them_into_dates"
+  },
+  {
     "module": "causality/planted.py",
     "fault": "the planted shift goes back in time, so it is no leak",
     "noticed_by": "tests/causality/test_replay.py::test_every_planted_leak_is_caught_in_every_indicator"

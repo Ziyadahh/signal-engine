@@ -171,6 +171,11 @@ class Report:
                 f"  a hint       it failed on data of up to {max(cuts)} rows; if it needs more "
                 f"rows to start, pass min_rows={max(cuts) + 1}"
             )
+        if {failure.change for failure in self.failures} & {Change.RAISED, Change.LOWERED}:
+            lines.append(
+                "  a hint       it failed when every number was raised or lowered; if one of them "
+                "is a time, such as seconds since 1970, turn it into a date before the check"
+            )
         return lines
 
 

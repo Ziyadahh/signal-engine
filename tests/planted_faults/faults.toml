@@ -258,6 +258,13 @@ old = 'return max((leak.looks_ahead'
 new = 'return min((leak.looks_ahead'
 
 [[fault]]
+module = "causality/report.py"
+tests = "tests/causality/test_dates.py"
+what = "a function that reads seconds since 1970 fails, and nothing points to them"
+old = 'if {failure.change for failure in self.failures} & {Change.RAISED, Change.LOWERED}:'
+new = 'if False:'
+
+[[fault]]
 module = "causality/planted.py"
 tests = "tests/causality/test_replay.py"
 what = "the planted shift goes back in time, so it is no leak"

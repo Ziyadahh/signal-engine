@@ -73,6 +73,7 @@ file the name begins with `test_` and has underscores.
 | the report does not say that rows were left out | [rows that were left out are mentioned](../tests/causality/test_report.py) |
 | a clean report is silent about what it does not cover | [a clean report says what was checked and what was not](../tests/causality/test_report.py) |
 | the report names the shortest distance and not the longest | [the longest distance is the one that counts](../tests/causality/test_report.py) |
+| a function that reads seconds since 1970 fails, and nothing points to them | [seconds since 1970 get the hint to turn them into dates](../tests/causality/test_dates.py) |
 
 ## [causality/planted.py](../src/signal_engine/causality/planted.py)
 
