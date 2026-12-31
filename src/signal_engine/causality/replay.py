@@ -35,7 +35,7 @@ import pandas as pd
 
 from signal_engine.causality.changes import number_columns, other_futures, with_rare_day
 from signal_engine.causality.compare import Difference, as_frame, first_difference, rows_up_to
-from signal_engine.causality.dates import date_columns, newest_first
+from signal_engine.causality.dates import date_columns, out_of_order
 from signal_engine.causality.report import (
     Change,
     Failure,
@@ -304,10 +304,12 @@ def _read(data: Any) -> _Given:
         raise ValueError("the rows of the data must be sorted, oldest first, and must not repeat")
     if not table.columns.is_unique:
         raise ValueError("the columns of the data must have different names")
-    for name in newest_first(table):
+    for name in out_of_order(table):
         raise ValueError(
-            f"the rows of the data must be sorted, oldest first, but the newest date in {name!r} "
-            "comes first: turn them around with data[::-1].reset_index(drop=True)"
+            f"the rows of the data must be sorted, oldest first, but the dates in {name!r} go "
+            "back. If the newest row comes first, turn them around with "
+            "data[::-1].reset_index(drop=True). If there are several assets under each other, sort "
+            "them by date, or put each asset into a column"
         )
     return _Given(table.astype(dict.fromkeys(number_columns(table), float)), given.hand_over)
 

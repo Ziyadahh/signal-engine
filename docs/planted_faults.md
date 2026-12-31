@@ -35,6 +35,7 @@ file the name begins with `test_` and has underscores.
 | --- | --- |
 | a date that is still text is taken for a word | [an honest function passes with every form of a date](../tests/causality/test_dates.py) |
 | a price that is still text is taken for a date | [texts that can be mistaken for dates are still swapped](../tests/causality/test_dates.py) |
+| a table of two assets, one under the other, is checked although its dates start again | [a table whose dates start again with each asset is refused](../tests/causality/test_dates.py) |
 | a table in order is refused, because another date in it runs backwards | [other dates may run backwards when the rows are in order](../tests/causality/test_dates.py) |
 
 ## [causality/replay.py](../src/signal_engine/causality/replay.py)

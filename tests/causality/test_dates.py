@@ -233,7 +233,7 @@ def test_a_table_whose_newest_row_comes_first_is_refused(form: str) -> None:
     def average(table: pd.DataFrame) -> pd.Series:
         return table["close"].rolling(5).mean()
 
-    with pytest.raises(ValueError, match="oldest first, but the newest date in 'date' comes first"):
+    with pytest.raises(ValueError, match="oldest first, but the dates in 'date' go back"):
         assert_causal(average, backwards)
     assert_causal(average, backwards[::-1].reset_index(drop=True))  # what the error says to do
 
@@ -241,8 +241,52 @@ def test_a_table_whose_newest_row_comes_first_is_refused(form: str) -> None:
 @pytest.mark.parametrize("other", ["2031-12-31", BARS["date"] + pd.Timedelta(days=2)])
 def test_a_second_column_of_dates_does_not_hide_that_the_newest_row_comes_first(other: Any) -> None:
     backwards = BARS.assign(other=other)[::-1].reset_index(drop=True)
-    with pytest.raises(ValueError, match="oldest first, but the newest date in 'date' comes first"):
+    with pytest.raises(ValueError, match="oldest first, but the dates in 'date' go back"):
         assert_causal(lambda table: table["close"].rolling(5).mean(), backwards)
+
+
+def two_assets(form: str, *by: str, newest_first: bool = False) -> pd.DataFrame:
+    """Return the bars of two assets under each other, sorted by these columns."""
+    both = pd.concat([BARS.assign(asset="ABC"), BARS.assign(asset="XYZ", close=BARS["low"])])
+    directions = [name == "asset" or not newest_first for name in by]
+    both = both.sort_values(list(by), ascending=directions, ignore_index=True)
+    return both.assign(date=FORMS[form][0](both["date"]))
+
+
+def xyz_follows_abc(bars: pd.DataFrame) -> pd.Series:
+    """Give XYZ the close of ABC of the next day. ABC gets its own close."""
+    abc = bars[bars["asset"] == "ABC"].drop_duplicates("date").set_index("date")["close"]
+    return bars["close"].where(bars["asset"] == "ABC", bars["date"].map(abc.shift(-1)))
+
+
+@pytest.mark.parametrize("newest_first", [False, True])
+@pytest.mark.parametrize("form", FORMS)
+def test_a_table_whose_dates_start_again_with_each_asset_is_refused(
+    form: str, *, newest_first: bool
+) -> None:
+    """All rows of XYZ come after those of ABC in the table, but not in time.
+
+    XYZ knew the close of ABC of the next day here, and nothing moved, because no row of ABC was a
+    later row for it.
+    """
+    bars = two_assets(form, "asset", "date", newest_first=newest_first)
+    with pytest.raises(ValueError, match=r"dates in 'date' go back.* assets .* sort them by date"):
+        assert_causal(xyz_follows_abc, bars)
+
+
+@pytest.mark.parametrize("form", FORMS)
+def test_assets_under_each_other_are_accepted_when_the_days_are_in_order(form: str) -> None:
+    bars = two_assets(form, "date", "asset")
+    assert_causal(lambda table: table.groupby("asset")["close"].cummax(), bars)
+    with pytest.raises(LookAheadError):
+        assert_causal(xyz_follows_abc, bars)
+
+
+def test_one_day_in_the_wrong_place_is_enough_to_refuse_the_table() -> None:
+    order = [*range(30), 31, 30, *range(32, 60)]
+    bars = BARS.take(order).reset_index(drop=True)
+    with pytest.raises(ValueError, match="oldest first, but the dates in 'date' go back"):
+        assert_causal(lambda table: table["close"].rolling(5).mean(), bars)
 
 
 @pytest.mark.parametrize("place", ["index", "column"])

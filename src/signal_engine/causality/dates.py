@@ -7,8 +7,9 @@ marks it.
 Lesson: the detector used to swap whole rows together with their dates. A developer who saw the
 project for the first time tried it on such a table, and it accused three honest functions,
 because pandas refuses dates that are out of order. And a table whose newest row comes first,
-as many websites give it, passed with an average of the days that come next. Now it is refused,
-as an index that runs backwards always was.
+as many websites give it, passed with an average of the days that come next. So did a table of two
+assets, one under the other, when the second one knew what the first one costs tomorrow. Now both
+are refused, as an index that goes back always was.
 
 Limits: a date that is written as a number (20310103, or the seconds since 1970) or in words that
 pandas does not know is not found: turn it into a date before the check. Texts count only when
@@ -38,19 +39,19 @@ def date_columns(table: pd.DataFrame) -> list[Any]:
     return names if len(names) < table.shape[1] else []
 
 
-def newest_first(table: pd.DataFrame) -> list[Any]:
-    """Return the names of the columns whose dates run backwards, when no others run forwards.
+def out_of_order(table: pd.DataFrame) -> list[Any]:
+    """Return the names of the columns whose dates go back, when no others are in order.
 
-    In such a table the later rows are the past, and no change of the past shows a look ahead.
+    In such a table later rows can be the past, and no change of the past shows a look ahead.
     """
-    backwards = []
+    names = []
     for name, column in (("index", table.index.to_series()), *table.items()):
         readings = [dates for dates in _as_dates(column) if dates.nunique() > 1]
         if any(dates.is_monotonic_increasing for dates in readings):
             return []
-        if any(dates.is_monotonic_decreasing for dates in readings):
-            backwards.append(name)
-    return backwards
+        if readings:
+            names.append(name)
+    return names
 
 
 def _says_when(column: pd.Series) -> bool:

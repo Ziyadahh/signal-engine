@@ -98,6 +98,12 @@ new = ''
 
 [[fault]]
 module = "causality/dates.py"
+what = "a table of two assets, one under the other, is checked although its dates start again"
+old = 'if readings:'
+new = 'if any(dates.is_monotonic_decreasing for dates in readings):'
+
+[[fault]]
+module = "causality/dates.py"
 what = "a table in order is refused, because another date in it runs backwards"
 old = 'if any(dates.is_monotonic_increasing for dates in readings):'
 new = 'if False:'
@@ -155,7 +161,7 @@ new = 'row = len(table) // 2'
 module = "causality/replay.py"
 tests = "tests/causality/test_dates.py"
 what = "a table whose newest row comes first is checked all the same"
-old = 'for name in newest_first(table):'
+old = 'for name in out_of_order(table):'
 new = 'for name in ():'
 
 [[fault]]

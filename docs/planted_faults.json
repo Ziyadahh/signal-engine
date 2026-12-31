@@ -61,6 +61,11 @@
   },
   {
     "module": "causality/dates.py",
+    "fault": "a table of two assets, one under the other, is checked although its dates start again",
+    "noticed_by": "tests/causality/test_dates.py::test_a_table_whose_dates_start_again_with_each_asset_is_refused"
+  },
+  {
+    "module": "causality/dates.py",
     "fault": "a table in order is refused, because another date in it runs backwards",
     "noticed_by": "tests/causality/test_dates.py::test_other_dates_may_run_backwards_when_the_rows_are_in_order"
   },
