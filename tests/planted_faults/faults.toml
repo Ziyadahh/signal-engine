@@ -419,19 +419,32 @@ new = 'self._path = self._given'
 [[fault]]
 module = "orders/ledger.py"
 what = "a program goes on with the old file when the link leads to another one"
-old = 'if now != self._path:'
-new = 'if False:'
+old = 'if now == self._path:'
+new = 'if True:'
 
 [[fault]]
 module = "orders/ledger.py"
 tests = "tests/orders/test_processes.py"
 what = "the advice about a changed link sends every finished order again"
 old = '''
-Stop every program and start none yet: an order that is noted "
-                "only in the old file would be sent again.'''
+"Stop every program and start none yet: an order that is noted only in the old file would be "
+    "sent again"'''
 new = '''
-Look for an open claim in the old one, "
-                "and then start every program again.'''
+"Look for an open claim in the old one, and then start every program again"'''
+
+[[fault]]
+module = "orders/ledger.py"
+tests = "tests/orders/test_processes.py"
+what = "the advice about a changed link names the directory for the old file, and not its new name"
+old = 'or move the old file to {now} and'
+new = 'or move the old file to {now.parent} and'
+
+[[fault]]
+module = "orders/ledger.py"
+tests = "tests/orders/test_processes.py"
+what = "a link in the place of the old file is taken for the old file"
+old = 'if _where_it_leads(self._path) != self._path or not self._path.exists():'
+new = 'if not self._path.exists():'
 
 [[fault]]
 module = "orders/ledger.py"

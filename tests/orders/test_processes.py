@@ -180,6 +180,17 @@ def answer_the_open_claim(ledger: ClaimLedger, broker: MadeUpBroker) -> None:
         ledger.answer(claim.key, outcome, "looked into the order book of the broker")
 
 
+def note_the_orders_of(new: Path, old: Path, broker: MadeUpBroker) -> None:
+    """Note in the old ledger what only the new one knows."""
+    ledger = ClaimLedger(old)
+    answer_the_open_claim(ledger, broker)
+    if new.exists():
+        for key, claim in ClaimLedger(new).claims().items():
+            if key not in ledger.claims():
+                ledger.claim(key, claim.order)
+                ledger.answer(key, Outcome(str(claim.outcome)), claim.evidence)
+
+
 def do_what_the_text_says(text: str, way: str, link: Path, broker: MadeUpBroker) -> None:
     """Go through the text of the error, and take every path from it, and every step in its order.
 
@@ -190,35 +201,23 @@ def do_what_the_text_says(text: str, way: str, link: Path, broker: MadeUpBroker)
         r"start none yet: an order that is noted only in the old file would be sent again\. If the "
         r"new file has orders of its own, note them in the old one as well\. Then "
         r"(let the link lead back), or "
-        r"(move the old file and its \.sending file to where the link leads now), "
-        r"and start every program again",
+        r"(move the old file) to (\S+) and its \.sending file to (\S+), "
+        r"and start every program again$",
         text,
     )
     assert found is not None, text
-    now, before, back, forward = found.groups()
+    now, before, back, forward, for_the_file, for_the_lock = found.groups()
 
-    old = ClaimLedger(before)
-    answer_the_open_claim(old, broker)
-    if Path(now).exists():
-        for key, claim in ClaimLedger(now).claims().items():
-            if key not in old.claims():
-                old.claim(key, claim.order)
-                old.answer(key, Outcome(str(claim.outcome)), claim.evidence)
+    note_the_orders_of(Path(now), Path(before), broker)
     if way == back:
         lead(link, Path(before))
     else:
         assert way == forward
-        for end in ("", ".sending"):
-            Path(f"{before}{end}").replace(f"{now}{end}")
+        Path(before).replace(for_the_file)
+        Path(f"{before}.sending").replace(for_the_lock)
 
 
-@pytest.mark.parametrize(
-    "way",
-    [
-        "let the link lead back",
-        "move the old file and its .sending file to where the link leads now",
-    ],
-)
+@pytest.mark.parametrize("way", ["let the link lead back", "move the old file"])
 @pytest.mark.parametrize(
     ("moment", "new_file"),
     [
@@ -269,6 +268,56 @@ def test_who_does_what_the_text_about_the_link_says_sends_nothing_twice(
     do_what_the_text_says(text, way, link, broker)
     run_to_its_end(link, book, "monday", "tuesday", "wednesday")
     assert sorted(broker.received()) == ["monday", "tuesday", "wednesday"]
+
+
+@pytest.mark.parametrize("place", ["where the link leads now", "an archive"])
+@pytest.mark.parametrize("left_behind", ["nothing", "a link"])
+def test_who_moved_the_old_file_away_is_told_what_to_do_as_well(
+    tmp_path: Path, place: str, left_behind: str
+) -> None:
+    """There is no old file to move any more, at most a link in its place.
+
+    An earlier text said "move the old file" here too. Who did that with ``mv`` put the link in the
+    place of the ledger, and all its orders were lost. The archive is the case of a new file for a
+    new year: the orders of the old one have to come along.
+    """
+    link, old, new, archive, book = (
+        tmp_path / name for name in ("link", "old", "new", "archive", "book")
+    )
+    link.symlink_to(old)
+    ClaimLedger.create(link)
+    turn = SPAWN.Barrier(2)
+    keys = ["monday", "tuesday"]
+    program, listen = start(take_turns, link, "opens the ledger once", book, keys, turn)
+    turn.wait(timeout=60)
+    turn.wait(timeout=60)
+    assert [listen.recv(), listen.recv()] == ["monday is on its way", "monday is sent and noted"]
+    target = new if place == "where the link leads now" else archive
+    for end in ("", ".sending"):
+        Path(f"{old}{end}").rename(f"{target}{end}")
+        if left_behind == "a link":
+            Path(f"{old}{end}").symlink_to(f"{target}{end}")
+    if place == "an archive":
+        ClaimLedger.create(new)
+    lead(link, new)
+    if place == "an archive":
+        assert run_to_its_end(link, book, "wednesday")[-1] == "wednesday is sent and noted"
+    turn.wait(timeout=60)
+    text = listen.recv()
+    program.join(timeout=60)
+
+    assert text == (
+        f"LedgerError: {link} leads to {new}, but when this program started it led to {old}, and "
+        "that file is not there any more. Stop every program and start none yet: an order that is "
+        "noted only in the old file would be sent again. Look whether the new file has every order "
+        "of the old one, also the newest. If not, find the old file, note in it what only the new "
+        f"one has, and move it to {new}. Then start every program again"
+    )
+    if place == "an archive":
+        note_the_orders_of(new, archive, MadeUpBroker(book))
+        archive.replace(new)
+    run_to_its_end(link, book, "monday", "tuesday", "wednesday")
+    assert sorted(MadeUpBroker(book).received()) == ["monday", "tuesday", "wednesday"]
 
 
 def test_who_puts_back_an_old_copy_as_the_text_says_sends_nothing_twice(tmp_path: Path) -> None:

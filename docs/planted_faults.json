@@ -301,6 +301,16 @@
   },
   {
     "module": "orders/ledger.py",
+    "fault": "the advice about a changed link names the directory for the old file, and not its new name",
+    "noticed_by": "tests/orders/test_processes.py::test_who_does_what_the_text_about_the_link_says_sends_nothing_twice"
+  },
+  {
+    "module": "orders/ledger.py",
+    "fault": "a link in the place of the old file is taken for the old file",
+    "noticed_by": "tests/orders/test_processes.py::test_who_moved_the_old_file_away_is_told_what_to_do_as_well"
+  },
+  {
+    "module": "orders/ledger.py",
     "fault": "after a move the ledger is called lost, although the link leads to it",
     "noticed_by": "tests/orders/test_ledger.py::test_after_a_move_the_link_is_named_and_not_a_lost_file"
   },

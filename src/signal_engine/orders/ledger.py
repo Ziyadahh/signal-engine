@@ -81,6 +81,10 @@ _AN_OLD_COPY = (
     "An old copy of the ledger lacks the newest orders, and they would be sent again: note them in "
     "it before any program starts"
 )
+_START_NONE_YET = (
+    "Stop every program and start none yet: an order that is noted only in the old file would be "
+    "sent again"
+)
 
 
 class Outcome(StrEnum):
@@ -327,17 +331,30 @@ class ClaimLedger:
             os.close(descriptor)
 
     def _require_same_place(self) -> None:
-        """Stop when the path leads to another file than at the start."""
+        """Stop when the path leads to another file than at the start, and say how to go on.
+
+        Each place has its full name in the advice. "Move it to where the link leads now" was read
+        as "into that directory", and there the old file lay next to the new one.
+        """
         now = _where_it_leads(self._given)
-        if now != self._path:
+        if now == self._path:
+            return
+        change = (
+            f"{self._given} leads to {now}, but when this program started it led to {self._path}"
+        )
+        # Whoever moves a file can leave a link in its place. To move that would destroy the ledger.
+        if _where_it_leads(self._path) != self._path or not self._path.exists():
             raise LedgerError(
-                f"{self._given} leads to {now}, but when this program started it led to "
-                f"{self._path}. Stop every program and start none yet: an order that is noted "
-                "only in the old file would be sent again. If the new file has orders of its own, "
-                "note them in the old one as well. Then let the link lead back, or move the old "
-                "file and its .sending file to where the link leads now, and start every program "
-                "again"
+                f"{change}, and that file is not there any more. {_START_NONE_YET}. Look whether "
+                "the new file has every order of the old one, also the newest. If not, find the "
+                "old file, note in it what only the new one has, and move it to "
+                f"{now}. Then start every program again"
             )
+        raise LedgerError(
+            f"{change}. {_START_NONE_YET}. If the new file has orders of its own, note them in the "
+            f"old one as well. Then let the link lead back, or move the old file to {now} and its "
+            f".sending file to {_second_lock(now)}, and start every program again"
+        )
 
     def _unusable(self, error: OSError) -> LedgerError:
         self._require_same_place()  # after a move the old file is missing, but it is not lost
