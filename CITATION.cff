@@ -3,9 +3,8 @@ message: If you publish something that builds on this code, please name it like 
 type: software
 title: Signal Engine
 abstract: >-
-  Small Python modules from a paper-trading system: a look-ahead detector for any pandas
-  function, an order ledger against double orders, an emergency stop, and a comparison with random
-  trades.
+  Small Python modules from a paper-trading system: a look-ahead detector for pandas functions, an
+  order ledger against double orders, an emergency stop, and a comparison with random trades.
 authors:
   - name: Signal Engine authors
 version: 0.1.0

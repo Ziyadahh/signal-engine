@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "signal-engine"
 dynamic = ["version"]
-description = "Small modules from a paper-trading system: a look-ahead detector for any pandas function, an order ledger against double orders, an emergency stop, and a comparison with random trades."
+description = "Small modules from a paper-trading system: a look-ahead detector for pandas functions, an order ledger against double orders, an emergency stop, and a comparison with random trades."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

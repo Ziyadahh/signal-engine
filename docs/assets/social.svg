@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="words">
-<title id="words">Signal Engine. Small Python modules from a paper-trading system: a look-ahead detector for any pandas function, an order ledger against double orders, an emergency stop, and a comparison with random trades.</title>
+<title id="words">Signal Engine. Small Python modules from a paper-trading system: a look-ahead detector for pandas functions, an order ledger against double orders, an emergency stop, and a comparison with random trades.</title>
 <rect width="1280" height="640" fill="#0d1117"/>
 <text x="70.0" y="118.0" fill="#f0f6fc" font-family="'Source Serif 4', Georgia, serif" font-size="84" font-weight="650" text-anchor="start">Signal Engine</text>
 <text x="72.0" y="180.0" fill="#f0f6fc" font-family="'Atkinson Hyperlegible Next', Verdana, sans-serif" font-size="34" font-weight="400" text-anchor="start">Small Python modules from a paper-trading system: a look-ahead</text>
-<text x="72.0" y="224.0" fill="#f0f6fc" font-family="'Atkinson Hyperlegible Next', Verdana, sans-serif" font-size="34" font-weight="400" text-anchor="start">detector for any pandas function, an order ledger against double</text>
+<text x="72.0" y="224.0" fill="#f0f6fc" font-family="'Atkinson Hyperlegible Next', Verdana, sans-serif" font-size="34" font-weight="400" text-anchor="start">detector for pandas functions, an order ledger against double</text>
 <text x="72.0" y="268.0" fill="#f0f6fc" font-family="'Atkinson Hyperlegible Next', Verdana, sans-serif" font-size="34" font-weight="400" text-anchor="start">orders, an emergency stop, and a comparison with random trades.</text>
 <path d="M72.0,533.7 H1000.0" stroke="#3d444d" stroke-width="1.5" stroke-dasharray="2 6" fill="none"/>
 <text x="62.0" y="539.7" fill="#a3abb4" font-family="'Atkinson Hyperlegible Next', Verdana, sans-serif" font-size="17" font-weight="400" text-anchor="end">100</text>
